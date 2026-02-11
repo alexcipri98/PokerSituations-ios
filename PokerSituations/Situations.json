@@ -1,0 +1,919 @@
+[
+  {
+    "id": "pf_open_hero_btn_ak",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BTN", "stackBB": 100, "holeCards": ["As", "Kd"] },
+    "players": [
+      { "position": "UTG", "stackBB": 105 },
+      { "position": "UTG+1", "stackBB": 110 },
+      { "position": "MP", "stackBB": 95 },
+      { "position": "MP+1", "stackBB": 120 },
+      { "position": "CO", "stackBB": 90 },
+      { "position": "BTN", "stackBB": 100 },
+      { "position": "SB", "stackBB": 70 },
+      { "position": "BB", "stackBB": 85 }
+    ],
+    "pot": { "currentSizeBB": 4.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "raise", "sizeBB": 3 },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 3 },
+      { "type": "raise", "sizeOptionsBB": [9, 11] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 11 },
+    "explanation": {
+      "summary": "AK offsuit is strong enough to 3-bet for value on the button.",
+      "details": [
+        "You dominate many hands in UTG+1's opening range.",
+        "Raising builds the pot while keeping positional advantage."
+      ],
+      "whyNotOthers": {
+        "call": "Calling misses value and allows blinds to enter cheaply.",
+        "fold": "Folding AK here is far too conservative."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Open", "3Bet", "Button"]
+  },
+
+  {
+    "id": "pf_open_call_btn_99",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BTN", "stackBB": 100, "holeCards": ["9h", "9d"] },
+    "players": [
+      { "position": "UTG", "stackBB": 120 },
+      { "position": "UTG+1", "stackBB": 90 },
+      { "position": "MP", "stackBB": 110 },
+      { "position": "MP+1", "stackBB": 80 },
+      { "position": "CO", "stackBB": 100 },
+      { "position": "BTN", "stackBB": 100 },
+      { "position": "SB", "stackBB": 75 },
+      { "position": "BB", "stackBB": 95 }
+    ],
+    "pot": { "currentSizeBB": 6.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "raise", "sizeBB": 3 },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "call", "sizeBB": 3 },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 3 },
+      { "type": "raise", "sizeOptionsBB": [10, 12] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "Calling keeps the pot manageable with a medium pair.",
+      "details": [
+        "Pocket nines play well in position in multiway pots.",
+        "You avoid bloating the pot against strong ranges."
+      ],
+      "whyNotOthers": {
+        "raise": "3-betting isolates you against stronger hands.",
+        "fold": "Too tight with a playable pocket pair."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Pocket Pair", "Call"]
+  },
+
+  {
+    "id": "pf_open_3bet_hero_co_aqs",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "CO", "stackBB": 100, "holeCards": ["Ah", "Qs"] },
+    "players": [
+      { "position": "UTG", "stackBB": 90 },
+      { "position": "UTG+1", "stackBB": 115 },
+      { "position": "MP", "stackBB": 120 },
+      { "position": "MP+1", "stackBB": 85 },
+      { "position": "CO", "stackBB": 100 },
+      { "position": "BTN", "stackBB": 105 },
+      { "position": "SB", "stackBB": 70 },
+      { "position": "BB", "stackBB": 80 }
+    ],
+    "pot": { "currentSizeBB": 12.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "raise", "sizeBB": 3 },
+      { "position": "MP", "action": "raise", "sizeBB": 9 },
+      { "position": "MP+1", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 9 },
+      { "type": "raise", "sizeOptionsBB": [22, 26] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 26 },
+    "explanation": {
+      "summary": "AQ suited is strong enough to 4-bet for value.",
+      "details": [
+        "You block premium hands and have good equity when called.",
+        "Calling creates awkward multiway spots out of position."
+      ],
+      "whyNotOthers": {
+        "call": "Calling caps your range and invites the opener.",
+        "fold": "Too tight against a standard 3-bet."
+      }
+    },
+    "difficulty": "Medium",
+    "tags": ["Preflop", "3Bet", "4Bet"]
+  },
+
+  {
+    "id": "pf_sb_vs_btn_kqs",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "SB", "stackBB": 80, "holeCards": ["Ks", "Qs"] },
+    "players": [
+      { "position": "UTG", "stackBB": 100 },
+      { "position": "UTG+1", "stackBB": 95 },
+      { "position": "MP", "stackBB": 110 },
+      { "position": "MP+1", "stackBB": 120 },
+      { "position": "CO", "stackBB": 85 },
+      { "position": "BTN", "stackBB": 105 },
+      { "position": "SB", "stackBB": 80 },
+      { "position": "BB", "stackBB": 90 }
+    ],
+    "pot": { "currentSizeBB": 3.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" },
+      { "position": "BTN", "action": "raise", "sizeBB": 2.5 }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 2 },
+      { "type": "raise", "sizeOptionsBB": [9, 11] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 11 },
+    "explanation": {
+      "summary": "KQ suited is a strong 3-bet candidate from the small blind.",
+      "details": [
+        "You deny equity to the big blind.",
+        "You dominate many hands in the button's opening range."
+      ],
+      "whyNotOthers": {
+        "call": "Calling keeps you out of position in a weak setup.",
+        "fold": "Too strong to fold versus a button open."
+      }
+    },
+    "difficulty": "Medium",
+    "tags": ["Preflop", "Blind vs Blind", "3Bet"]
+  },
+
+  {
+    "id": "pf_bb_defend_a5s",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BB", "stackBB": 100, "holeCards": ["Ah", "5h"] },
+    "players": [
+      { "position": "UTG", "stackBB": 95 },
+      { "position": "UTG+1", "stackBB": 110 },
+      { "position": "MP", "stackBB": 100 },
+      { "position": "MP+1", "stackBB": 85 },
+      { "position": "CO", "stackBB": 120 },
+      { "position": "BTN", "stackBB": 90 },
+      { "position": "SB", "stackBB": 75 },
+      { "position": "BB", "stackBB": 100 }
+    ],
+    "pot": { "currentSizeBB": 3.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "raise", "sizeBB": 2.5 },
+      { "position": "BTN", "action": "fold" },
+      { "position": "SB", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 1.5 },
+      { "type": "raise", "sizeOptionsBB": [9, 11] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "A5 suited is a good defend from the big blind.",
+      "details": [
+        "You have excellent pot odds.",
+        "Suited aces play well postflop."
+      ],
+      "whyNotOthers": {
+        "raise": "3-betting bloats the pot unnecessarily.",
+        "fold": "Too tight given the price."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "BB Defense"]
+  },
+
+  {
+    "id": "pf_open_hero_co_kqo",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "CO", "stackBB": 100, "holeCards": ["Ks", "Qd"] },
+    "players": [
+      { "position": "UTG", "stackBB": 110 },
+      { "position": "UTG+1", "stackBB": 120 },
+      { "position": "MP", "stackBB": 95 },
+      { "position": "MP+1", "stackBB": 85 },
+      { "position": "CO", "stackBB": 100 },
+      { "position": "BTN", "stackBB": 90 },
+      { "position": "SB", "stackBB": 70 },
+      { "position": "BB", "stackBB": 80 }
+    ],
+    "pot": { "currentSizeBB": 4.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "raise", "sizeBB": 3 },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 3 },
+      { "type": "raise", "sizeOptionsBB": [9, 11] }
+    ],
+    "correctAction": { "type": "fold" },
+    "explanation": {
+      "summary": "KQ offsuit is not strong enough to continue against an early open.",
+      "details": [
+        "UTG+1 opening ranges are relatively tight.",
+        "Calling creates dominated top-pair situations."
+      ],
+      "whyNotOthers": {
+        "call": "Calling puts you in difficult postflop spots.",
+        "raise": "3-betting turns your hand into a bluff with poor blockers."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Open", "Fold", "Cutoff"]
+  },
+
+  {
+    "id": "pf_open_call_hero_btn_jts",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BTN", "stackBB": 100, "holeCards": ["Jh", "Th"] },
+    "players": [
+      { "position": "UTG", "stackBB": 90 },
+      { "position": "UTG+1", "stackBB": 115 },
+      { "position": "MP", "stackBB": 105 },
+      { "position": "MP+1", "stackBB": 80 },
+      { "position": "CO", "stackBB": 95 },
+      { "position": "BTN", "stackBB": 100 },
+      { "position": "SB", "stackBB": 75 },
+      { "position": "BB", "stackBB": 85 }
+    ],
+    "pot": { "currentSizeBB": 6.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "raise", "sizeBB": 2.5 },
+      { "position": "MP", "action": "call", "sizeBB": 2.5 },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 2.5 },
+      { "type": "raise", "sizeOptionsBB": [9, 11] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "Calling with suited connectors in position is profitable in multiway pots.",
+      "details": [
+        "You have excellent implied odds.",
+        "Position allows you to realize equity efficiently."
+      ],
+      "whyNotOthers": {
+        "raise": "3-betting bloats the pot without enough fold equity.",
+        "fold": "Too conservative with a playable hand in position."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Suited Connector", "Call", "Button"]
+  },
+
+  {
+    "id": "pf_open_3bet_hero_btn_tt",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BTN", "stackBB": 100, "holeCards": ["Td", "Tc"] },
+    "players": [
+      { "position": "UTG", "stackBB": 120 },
+      { "position": "UTG+1", "stackBB": 90 },
+      { "position": "MP", "stackBB": 110 },
+      { "position": "MP+1", "stackBB": 85 },
+      { "position": "CO", "stackBB": 95 },
+      { "position": "BTN", "stackBB": 100 },
+      { "position": "SB", "stackBB": 70 },
+      { "position": "BB", "stackBB": 80 }
+    ],
+    "pot": { "currentSizeBB": 12.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "raise", "sizeBB": 3 },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "raise", "sizeBB": 9 },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 9 },
+      { "type": "raise", "sizeOptionsBB": [22, 26] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "Calling with TT keeps weaker hands in and avoids overcommitting preflop.",
+      "details": [
+        "4-betting isolates you against very strong ranges.",
+        "Calling keeps the pot manageable with a medium-strength hand."
+      ],
+      "whyNotOthers": {
+        "raise": "4-betting risks getting shoved on by stronger hands.",
+        "fold": "Too tight with a strong pocket pair in position."
+      }
+    },
+    "difficulty": "Medium",
+    "tags": ["Preflop", "3Bet", "Pocket Pair", "Button"]
+  },
+
+  {
+    "id": "pf_sb_complete_hero_76s",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "SB", "stackBB": 60, "holeCards": ["7s", "6s"] },
+    "players": [
+      { "position": "UTG", "stackBB": 100 },
+      { "position": "UTG+1", "stackBB": 95 },
+      { "position": "MP", "stackBB": 110 },
+      { "position": "MP+1", "stackBB": 120 },
+      { "position": "CO", "stackBB": 90 },
+      { "position": "BTN", "stackBB": 85 },
+      { "position": "SB", "stackBB": 60 },
+      { "position": "BB", "stackBB": 100 }
+    ],
+    "pot": { "currentSizeBB": 2.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" },
+      { "position": "BTN", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 0.5 },
+      { "type": "raise", "sizeOptionsBB": [4, 5] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "Completing the small blind with suited connectors is fine at good odds.",
+      "details": [
+        "You are getting excellent immediate pot odds.",
+        "Suited connectors have good postflop playability."
+      ],
+      "whyNotOthers": {
+        "raise": "Raising bloats the pot out of position with a marginal hand.",
+        "fold": "Too tight given the price."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Small Blind", "Complete"]
+  },
+
+  {
+    "id": "pf_bb_vs_sb_open_qjo",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BB", "stackBB": 100, "holeCards": ["Qh", "Jd"] },
+    "players": [
+      { "position": "UTG", "stackBB": 95 },
+      { "position": "UTG+1", "stackBB": 110 },
+      { "position": "MP", "stackBB": 100 },
+      { "position": "MP+1", "stackBB": 85 },
+      { "position": "CO", "stackBB": 90 },
+      { "position": "BTN", "stackBB": 80 },
+      { "position": "SB", "stackBB": 120 },
+      { "position": "BB", "stackBB": 100 }
+    ],
+    "pot": { "currentSizeBB": 3.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" },
+      { "position": "BTN", "action": "fold" },
+      { "position": "SB", "action": "raise", "sizeBB": 2.5 }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 1.5 },
+      { "type": "raise", "sizeOptionsBB": [8, 10] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "Defending QJ offsuit against a small blind open is standard.",
+      "details": [
+        "You have positional advantage postflop.",
+        "The small blind opening range is very wide."
+      ],
+      "whyNotOthers": {
+        "raise": "3-betting bloats the pot with a marginal hand.",
+        "fold": "Too tight given the price and opponent range."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Blind vs Blind", "BB Defense"]
+  },
+  {
+    "id": "pf_3bet_hero_co_aqs_vs_mp_open",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "CO", "stackBB": 100, "holeCards": ["Ah", "Qs"] },
+    "players": [
+      { "position": "UTG", "stackBB": 110 },
+      { "position": "UTG+1", "stackBB": 75 },
+      { "position": "MP", "stackBB": 120 },
+      { "position": "MP+1", "stackBB": 100 },
+      { "position": "CO", "stackBB": 100 },
+      { "position": "BTN", "stackBB": 85 },
+      { "position": "SB", "stackBB": 90 },
+      { "position": "BB", "stackBB": 80 }
+    ],
+    "pot": { "currentSizeBB": 4.0 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "raise", "sizeBB": 2.5 },
+      { "position": "MP+1", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 2.5 },
+      { "type": "raise", "sizeOptionsBB": [8.5, 9.5] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 9.5 },
+    "explanation": {
+      "summary": "AQ suited is strong enough to 3-bet for value from the CO versus an MP open.",
+      "details": [
+        "You have an equity advantage and positional edge postflop.",
+        "3-betting extracts value from dominated hands like AQo, AJo, and KQ.",
+        "A size near 4x keeps pressure on the opener and defines ranges clearly."
+      ],
+      "whyNotOthers": {
+        "call": "Calling allows BTN and blinds to enter and reduces the value of a premium hand.",
+        "fold": "Folding AQs here is too tight against a standard MP opening range."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "3Bet", "CO", "VsOpen", "Suited", "Broadway"]
+  },
+  {
+    "id": "pf_bb_defense_hero_bb_kjo_vs_btn_open",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BB", "stackBB": 90, "holeCards": ["Kh", "Jd"] },
+    "players": [
+      { "position": "UTG", "stackBB": 120 },
+      { "position": "UTG+1", "stackBB": 85 },
+      { "position": "MP", "stackBB": 80 },
+      { "position": "MP+1", "stackBB": 95 },
+      { "position": "CO", "stackBB": 110 },
+      { "position": "BTN", "stackBB": 105 },
+      { "position": "SB", "stackBB": 70 },
+      { "position": "BB", "stackBB": 90 }
+    ],
+    "pot": { "currentSizeBB": 4.0 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" },
+      { "position": "BTN", "action": "raise", "sizeBB": 2.5 },
+      { "position": "SB", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 1.5 },
+      { "type": "raise", "sizeOptionsBB": [8.5, 9.5] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "KJo is a standard defend from the big blind against a button open.",
+      "details": [
+        "You are getting good pot odds to continue.",
+        "BTN opens wide, making KJo playable despite domination risk.",
+        "Calling keeps the pot manageable with a medium-strength hand."
+      ],
+      "whyNotOthers": {
+        "raise": "3-betting can inflate the pot with a hand that struggles versus strong continues.",
+        "fold": "Folding gives up too much equity given the price and BTN range."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "BB Defense", "Button", "Broadway", "VsOpen"]
+  },
+  {
+    "id": "pf_bvb_open_hero_sb_k9s",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "SB", "stackBB": 80, "holeCards": ["Ks", "9s"] },
+    "players": [
+      { "position": "UTG", "stackBB": 90 },
+      { "position": "UTG+1", "stackBB": 100 },
+      { "position": "MP", "stackBB": 105 },
+      { "position": "MP+1", "stackBB": 120 },
+      { "position": "CO", "stackBB": 80 },
+      { "position": "BTN", "stackBB": 75 },
+      { "position": "SB", "stackBB": 80 },
+      { "position": "BB", "stackBB": 65 }
+    ],
+    "pot": { "currentSizeBB": 1.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" },
+      { "position": "BTN", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 0.5 },
+      { "type": "raise", "sizeOptionsBB": [3.0, 3.5] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 3.5 },
+    "explanation": {
+      "summary": "K9s is a strong blind-vs-blind open from the small blind.",
+      "details": [
+        "Ranges are very wide when folded to SB.",
+        "K9s has good playability and blocks strong king hands.",
+        "Raising denies BB a free realization of equity."
+      ],
+      "whyNotOthers": {
+        "call": "Limping gives up initiative and allows BB to realize equity easily.",
+        "fold": "Too much value is lost by folding a playable hand heads-up."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "BlindVsBlind", "SB Open", "Suited"]
+  },
+  {
+    "id": "pf_open_hero_utg_99",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "UTG", "stackBB": 100, "holeCards": ["9c", "9d"] },
+    "players": [
+      { "position": "UTG", "stackBB": 100 },
+      { "position": "UTG+1", "stackBB": 120 },
+      { "position": "MP", "stackBB": 110 },
+      { "position": "MP+1", "stackBB": 85 },
+      { "position": "CO", "stackBB": 95 },
+      { "position": "BTN", "stackBB": 105 },
+      { "position": "SB", "stackBB": 70 },
+      { "position": "BB", "stackBB": 80 }
+    ],
+    "pot": { "currentSizeBB": 1.5 },
+    "preflopAction": [],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "raise", "sizeOptionsBB": [2.5, 3.0] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 2.5 },
+    "explanation": {
+      "summary": "Pocket nines are a clear open from UTG in an 8-handed cash game.",
+      "details": [
+        "99 performs well versus calling ranges and weaker pairs.",
+        "Opening keeps initiative and allows value extraction.",
+        "A smaller open keeps pots controlled out of position."
+      ],
+      "whyNotOthers": {
+        "fold": "99 is far too strong to fold from UTG in cash games."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Open", "UTG", "PocketPair"]
+  },
+  {
+    "id": "pf_call_hero_btn_55_vs_co_open",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BTN", "stackBB": 120, "holeCards": ["5h", "5s"] },
+    "players": [
+      { "position": "UTG", "stackBB": 110 },
+      { "position": "UTG+1", "stackBB": 80 },
+      { "position": "MP", "stackBB": 95 },
+      { "position": "MP+1", "stackBB": 100 },
+      { "position": "CO", "stackBB": 120 },
+      { "position": "BTN", "stackBB": 120 },
+      { "position": "SB", "stackBB": 65 },
+      { "position": "BB", "stackBB": 70 }
+    ],
+    "pot": { "currentSizeBB": 4.0 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "raise", "sizeBB": 2.5 }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 2.5 },
+      { "type": "raise", "sizeOptionsBB": [8.5, 9.5] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "On the button, small pocket pairs prefer calling to set-mine.",
+      "details": [
+        "Deep stacks make flopping a set profitable.",
+        "Position allows controlled postflop play.",
+        "3-betting turns the hand into a bluff unnecessarily."
+      ],
+      "whyNotOthers": {
+        "raise": "55 lacks value and fold equity as a 3-bet versus a CO range.",
+        "fold": "Calling is profitable given implied odds and position."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Call", "Button", "PocketPair", "VsOpen"]
+  },
+  {
+    "id": "pf_4bet_hero_btn_qq_vs_sb_3bet",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BTN", "stackBB": 100, "holeCards": ["Qc", "Qd"] },
+    "players": [
+      { "position": "UTG", "stackBB": 80 },
+      { "position": "UTG+1", "stackBB": 100 },
+      { "position": "MP", "stackBB": 120 },
+      { "position": "MP+1", "stackBB": 110 },
+      { "position": "CO", "stackBB": 70 },
+      { "position": "BTN", "stackBB": 100 },
+      { "position": "SB", "stackBB": 95 },
+      { "position": "BB", "stackBB": 60 }
+    ],
+    "pot": { "currentSizeBB": 13.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" },
+      { "position": "BTN", "action": "raise", "sizeBB": 2.5 },
+      { "position": "SB", "action": "raise", "sizeBB": 9 }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 6.5 },
+      { "type": "raise", "sizeOptionsBB": [22, 24] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 24 },
+    "explanation": {
+      "summary": "Queens are strong enough to 4-bet for value versus a blind 3-bet.",
+      "details": [
+        "SB 3-bet ranges include many worse hands.",
+        "4-betting denies equity and defines the hand early.",
+        "Calling invites BB and creates tough postflop spots."
+      ],
+      "whyNotOthers": {
+        "call": "Calling leaves you vulnerable in multiway or awkward SPR situations.",
+        "fold": "QQ is far too strong to fold in this configuration."
+      }
+    },
+    "difficulty": "Medium",
+    "tags": ["Preflop", "4Bet", "Button", "PocketPair", "Vs3Bet"]
+  },
+  {
+    "id": "pf_fold_hero_mp_a9o_vs_utg_open",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "MP", "stackBB": 100, "holeCards": ["Ah", "9d"] },
+    "players": [
+      { "position": "UTG", "stackBB": 115 },
+      { "position": "UTG+1", "stackBB": 70 },
+      { "position": "MP", "stackBB": 100 },
+      { "position": "MP+1", "stackBB": 120 },
+      { "position": "CO", "stackBB": 105 },
+      { "position": "BTN", "stackBB": 85 },
+      { "position": "SB", "stackBB": 90 },
+      { "position": "BB", "stackBB": 110 }
+    ],
+    "pot": { "currentSizeBB": 4.0 },
+    "preflopAction": [
+      { "position": "UTG", "action": "raise", "sizeBB": 2.5 },
+      { "position": "UTG+1", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 2.5 },
+      { "type": "raise", "sizeOptionsBB": [8.5, 9.5] }
+    ],
+    "correctAction": { "type": "fold" },
+    "explanation": {
+      "summary": "A9 offsuit is dominated versus a tight UTG opening range.",
+      "details": [
+        "UTG ranges contain many stronger aces.",
+        "Calling leads to difficult postflop decisions.",
+        "3-betting lacks value and bluff credibility."
+      ],
+      "whyNotOthers": {
+        "call": "You are often dominated and lack strong playability.",
+        "raise": "A9o performs poorly as a 3-bet versus UTG."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Fold", "MP", "VsOpen", "Offsuit"]
+  },
+  {
+    "id": "pf_bb_3bet_hero_bb_a5s_vs_co_open",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BB", "stackBB": 110, "holeCards": ["As", "5s"] },
+    "players": [
+      { "position": "UTG", "stackBB": 85 },
+      { "position": "UTG+1", "stackBB": 110 },
+      { "position": "MP", "stackBB": 105 },
+      { "position": "MP+1", "stackBB": 90 },
+      { "position": "CO", "stackBB": 120 },
+      { "position": "BTN", "stackBB": 70 },
+      { "position": "SB", "stackBB": 80 },
+      { "position": "BB", "stackBB": 110 }
+    ],
+    "pot": { "currentSizeBB": 4.0 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "raise", "sizeBB": 2.5 },
+      { "position": "BTN", "action": "fold" },
+      { "position": "SB", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 1.5 },
+      { "type": "raise", "sizeOptionsBB": [8.5, 9.5] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 9.5 },
+    "explanation": {
+      "summary": "A5 suited is a strong 3-bet bluff candidate from the big blind.",
+      "details": [
+        "You block premium aces in CO's range.",
+        "Suited wheel aces have good postflop equity.",
+        "3-betting pressures wide CO opens."
+      ],
+      "whyNotOthers": {
+        "call": "Calling misses fold equity and plays passively out of position.",
+        "fold": "A5s has enough value and blockers to continue aggressively."
+      }
+    },
+    "difficulty": "Medium",
+    "tags": ["Preflop", "3Bet", "BB", "Suited", "VsOpen"]
+  },
+  {
+    "id": "pf_open_hero_btn_qts",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "BTN", "stackBB": 70, "holeCards": ["Qh", "Ts"] },
+    "players": [
+      { "position": "UTG", "stackBB": 95 },
+      { "position": "UTG+1", "stackBB": 100 },
+      { "position": "MP", "stackBB": 110 },
+      { "position": "MP+1", "stackBB": 120 },
+      { "position": "CO", "stackBB": 75 },
+      { "position": "BTN", "stackBB": 70 },
+      { "position": "SB", "stackBB": 60 },
+      { "position": "BB", "stackBB": 80 }
+    ],
+    "pot": { "currentSizeBB": 1.5 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "raise", "sizeOptionsBB": [2.5, 3.0] }
+    ],
+    "correctAction": { "type": "raise", "sizeBB": 2.5 },
+    "explanation": {
+      "summary": "QTs is a standard open from the button when folded to.",
+      "details": [
+        "Button position allows very wide opening ranges.",
+        "QTs has strong playability and straight/flush potential.",
+        "Opening pressures blinds with positional advantage."
+      ],
+      "whyNotOthers": {
+        "fold": "Folding gives up a profitable steal opportunity."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Open", "Button", "Suited"]
+  },
+  {
+    "id": "pf_call_hero_sb_jts_vs_btn_open",
+    "gameType": "Cash",
+    "tableSize": 8,
+    "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
+    "hero": { "position": "SB", "stackBB": 60, "holeCards": ["Jh", "Ts"] },
+    "players": [
+      { "position": "UTG", "stackBB": 85 },
+      { "position": "UTG+1", "stackBB": 110 },
+      { "position": "MP", "stackBB": 105 },
+      { "position": "MP+1", "stackBB": 90 },
+      { "position": "CO", "stackBB": 120 },
+      { "position": "BTN", "stackBB": 70 },
+      { "position": "SB", "stackBB": 60 },
+      { "position": "BB", "stackBB": 65 }
+    ],
+    "pot": { "currentSizeBB": 4.0 },
+    "preflopAction": [
+      { "position": "UTG", "action": "fold" },
+      { "position": "UTG+1", "action": "fold" },
+      { "position": "MP", "action": "fold" },
+      { "position": "MP+1", "action": "fold" },
+      { "position": "CO", "action": "fold" },
+      { "position": "BTN", "action": "raise", "sizeBB": 2.5 }
+    ],
+    "heroTurn": true,
+    "availableActions": [
+      { "type": "fold" },
+      { "type": "call", "costBB": 2.0 },
+      { "type": "raise", "sizeOptionsBB": [9.0, 10.0] }
+    ],
+    "correctAction": { "type": "call" },
+    "explanation": {
+      "summary": "JTs plays well as a call from the small blind versus a button open.",
+      "details": [
+        "The hand has strong connectivity and equity realization.",
+        "Calling keeps weaker hands in BTN's range.",
+        "Stack depth limits the value of aggressive 3-bets."
+      ],
+      "whyNotOthers": {
+        "raise": "3-betting bloats the pot out of position with a drawing hand.",
+        "fold": "JTs has enough equity to continue profitably."
+      }
+    },
+    "difficulty": "Easy",
+    "tags": ["Preflop", "Call", "SmallBlind", "Suited", "VsOpen"]
+  }
+]
