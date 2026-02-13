@@ -58,6 +58,12 @@ final class SituationViewModel: ObservableObject {
             isCorrect: correct
         )
 
+        StatsManager.shared.record(
+            situation: situation,
+            selectedAction: action,
+            isCorrect: correct
+        )
+
         showFeedback = true
     }
 }
