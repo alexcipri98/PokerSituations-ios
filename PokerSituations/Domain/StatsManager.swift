@@ -97,6 +97,38 @@ final class StatsManager {
         PositionStat(results: store.loadAll())
     }
     
+    // MARK: - Failed Situations (not yet corrected)
+    
+    /// Returns the most recent failed result for each situation that hasn't been corrected since.
+    /// A situation is "pending" if the last attempt was incorrect.
+    func pendingMistakes() -> [SituationResult] {
+        let results = store.loadAll()
+        
+        // Group by situationID, keep only the latest result per situation
+        var latestBySituation: [String: SituationResult] = [:]
+        for result in results {
+            if let existing = latestBySituation[result.situationID] {
+                if result.date > existing.date {
+                    latestBySituation[result.situationID] = result
+                }
+            } else {
+                latestBySituation[result.situationID] = result
+            }
+        }
+        
+        // Filter only those whose last attempt was incorrect
+        return latestBySituation.values
+            .filter { !$0.isCorrect }
+            .sorted { $0.date > $1.date }
+    }
+    
+    /// Number of times a situation has been failed
+    func failCount(for situationID: String) -> Int {
+        store.loadAll()
+            .filter { $0.situationID == situationID && !$0.isCorrect }
+            .count
+    }
+    
     // MARK: - Reset
     
     func reset() {

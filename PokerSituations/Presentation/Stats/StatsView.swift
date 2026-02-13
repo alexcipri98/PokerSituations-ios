@@ -10,6 +10,7 @@ import SwiftUI
 struct StatsView: View {
     @StateObject private var viewModel = StatsViewModel()
     @Environment(\.dismiss) private var dismiss
+    @State private var showMistakes = false
     
     var body: some View {
         ZStack {
@@ -26,6 +27,7 @@ struct StatsView: View {
                     
                     if viewModel.hasData {
                         globalScoreCard
+                        mistakesButton
                         coachFeedbackCard
                         positionSection
                     } else {
@@ -37,6 +39,9 @@ struct StatsView: View {
             }
         }
         .onAppear { viewModel.refresh() }
+        .fullScreenCover(isPresented: $showMistakes) {
+            MistakesView()
+        }
     }
     
     // MARK: - Header
@@ -106,6 +111,49 @@ struct StatsView: View {
                         .strokeBorder(tierColor(viewModel.globalTier).opacity(0.2), lineWidth: 1)
                 )
         )
+    }
+    
+    // MARK: - Mistakes Button
+    
+    private var mistakesButton: some View {
+        Button(action: { showMistakes = true }) {
+            HStack(spacing: 12) {
+                Image(systemName: "arrow.counterclockwise")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundColor(Color(hex: "#E74C3C"))
+                    .frame(width: 40, height: 40)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .fill(Color(hex: "#E74C3C").opacity(0.12))
+                    )
+                
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Rehacer errores")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundColor(.white)
+                    
+                    Text("Practica las situaciones que fallaste")
+                        .font(.system(size: 12))
+                        .foregroundColor(.white.opacity(0.4))
+                }
+                
+                Spacer()
+                
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundColor(.white.opacity(0.3))
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color.white.opacity(0.04))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .strokeBorder(Color(hex: "#E74C3C").opacity(0.15), lineWidth: 1)
+                    )
+            )
+        }
+        .buttonStyle(.plain)
     }
     
     // MARK: - Coach Feedback
