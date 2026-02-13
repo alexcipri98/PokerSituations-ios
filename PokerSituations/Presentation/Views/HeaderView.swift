@@ -10,10 +10,34 @@ import SwiftUI
 struct HeaderView: View {
     let situation: PokerSituation
     var onStatsTapped: (() -> Void)? = nil
+    var onLearningTapped: (() -> Void)? = nil
 
     var body: some View {
-        HStack {
+        HStack(spacing: 10) {
             Spacer()
+
+            if let onLearningTapped {
+                Button(action: onLearningTapped) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "book.fill")
+                            .font(.system(size: 13, weight: .semibold))
+                        
+                        Text("Aprender")
+                            .font(.system(size: 13, weight: .semibold))
+                    }
+                    .foregroundColor(Color(hex: "#5B7FFF"))
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(
+                        Capsule()
+                            .fill(Color(hex: "#5B7FFF").opacity(0.12))
+                            .overlay(
+                                Capsule()
+                                    .strokeBorder(Color(hex: "#5B7FFF").opacity(0.3), lineWidth: 1)
+                            )
+                    )
+                }
+            }
 
             if let onStatsTapped {
                 Button(action: onStatsTapped) {
