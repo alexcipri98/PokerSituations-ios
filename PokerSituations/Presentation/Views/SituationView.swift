@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SituationView: View {
     @StateObject private var viewModel = SituationViewModel()
+    @State private var showStats = false
+    @State private var showLearning = false
 
     var body: some View {
         ZStack {
@@ -24,7 +26,11 @@ struct SituationView: View {
                 VStack(spacing: 12) {
 
                     // Header
-                    HeaderView(situation: situation)
+                    HeaderView(
+                        situation: situation,
+                        onStatsTapped: { showStats = true },
+                        onLearningTapped: { showLearning = true }
+                    )
                         .padding(.top, 8)
                         .padding(.horizontal)
 
@@ -69,8 +75,15 @@ struct SituationView: View {
                     onNext: viewModel.loadNext
                 )
             }
-        }.onAppear {
+        }
+        .onAppear {
             viewModel.load()
+        }
+        .fullScreenCover(isPresented: $showStats) {
+            StatsView()
+        }
+        .fullScreenCover(isPresented: $showLearning) {
+            LearningView()
         }
     }
 }
