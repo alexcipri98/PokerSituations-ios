@@ -11,6 +11,8 @@ struct FeedbackView: View {
     let wasCorrect: Bool
     let explanation: Explanation
     let onNext: () -> Void
+    
+    @State private var showWhyNotOthers = false
 
     var body: some View {
         ZStack {
@@ -29,13 +31,59 @@ struct FeedbackView: View {
 
             // Explanation box
             VStack(alignment: .leading, spacing: 12) {
-                Text(explanation.summary)
+                Text(explanation.localizedSummary)
                     .font(.headline)
                     .foregroundColor(.white)
 
-                ForEach(explanation.details, id: \.self) { line in
+                ForEach(explanation.localizedDetails, id: \.self) { line in
                     Text("• \(line)")
                         .foregroundColor(.gray)
+                }
+                
+                // Why not others?
+                if !explanation.localizedWhyNotOthers.isEmpty {
+                    Divider()
+                        .background(Color.gray.opacity(0.3))
+                    
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.25)) {
+                            showWhyNotOthers.toggle()
+                        }
+                    } label: {
+                        HStack {
+                            Text(L10n.feedbackWhyNotOthers)
+                                .font(.subheadline)
+                                .fontWeight(.semibold)
+                                .foregroundColor(Color(hex: "#5B7FFF"))
+                            
+                            Spacer()
+                            
+                            Image(systemName: "chevron.down")
+                                .font(.caption)
+                                .foregroundColor(Color(hex: "#5B7FFF"))
+                                .rotationEffect(.degrees(showWhyNotOthers ? 180 : 0))
+                        }
+                    }
+                    
+                    if showWhyNotOthers {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(explanation.localizedWhyNotOthers.sorted(by: { $0.key < $1.key }), id: \.key) { action, reason in
+                                HStack(alignment: .top, spacing: 8) {
+                                    Text(action.uppercased())
+                                        .font(.caption)
+                                        .fontWeight(.bold)
+                                        .foregroundColor(.orange)
+                                        .frame(width: 50, alignment: .leading)
+                                    
+                                    Text(reason)
+                                        .font(.caption)
+                                        .foregroundColor(.gray)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                        }
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                    }
                 }
             }
             .padding()

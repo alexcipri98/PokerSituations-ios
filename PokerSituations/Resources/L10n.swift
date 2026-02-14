@@ -154,4 +154,24 @@ enum L10n {
     static let glossarySubtitle = NSLocalizedString("glossary.subtitle", comment: "")
     static let glossarySearch = NSLocalizedString("glossary.search", comment: "")
     static let glossaryNoResults = NSLocalizedString("glossary.no_results", comment: "")
+    
+    // MARK: - Feedback (extra)
+    static let feedbackWhyNotOthers = NSLocalizedString("feedback.why_not_others", comment: "")
+    
+    // MARK: - Table UI
+    static let yourCards = NSLocalizedString("table.your_cards", comment: "")
+    static let currentPot = NSLocalizedString("table.current_pot", comment: "")
+    static let activePot = NSLocalizedString("table.active_pot", comment: "")
+    static let you = NSLocalizedString("table.you", comment: "")
+    
+    // MARK: - Actions
+    static let actionFold = NSLocalizedString("action.fold", comment: "")
+    static let actionCall = NSLocalizedString("action.call", comment: "")
+    static let actionRaise = NSLocalizedString("action.raise", comment: "")
+    static let actionBet = NSLocalizedString("action.bet", comment: "")
+    static let actionAllIn = NSLocalizedString("action.allin", comment: "")
+    static let actionOpen = NSLocalizedString("action.open", comment: "")
+    static let action3Bet = NSLocalizedString("action.3bet", comment: "")
+    static let action4Bet = NSLocalizedString("action.4bet", comment: "")
+    static let actionReRaise = NSLocalizedString("action.reraise", comment: "")
 }

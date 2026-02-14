@@ -15,6 +15,7 @@
 "feedback.correct" = "Well played";
 "feedback.incorrect" = "Suboptimal decision";
 "feedback.next" = "NEXT SITUATION";
+"feedback.why_not_others" = "Why not other options?";
 
 // MARK: - Onboarding
 "onboarding.step_of" = "STEP %d OF %d";
@@ -220,3 +221,20 @@
 "glossary.utg.def" = "The first position to act preflop. The worst position because you act without information.";
 "glossary.value_bet" = "Value Bet";
 "glossary.value_bet.def" = "A bet made with a strong hand to extract value from worse hands that will call.";
+
+// MARK: - Table UI
+"table.your_cards" = "YOUR CARDS";
+"table.current_pot" = "CURRENT POT";
+"table.active_pot" = "ACTIVE POT";
+"table.you" = "YOU";
+
+// MARK: - Actions
+"action.fold" = "FOLD";
+"action.call" = "CALL";
+"action.raise" = "RAISE";
+"action.bet" = "BET";
+"action.allin" = "ALL-IN";
+"action.open" = "OPEN";
+"action.3bet" = "3BET";
+"action.4bet" = "4BET";
+"action.reraise" = "RERAISE";
