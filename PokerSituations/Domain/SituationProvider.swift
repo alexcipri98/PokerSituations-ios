@@ -74,6 +74,11 @@ final class SituationProvider {
         }
     }
 
+    /// Busca una situación por su ID
+    func find(byID id: String) -> PokerSituation? {
+        situations.first(where: { $0.id == id })
+    }
+
     /// Devuelve la siguiente situación
     func next() -> PokerSituation? {
         guard !situations.isEmpty else { return nil }

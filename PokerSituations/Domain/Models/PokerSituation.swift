@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct PokerSituation: Codable {
+struct PokerSituation: Codable, Identifiable {
     let id: String
     let gameType: GameType
     let tableSize: Int
