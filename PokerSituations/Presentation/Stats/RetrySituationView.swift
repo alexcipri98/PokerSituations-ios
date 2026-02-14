@@ -36,7 +36,7 @@ struct RetrySituationView: View {
                     
                     Spacer()
                     
-                    Text("REINTENTO")
+                    Text(L10n.retryBadge)
                         .font(.system(size: 11, weight: .bold))
                         .tracking(2)
                         .foregroundColor(Color(hex: "#E74C3C"))

@@ -58,11 +58,11 @@ struct MistakesView: View {
             }
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("REHACER ERRORES")
+                Text(L10n.mistakesTitle)
                     .font(.system(size: 22, weight: .black))
                     .foregroundColor(Color(hex: "#E74C3C"))
                 
-                Text("SITUACIONES CRÍTICAS PENDIENTES")
+                Text(L10n.mistakesSubtitle)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.5)
                     .foregroundColor(.white.opacity(0.4))
@@ -100,11 +100,11 @@ struct MistakesView: View {
                 .font(.system(size: 48))
                 .foregroundColor(Color(hex: "#00C896").opacity(0.3))
             
-            Text("¡Sin errores pendientes!")
+            Text(L10n.mistakesEmptyTitle)
                 .font(.system(size: 20, weight: .bold))
                 .foregroundColor(.white.opacity(0.5))
             
-            Text("Has corregido todas tus situaciones falladas. ¡Sigue así!")
+            Text(L10n.mistakesEmptySubtitle)
                 .font(.system(size: 14))
                 .foregroundColor(.white.opacity(0.3))
                 .multilineTextAlignment(.center)
@@ -123,7 +123,7 @@ struct MistakesView: View {
                 .font(.system(size: 16))
                 .foregroundColor(Color(hex: "#E74C3C").opacity(0.6))
             
-            Text("LAS SITUACIONES QUE FALLAS REPETIDAMENTE APARECEN ARRIBA. REHACERLAS ES CLAVE PARA FIJAR CONCEPTOS GTO.")
+            Text(L10n.mistakesTip)
                 .font(.system(size: 11, weight: .semibold))
                 .tracking(0.5)
                 .foregroundColor(.white.opacity(0.5))
@@ -184,7 +184,7 @@ struct MistakeRow: View {
                             Text("•")
                                 .foregroundColor(.white.opacity(0.2))
                             
-                            Text("×\(failCount) fallos")
+                            Text(L10n.mistakesFailCount(failCount))
                                 .font(.system(size: 12, weight: .semibold))
                                 .foregroundColor(Color(hex: "#E74C3C").opacity(0.7))
                         }

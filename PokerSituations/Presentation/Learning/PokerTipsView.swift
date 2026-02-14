@@ -15,44 +15,44 @@ struct PokerTip: Identifiable {
     
     static let quickTips: [PokerTip] = [
         PokerTip(
-            title: "Posición es poder",
-            content: "Jugar en posición te da información extra sobre tus oponentes. Desde BTN y CO puedes abrir rangos más amplios porque actúas último postflop.",
-            category: "FUNDAMENTOS"
+            title: NSLocalizedString("tip.1.title", comment: ""),
+            content: NSLocalizedString("tip.1.content", comment: ""),
+            category: NSLocalizedString("tip.1.category", comment: "")
         ),
         PokerTip(
-            title: "Pot Odds básicas",
-            content: "Si necesitas invertir 10€ para ganar un bote de 40€, tus pot odds son 4:1 (20%). Solo necesitas ganar 1 de cada 5 veces para que sea rentable.",
-            category: "MATEMÁTICAS"
+            title: NSLocalizedString("tip.2.title", comment: ""),
+            content: NSLocalizedString("tip.2.content", comment: ""),
+            category: NSLocalizedString("tip.2.category", comment: "")
         ),
         PokerTip(
-            title: "El concepto de 3-Bet",
-            content: "Una 3-bet preflop muestra fuerza y reduce el campo. Hazla con manos premium y también como bluff con manos que tienen buen equity (como suited connectors).",
-            category: "ESTRATEGIA"
+            title: NSLocalizedString("tip.3.title", comment: ""),
+            content: NSLocalizedString("tip.3.content", comment: ""),
+            category: NSLocalizedString("tip.3.category", comment: "")
         ),
         PokerTip(
-            title: "Defiende tus ciegas",
-            content: "No defiendas todas las manos desde BB, pero tampoco foldees demasiado. Contra un open de BTN, defiende con un rango amplio ya que tienes buen precio.",
-            category: "CIEGAS"
+            title: NSLocalizedString("tip.4.title", comment: ""),
+            content: NSLocalizedString("tip.4.content", comment: ""),
+            category: NSLocalizedString("tip.4.category", comment: "")
         ),
         PokerTip(
-            title: "Sizing del C-Bet",
-            content: "En boards secos (ej: K♠ 7♦ 2♣) usa c-bets pequeñas (25-33% del bote). En boards conectados, usa sizings más grandes (66-75%) para proteger tu rango.",
-            category: "POSTFLOP"
+            title: NSLocalizedString("tip.5.title", comment: ""),
+            content: NSLocalizedString("tip.5.content", comment: ""),
+            category: NSLocalizedString("tip.5.category", comment: "")
         ),
         PokerTip(
-            title: "Fold Equity",
-            content: "Un all-in no solo gana cuando tienes la mejor mano. La fold equity es el valor añadido de que tu oponente foldee. Con 15BB o menos, el push/fold es clave.",
-            category: "TORNEOS"
+            title: NSLocalizedString("tip.6.title", comment: ""),
+            content: NSLocalizedString("tip.6.content", comment: ""),
+            category: NSLocalizedString("tip.6.category", comment: "")
         ),
         PokerTip(
-            title: "ICM en burbuja",
-            content: "Cerca de los premios, el valor de tus fichas cambia. Evita coinflips innecesarios y presiona a los stacks cortos que no pueden arriesgar su torneo.",
-            category: "TORNEOS"
+            title: NSLocalizedString("tip.7.title", comment: ""),
+            content: NSLocalizedString("tip.7.content", comment: ""),
+            category: NSLocalizedString("tip.7.category", comment: "")
         ),
         PokerTip(
-            title: "Bloqueo y desbloqueo",
-            content: "Si tienes el A♠ en un board con 3 espadas, bloqueas el nut flush de tu oponente. Esto hace que tus bluffs sean más efectivos en esa situación.",
-            category: "AVANZADO"
+            title: NSLocalizedString("tip.8.title", comment: ""),
+            content: NSLocalizedString("tip.8.content", comment: ""),
+            category: NSLocalizedString("tip.8.category", comment: "")
         )
     ]
 }
@@ -83,11 +83,11 @@ struct PokerTipsView: View {
                         }
                         
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("CONSEJOS GTO")
+                            Text(L10n.tipsTitle)
                                 .font(.system(size: 22, weight: .black))
                                 .foregroundColor(.white)
                             
-                            Text("ESTRATEGIA Y CONCEPTOS")
+                            Text(L10n.tipsSubtitle)
                                 .font(.system(size: 11, weight: .semibold))
                                 .tracking(1.5)
                                 .foregroundColor(.white.opacity(0.4))

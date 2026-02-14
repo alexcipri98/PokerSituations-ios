@@ -80,7 +80,7 @@ final class StatsViewModel: ObservableObject {
     
     private func generateCoachFeedback(byPosition: [Position: PositionStat], global: PositionStat) -> String {
         guard global.total >= 3 else {
-            return "Aún no tienes suficientes datos para un análisis detallado. ¡Sigue practicando y vuelve pronto!"
+            return L10n.coachNotEnoughData
         }
         
         let sorted = byPosition
@@ -88,29 +88,29 @@ final class StatsViewModel: ObservableObject {
             .sorted { $0.value.accuracy > $1.value.accuracy }
         
         guard let best = sorted.first, let worst = sorted.last, sorted.count >= 2 else {
-            return "Sigue jugando más situaciones en distintas posiciones para obtener un análisis completo."
+            return L10n.coachNeedMorePositions
         }
         
         var feedback = ""
         
         if best.value.accuracyPercent >= 80 {
-            feedback += "Juegas muy bien desde \(best.key.rawValue) con un \(best.value.accuracyPercent)% de acierto. "
+            feedback += L10n.coachBestPosition(best.key.rawValue, best.value.accuracyPercent)
         }
         
         if worst.value.accuracyPercent < 60 && worst.key != best.key {
-            feedback += "Sin embargo, necesitas mejorar en \(worst.key.rawValue) donde solo aciertas el \(worst.value.accuracyPercent)%. "
+            feedback += L10n.coachWorstPosition(worst.key.rawValue, worst.value.accuracyPercent)
         }
         
         let blindPositions = byPosition.filter { $0.key == .SB || $0.key == .BB }
         let blindAvg = blindPositions.values.reduce(0) { $0 + $1.accuracyPercent } / max(blindPositions.count, 1)
         if blindAvg < 60 && !blindPositions.isEmpty {
-            feedback += "Tu juego desde las ciegas (SB/BB) es un punto débil — trabaja en defender mejor tu rango."
+            feedback += L10n.coachBlindsWeak
         } else if blindAvg >= 80 && !blindPositions.isEmpty {
-            feedback += "Tu defensa desde las ciegas es sólida, ¡sigue así!"
+            feedback += L10n.coachBlindsStrong
         }
         
         if feedback.isEmpty {
-            feedback = "Tu rendimiento es equilibrado. Sigue practicando para identificar patrones más claros."
+            feedback = L10n.coachBalanced
         }
         
         return feedback

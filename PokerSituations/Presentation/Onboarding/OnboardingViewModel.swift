@@ -19,49 +19,49 @@ final class OnboardingViewModel: ObservableObject {
         OnboardingQuestion(
             id: 0,
             icon: "clock.fill",
-            category: "EXPERIENCIA PROFESIONAL",
-            question: "¿Cuánto tiempo llevas jugando a nivel profesional?",
+            category: L10n.onboardingQ1Category,
+            question: L10n.onboardingQ1Question,
             options: [
-                "Menos de 1 año",
-                "1 a 3 años",
-                "3 a 5 años",
-                "Más de 5 años"
+                L10n.onboardingQ1Opt1,
+                L10n.onboardingQ1Opt2,
+                L10n.onboardingQ1Opt3,
+                L10n.onboardingQ1Opt4
             ]
         ),
         OnboardingQuestion(
             id: 1,
             icon: "dollarsign.circle.fill",
-            category: "PRESUPUESTO SEMANAL",
-            question: "¿Cuánto dinero sueles destinar a la semana a torneos o partidas?",
+            category: L10n.onboardingQ2Category,
+            question: L10n.onboardingQ2Question,
             options: [
-                "Menos de 50€",
-                "50€ – 200€",
-                "200€ – 500€",
-                "Más de 500€"
+                L10n.onboardingQ2Opt1,
+                L10n.onboardingQ2Opt2,
+                L10n.onboardingQ2Opt3,
+                L10n.onboardingQ2Opt4
             ]
         ),
         OnboardingQuestion(
             id: 2,
             icon: "flame.fill",
-            category: "ESTILO DE JUEGO",
-            question: "¿Cómo definirías tu estilo de juego?",
+            category: L10n.onboardingQ3Category,
+            question: L10n.onboardingQ3Question,
             options: [
-                "Conservador (tight-passive)",
-                "Equilibrado (tight-aggressive)",
-                "Agresivo (loose-aggressive)",
-                "Superagresivo (maniac)"
+                L10n.onboardingQ3Opt1,
+                L10n.onboardingQ3Opt2,
+                L10n.onboardingQ3Opt3,
+                L10n.onboardingQ3Opt4
             ]
         ),
         OnboardingQuestion(
             id: 3,
             icon: "suit.spade.fill",
-            category: "MODALIDAD PREFERIDA",
-            question: "¿Qué modalidad de poker juegas con más frecuencia?",
+            category: L10n.onboardingQ4Category,
+            question: L10n.onboardingQ4Question,
             options: [
-                "Cash Game",
-                "Torneos MTT",
-                "Sit & Go",
-                "Varias modalidades"
+                L10n.onboardingQ4Opt1,
+                L10n.onboardingQ4Opt2,
+                L10n.onboardingQ4Opt3,
+                L10n.onboardingQ4Opt4
             ]
         )
     ]

@@ -22,7 +22,7 @@ struct FeedbackView: View {
                 .foregroundColor(wasCorrect ? .green : .red)
 
             // Title
-            Text(wasCorrect ? "Well played" : "Suboptimal decision")
+            Text(wasCorrect ? L10n.feedbackCorrect : L10n.feedbackIncorrect)
                 .font(.title2)
                 .fontWeight(.bold)
                 .foregroundColor(.white)
@@ -45,7 +45,7 @@ struct FeedbackView: View {
 
             // Next button
             Button(action: onNext) {
-                Text("NEXT SITUATION")
+                Text(L10n.feedbackNext)
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
