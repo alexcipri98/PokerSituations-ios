@@ -27,28 +27,28 @@ struct OddsCalculatorView: View {
                     
                     // Pot size input
                     inputSection(
-                        title: "TAMAÑO DEL BOTE",
+                        title: L10n.calcPotSize,
                         icon: "dollarsign.circle.fill",
                         value: $viewModel.potSize,
-                        placeholder: "Ej: 100",
+                        placeholder: L10n.calcPotPlaceholder,
                         color: Color(hex: "#00C896")
                     )
                     
                     // Bet to call
                     inputSection(
-                        title: "APUESTA A PAGAR",
+                        title: L10n.calcBetToCall,
                         icon: "arrow.right.circle.fill",
                         value: $viewModel.betToCall,
-                        placeholder: "Ej: 25",
+                        placeholder: L10n.calcBetPlaceholder,
                         color: Color(hex: "#F5A623")
                     )
                     
                     // Outs
                     inputSection(
-                        title: "OUTS (CARTAS QUE MEJORAN TU MANO)",
+                        title: L10n.calcOutsLabel,
                         icon: "suit.spade.fill",
                         value: $viewModel.outs,
-                        placeholder: "Ej: 9",
+                        placeholder: L10n.calcOutsPlaceholder,
                         color: Color(hex: "#5B7FFF")
                     )
                     
@@ -80,11 +80,11 @@ struct OddsCalculatorView: View {
             }
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("CALCULADORA")
+                Text(L10n.calcTitle)
                     .font(.system(size: 22, weight: .black))
                     .foregroundColor(.white)
                 
-                Text("POT ODDS Y EQUITY")
+                Text(L10n.calcSubtitle)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.5)
                     .foregroundColor(.white.opacity(0.4))
@@ -136,26 +136,26 @@ struct OddsCalculatorView: View {
     
     private var resultsCard: some View {
         VStack(spacing: 16) {
-            Text("RESULTADOS")
+            Text(L10n.calcResults)
                 .font(.system(size: 11, weight: .bold))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.4))
             
             HStack(spacing: 20) {
                 resultItem(
-                    label: "Pot Odds",
+                    label: L10n.calcPotOdds,
                     value: viewModel.potOddsText,
                     color: Color(hex: "#00C896")
                 )
                 
                 resultItem(
-                    label: "Equity necesaria",
+                    label: L10n.calcRequiredEquity,
                     value: viewModel.requiredEquityText,
                     color: Color(hex: "#F5A623")
                 )
                 
                 resultItem(
-                    label: "Equity (outs)",
+                    label: L10n.calcOutsEquity,
                     value: viewModel.outsEquityText,
                     color: Color(hex: "#5B7FFF")
                 )
@@ -205,18 +205,18 @@ struct OddsCalculatorView: View {
     
     private var outsReferenceCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("REFERENCIA DE OUTS")
+            Text(L10n.calcOutsReference)
                 .font(.system(size: 11, weight: .bold))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.4))
             
             VStack(spacing: 8) {
-                outsRow("Flush draw", "9 outs")
-                outsRow("Open-ended straight", "8 outs")
-                outsRow("Gutshot straight", "4 outs")
-                outsRow("Dos overcards", "6 outs")
-                outsRow("Set (pocket pair)", "2 outs")
-                outsRow("Flush + straight draw", "15 outs")
+                outsRow(L10n.calcFlushDraw, "9 outs")
+                outsRow(L10n.calcOESD, "8 outs")
+                outsRow(L10n.calcGutshot, "4 outs")
+                outsRow(L10n.calcOvercards, "6 outs")
+                outsRow(L10n.calcSet, "2 outs")
+                outsRow(L10n.calcComboDraw, "15 outs")
             }
         }
         .padding(18)
@@ -289,9 +289,9 @@ final class OddsCalculatorViewModel: ObservableObject {
         let currentEquity = min(outsCount * 2, 100)
         
         if currentEquity >= requiredEquity {
-            return CalcDecision(isCall: true, text: "CALL rentable (+EV)")
+            return CalcDecision(isCall: true, text: L10n.calcCallEV)
         } else {
-            return CalcDecision(isCall: false, text: "FOLD recomendado (-EV)")
+            return CalcDecision(isCall: false, text: L10n.calcFoldEV)
         }
     }
 }

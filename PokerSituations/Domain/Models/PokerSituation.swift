@@ -93,8 +93,29 @@ struct CorrectAction: Codable {
 
 struct Explanation: Codable {
     let summary: String
+    let spanishSummary: String?
     let details: [String]
+    let spanishDetails: [String]?
     let whyNotOthers: [String: String]
+    let spanishWhyNotOthers: [String: String]?
+    
+    var localizedSummary: String {
+        let lang = Locale.current.language.languageCode?.identifier ?? "en"
+        if lang == "es", let es = spanishSummary { return es }
+        return summary
+    }
+    
+    var localizedDetails: [String] {
+        let lang = Locale.current.language.languageCode?.identifier ?? "en"
+        if lang == "es", let es = spanishDetails { return es }
+        return details
+    }
+    
+    var localizedWhyNotOthers: [String: String] {
+        let lang = Locale.current.language.languageCode?.identifier ?? "en"
+        if lang == "es", let es = spanishWhyNotOthers { return es }
+        return whyNotOthers
+    }
 }
 
 enum ActionType: String, Codable {

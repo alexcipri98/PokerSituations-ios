@@ -58,11 +58,11 @@ struct StatsView: View {
             }
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("TU RENDIMIENTO")
+                Text(L10n.statsTitle)
                     .font(.system(size: 22, weight: .black))
                     .foregroundColor(.white)
                 
-                Text("ANÁLISIS DE JUEGO GTO")
+                Text(L10n.statsSubtitle)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.5)
                     .foregroundColor(.white.opacity(0.4))
@@ -77,7 +77,7 @@ struct StatsView: View {
     
     private var globalScoreCard: some View {
         VStack(spacing: 12) {
-            Text("PUNTUACIÓN GLOBAL")
+            Text(L10n.statsGlobalScore)
                 .font(.system(size: 11, weight: .bold))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.5))
@@ -97,7 +97,7 @@ struct StatsView: View {
                 .tracking(2)
                 .foregroundColor(tierColor(viewModel.globalTier))
             
-            Text("\(viewModel.globalStat.total) situaciones jugadas")
+            Text(L10n.statsSituationsPlayed(viewModel.globalStat.total))
                 .font(.system(size: 13))
                 .foregroundColor(.white.opacity(0.4))
         }
@@ -128,11 +128,11 @@ struct StatsView: View {
                     )
                 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Rehacer errores")
+                    Text(L10n.statsMistakesButton)
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(.white)
                     
-                    Text("Practica las situaciones que fallaste")
+                    Text(L10n.statsMistakesSubtitle)
                         .font(.system(size: 12))
                         .foregroundColor(.white.opacity(0.4))
                 }
@@ -165,7 +165,7 @@ struct StatsView: View {
                     .font(.system(size: 14))
                     .foregroundColor(Color(hex: "#00C896"))
                 
-                Text("FEEDBACK DEL COACH")
+                Text(L10n.statsCoachTitle)
                     .font(.system(size: 11, weight: .bold))
                     .tracking(2)
                     .foregroundColor(Color(hex: "#00C896"))
@@ -193,7 +193,7 @@ struct StatsView: View {
     
     private var positionSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("PRECISIÓN POR POSICIÓN")
+            Text(L10n.statsPositionTitle)
                 .font(.system(size: 11, weight: .bold))
                 .tracking(2)
                 .foregroundColor(.white.opacity(0.4))
@@ -213,11 +213,11 @@ struct StatsView: View {
                 .font(.system(size: 48))
                 .foregroundColor(.white.opacity(0.15))
             
-            Text("Sin datos aún")
+            Text(L10n.statsEmptyTitle)
                 .font(.system(size: 20, weight: .bold))
                 .foregroundColor(.white.opacity(0.5))
             
-            Text("Juega algunas situaciones para ver tus estadísticas aquí.")
+            Text(L10n.statsEmptySubtitle)
                 .font(.system(size: 14))
                 .foregroundColor(.white.opacity(0.3))
                 .multilineTextAlignment(.center)
@@ -268,7 +268,7 @@ struct PositionStatCard: View {
                             .font(.system(size: 13, weight: .bold))
                             .foregroundColor(.white)
                         
-                        Text("\(row.stat.total) situaciones")
+                        Text(L10n.statsSituationsCount(row.stat.total))
                             .font(.system(size: 11))
                             .foregroundColor(.white.opacity(0.4))
                     }

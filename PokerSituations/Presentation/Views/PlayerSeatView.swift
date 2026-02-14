@@ -6,7 +6,7 @@ struct PlayerSeatView: View {
     var body: some View {
         VStack(spacing: 4) {
             if seat.isHero {
-                Text("YOU")
+                Text(L10n.you)
                     .font(.caption2)
                     .fontWeight(.bold)
                     .foregroundColor(.green)
@@ -45,7 +45,7 @@ struct PlayerSeatView: View {
         if let action = seat.action {
             switch action.action {
             case .fold:
-                Text("FOLD")
+                Text(L10n.actionFold)
                     .font(.caption2)
                     .foregroundColor(.gray)
 
@@ -55,7 +55,7 @@ struct PlayerSeatView: View {
                     .foregroundColor(badgeColor)
 
             case .call:
-                Text("CALL")
+                Text(L10n.actionCall)
                     .font(.caption2)
                     .foregroundColor(.green)
 
@@ -94,10 +94,10 @@ struct PlayerSeatView: View {
 
     private var aggressionLabel: String {
         switch seat.aggressionType {
-        case .open: return "OPEN"
-        case .threeBet: return "3BET"
-        case .fourBet: return "4BET"
-        case .reRaise: return "RERAISE"
+        case .open: return L10n.actionOpen
+        case .threeBet: return L10n.action3Bet
+        case .fourBet: return L10n.action4Bet
+        case .reRaise: return L10n.actionReRaise
         default: return ""
         }
     }

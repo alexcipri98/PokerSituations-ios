@@ -18,17 +18,17 @@ struct EmptyStateView: View {
                 .font(.system(size: 48))
                 .foregroundColor(.white.opacity(0.6))
 
-            Text("No situations available")
+            Text(L10n.emptyTitle)
                 .font(.headline)
                 .foregroundColor(.white)
 
-            Text("Check your connection and try again.")
+            Text(L10n.emptySubtitle)
                 .font(.subheadline)
                 .foregroundColor(.white.opacity(0.7))
                 .multilineTextAlignment(.center)
 
             Button(action: onRetry) {
-                Text("Retry")
+                Text(L10n.emptyRetry)
                     .font(.headline)
                     .padding(.horizontal, 36)
                     .padding(.vertical, 12)

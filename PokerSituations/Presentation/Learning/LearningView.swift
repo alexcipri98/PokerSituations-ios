@@ -29,15 +29,15 @@ struct LearningView: View {
                         HStack(spacing: 14) {
                             LearningSectionCard(
                                 icon: "lightbulb.fill",
-                                title: "Consejos GTO",
-                                subtitle: "Estrategia y conceptos clave",
+                                title: L10n.learningTipsTitle,
+                                subtitle: L10n.learningTipsSubtitle,
                                 color: Color(hex: "#F5A623")
                             ) { selectedSection = .tips }
                             
                             LearningSectionCard(
                                 icon: "tablecells.fill",
-                                title: "Tablas de Rango",
-                                subtitle: "Rangos preflop por posición",
+                                title: L10n.learningRangesTitle,
+                                subtitle: L10n.learningRangesSubtitle,
                                 color: Color(hex: "#00C896")
                             ) { selectedSection = .rangeTables }
                         }
@@ -45,15 +45,15 @@ struct LearningView: View {
                         HStack(spacing: 14) {
                             LearningSectionCard(
                                 icon: "function",
-                                title: "Calculadora",
-                                subtitle: "Pot odds y equity",
+                                title: L10n.learningCalculatorTitle,
+                                subtitle: L10n.learningCalculatorSubtitle,
                                 color: Color(hex: "#5B7FFF")
                             ) { selectedSection = .calculator }
                             
                             LearningSectionCard(
                                 icon: "book.fill",
-                                title: "Glosario",
-                                subtitle: "Términos de poker",
+                                title: L10n.learningGlossaryTitle,
+                                subtitle: L10n.learningGlossarySubtitle,
                                 color: Color(hex: "#E74C3C")
                             ) { selectedSection = .glossary }
                         }
@@ -94,11 +94,11 @@ struct LearningView: View {
             }
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("APRENDIZAJE")
+                Text(L10n.learningTitle)
                     .font(.system(size: 22, weight: .black))
                     .foregroundColor(.white)
                 
-                Text("MEJORA TU JUEGO")
+                Text(L10n.learningSubtitle)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.5)
                     .foregroundColor(.white.opacity(0.4))
@@ -113,7 +113,7 @@ struct LearningView: View {
     
     private var quickTipsSection: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("CONSEJO RÁPIDO")
+            Text(L10n.learningQuickTip)
                 .font(.system(size: 11, weight: .bold))
                 .tracking(2)
                 .foregroundColor(Color(hex: "#F5A623"))

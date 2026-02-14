@@ -32,13 +32,22 @@
     "correctAction": { "type": "raise", "sizeBB": 11 },
     "explanation": {
       "summary": "AK offsuit is strong enough to 3-bet for value on the button.",
+      "spanishSummary": "AK offsuit es lo suficientemente fuerte para hacer 3-bet por valor en el botón.",
       "details": [
         "You dominate many hands in UTG+1's opening range.",
         "Raising builds the pot while keeping positional advantage."
       ],
+      "spanishDetails": [
+        "Dominas muchas manos del rango de apertura de UTG+1.",
+        "Subir construye el bote manteniendo la ventaja posicional."
+      ],
       "whyNotOthers": {
         "call": "Calling misses value and allows blinds to enter cheaply.",
         "fold": "Folding AK here is far too conservative."
+      },
+      "spanishWhyNotOthers": {
+        "call": "Igualar pierde valor y permite que las ciegas entren barato.",
+        "fold": "Foldear AK aquí es demasiado conservador."
       }
     },
     "difficulty": "Easy",
@@ -78,13 +87,22 @@
     "correctAction": { "type": "call" },
     "explanation": {
       "summary": "Calling keeps the pot manageable with a medium pair.",
+      "spanishSummary": "Igualar mantiene el bote controlado con una pareja media.",
       "details": [
         "Pocket nines play well in position in multiway pots.",
         "You avoid bloating the pot against strong ranges."
       ],
+      "spanishDetails": [
+        "Las parejas medias juegan bien en posición en botes multiway.",
+        "Evitas inflar el bote contra rangos fuertes."
+      ],
       "whyNotOthers": {
         "raise": "3-betting isolates you against stronger hands.",
         "fold": "Too tight with a playable pocket pair."
+      },
+      "spanishWhyNotOthers": {
+        "raise": "Hacer 3-bet te aísla contra manos más fuertes.",
+        "fold": "Demasiado tight con una pareja jugable."
       }
     },
     "difficulty": "Easy",
@@ -123,13 +141,22 @@
     "correctAction": { "type": "raise", "sizeBB": 26 },
     "explanation": {
       "summary": "AQ suited is strong enough to 4-bet for value.",
+      "spanishSummary": "AQ suited es lo suficientemente fuerte para hacer 4-bet por valor.",
       "details": [
         "You block premium hands and have good equity when called.",
         "Calling creates awkward multiway spots out of position."
       ],
+      "spanishDetails": [
+        "Bloqueas manos premium y tienes buena equity cuando te pagan.",
+        "Igualar crea situaciones incómodas multiway fuera de posición."
+      ],
       "whyNotOthers": {
         "call": "Calling caps your range and invites the opener.",
         "fold": "Too tight against a standard 3-bet."
+      },
+      "spanishWhyNotOthers": {
+        "call": "Igualar limita tu rango e invita al agresor inicial.",
+        "fold": "Demasiado tight frente a un 3-bet estándar."
       }
     },
     "difficulty": "Medium",
@@ -170,13 +197,22 @@
     "correctAction": { "type": "raise", "sizeBB": 11 },
     "explanation": {
       "summary": "KQ suited is a strong 3-bet candidate from the small blind.",
+      "spanishSummary": "KQ suited es una buena candidata a 3-bet desde la ciega pequeña.",
       "details": [
         "You deny equity to the big blind.",
         "You dominate many hands in the button's opening range."
       ],
+      "spanishDetails": [
+        "Niega equity a la ciega grande.",
+        "Dominas muchas manos del rango de apertura del botón."
+      ],
       "whyNotOthers": {
         "call": "Calling keeps you out of position in a weak setup.",
         "fold": "Too strong to fold versus a button open."
+      },
+      "spanishWhyNotOthers": {
+        "call": "Igualar te deja fuera de posición en un spot débil.",
+        "fold": "Demasiado fuerte para foldear frente a una apertura del botón."
       }
     },
     "difficulty": "Medium",
@@ -218,13 +254,22 @@
     "correctAction": { "type": "call" },
     "explanation": {
       "summary": "A5 suited is a good defend from the big blind.",
+      "spanishSummary": "A5 suited es una buena defensa desde la ciega grande.",
       "details": [
         "You have excellent pot odds.",
         "Suited aces play well postflop."
       ],
+      "spanishDetails": [
+        "Tienes excelentes odds del bote.",
+        "Los ases suited juegan bien postflop."
+      ],
       "whyNotOthers": {
         "raise": "3-betting bloats the pot unnecessarily.",
         "fold": "Too tight given the price."
+      },
+      "spanishWhyNotOthers": {
+        "raise": "Hacer 3-bet infla el bote innecesariamente.",
+        "fold": "Demasiado tight dado el precio."
       }
     },
     "difficulty": "Easy",
@@ -263,13 +308,22 @@
     "correctAction": { "type": "fold" },
     "explanation": {
       "summary": "KQ offsuit is not strong enough to continue against an early open.",
+      "spanishSummary": "KQ offsuit no es lo suficientemente fuerte para continuar contra una apertura temprana.",
       "details": [
         "UTG+1 opening ranges are relatively tight.",
         "Calling creates dominated top-pair situations."
       ],
+      "spanishDetails": [
+        "Los rangos de UTG+1 son relativamente tight.",
+        "Igualar crea situaciones dominadas con top pair."
+      ],
       "whyNotOthers": {
         "call": "Calling puts you in difficult postflop spots.",
         "raise": "3-betting turns your hand into a bluff with poor blockers."
+      },
+      "spanishWhyNotOthers": {
+        "call": "Igualar te pone en spots postflop complicados.",
+        "raise": "El 3-bet convierte tu mano en un farol con malos bloqueadores."
       }
     },
     "difficulty": "Easy",
@@ -309,13 +363,22 @@
     "correctAction": { "type": "call" },
     "explanation": {
       "summary": "Calling with suited connectors in position is profitable in multiway pots.",
+      "spanishSummary": "Igualar con conectores suited en posición es rentable en botes multiway.",
       "details": [
         "You have excellent implied odds.",
         "Position allows you to realize equity efficiently."
       ],
+      "spanishDetails": [
+        "Tienes excelentes odds implícitas.",
+        "La posición te permite realizar tu equity eficientemente."
+      ],
       "whyNotOthers": {
         "raise": "3-betting bloats the pot without enough fold equity.",
         "fold": "Too conservative with a playable hand in position."
+      },
+      "spanishWhyNotOthers": {
+        "raise": "El 3-bet infla el bote sin suficiente fold equity.",
+        "fold": "Demasiado conservador con una mano jugable en posición."
       }
     },
     "difficulty": "Easy",
@@ -355,13 +418,22 @@
     "correctAction": { "type": "call" },
     "explanation": {
       "summary": "Calling with TT keeps weaker hands in and avoids overcommitting preflop.",
+      "spanishSummary": "Igualar con TT mantiene manos más débiles dentro y evita comprometerse demasiado preflop.",
       "details": [
         "4-betting isolates you against very strong ranges.",
         "Calling keeps the pot manageable with a medium-strength hand."
       ],
+      "spanishDetails": [
+        "El 4-bet te aísla contra rangos muy fuertes.",
+        "Igualar mantiene el bote controlado con una mano media-fuerte."
+      ],
       "whyNotOthers": {
         "raise": "4-betting risks getting shoved on by stronger hands.",
         "fold": "Too tight with a strong pocket pair in position."
+      },
+      "spanishWhyNotOthers": {
+        "raise": "El 4-bet puede provocar un shove de manos más fuertes.",
+        "fold": "Demasiado tight con una pareja fuerte en posición."
       }
     },
     "difficulty": "Medium",
@@ -402,13 +474,22 @@
     "correctAction": { "type": "call" },
     "explanation": {
       "summary": "Completing the small blind with suited connectors is fine at good odds.",
+      "spanishSummary": "Completar desde la ciega pequeña con conectores suited es correcto con buenas odds.",
       "details": [
         "You are getting excellent immediate pot odds.",
         "Suited connectors have good postflop playability."
       ],
+      "spanishDetails": [
+        "Obtienes excelentes odds inmediatas.",
+        "Los conectores suited tienen buena jugabilidad postflop."
+      ],
       "whyNotOthers": {
         "raise": "Raising bloats the pot out of position with a marginal hand.",
         "fold": "Too tight given the price."
+      },
+      "spanishWhyNotOthers": {
+        "raise": "Subir infla el bote fuera de posición con una mano marginal.",
+        "fold": "Demasiado tight dado el precio."
       }
     },
     "difficulty": "Easy",
@@ -450,13 +531,22 @@
     "correctAction": { "type": "call" },
     "explanation": {
       "summary": "Defending QJ offsuit against a small blind open is standard.",
+      "spanishSummary": "Defender QJ offsuit contra una apertura de la ciega pequeña es estándar.",
       "details": [
         "You have positional advantage postflop.",
         "The small blind opening range is very wide."
       ],
+      "spanishDetails": [
+        "Tienes ventaja posicional postflop.",
+        "El rango de apertura de SB es muy amplio."
+      ],
       "whyNotOthers": {
         "raise": "3-betting bloats the pot with a marginal hand.",
         "fold": "Too tight given the price and opponent range."
+      },
+      "spanishWhyNotOthers": {
+        "raise": "El 3-bet infla el bote con una mano marginal.",
+        "fold": "Demasiado tight dado el precio y el rango del rival."
       }
     },
     "difficulty": "Easy",

@@ -12,7 +12,7 @@ struct ActivePotView: View {
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 4) {
-            Text("ACTIVE POT")
+            Text(L10n.activePot)
                 .font(.caption2)
                 .foregroundColor(.gray)
                 .tracking(1)

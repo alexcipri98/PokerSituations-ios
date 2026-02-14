@@ -18,30 +18,30 @@ struct GlossaryView: View {
     @State private var searchText: String = ""
     
     private let entries: [GlossaryEntry] = [
-        GlossaryEntry(term: "3-Bet", definition: "La tercera apuesta en una ronda. Primero las ciegas (1), luego el open raise (2), y la re-raise es la 3-bet."),
-        GlossaryEntry(term: "All-In", definition: "Apostar todas tus fichas restantes en una sola acción."),
-        GlossaryEntry(term: "Blinds", definition: "Apuestas obligatorias que ponen el Small Blind y el Big Blind antes de repartir las cartas."),
-        GlossaryEntry(term: "Board", definition: "Las cartas comunitarias visibles en la mesa (flop, turn y river)."),
-        GlossaryEntry(term: "BTN (Button)", definition: "La posición del dealer. La mejor posición en la mesa porque actúas último postflop."),
-        GlossaryEntry(term: "C-Bet", definition: "Continuation bet. Apostar en el flop después de haber sido el agresor preflop."),
-        GlossaryEntry(term: "CO (Cutoff)", definition: "La posición justo a la derecha del Button. Segunda mejor posición en la mesa."),
-        GlossaryEntry(term: "Equity", definition: "El porcentaje de veces que tu mano ganará contra el rango de tu oponente si se juegan todas las cartas."),
-        GlossaryEntry(term: "EV (Expected Value)", definition: "Valor esperado. Si una jugada es +EV, ganas dinero a largo plazo. Si es -EV, pierdes."),
-        GlossaryEntry(term: "Fold Equity", definition: "El valor adicional que obtienes cuando tu oponente foldea ante tu apuesta o raise."),
-        GlossaryEntry(term: "GTO", definition: "Game Theory Optimal. Estrategia matemáticamente equilibrada que no puede ser explotada."),
-        GlossaryEntry(term: "Gutshot", definition: "Proyecto de escalera que necesita una carta específica en el medio. Tiene 4 outs."),
-        GlossaryEntry(term: "ICM", definition: "Independent Chip Model. Modelo que calcula el valor real de tus fichas en torneos según la estructura de premios."),
-        GlossaryEntry(term: "Implied Odds", definition: "Las odds que incluyen el dinero que esperas ganar en calles futuras si completas tu proyecto."),
-        GlossaryEntry(term: "MP (Middle Position)", definition: "Posiciones intermedias en la mesa, entre UTG y el Cutoff."),
-        GlossaryEntry(term: "Outs", definition: "Cartas restantes en el mazo que mejorarían tu mano a la mejor mano probable."),
-        GlossaryEntry(term: "Pot Odds", definition: "La relación entre el tamaño del bote y la apuesta que debes pagar. Determina si un call es rentable."),
-        GlossaryEntry(term: "Range", definition: "El conjunto de manos posibles que un jugador puede tener en una situación determinada."),
-        GlossaryEntry(term: "SB (Small Blind)", definition: "La posición a la izquierda del Button. Pone la ciega pequeña obligatoria."),
-        GlossaryEntry(term: "Sizing", definition: "El tamaño de una apuesta, generalmente expresado como porcentaje del bote."),
-        GlossaryEntry(term: "Suited Connectors", definition: "Dos cartas consecutivas del mismo palo (ej: 7♠8♠). Buenas para hacer escaleras y colores."),
-        GlossaryEntry(term: "Tight", definition: "Estilo de juego que juega pocas manos, solo las más fuertes."),
-        GlossaryEntry(term: "UTG (Under the Gun)", definition: "La primera posición en actuar preflop. La peor posición porque actúas sin información."),
-        GlossaryEntry(term: "Value Bet", definition: "Apuesta hecha con una mano fuerte para extraer valor de manos peores que pagarán.")
+        GlossaryEntry(term: NSLocalizedString("glossary.3bet", comment: ""), definition: NSLocalizedString("glossary.3bet.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.allin", comment: ""), definition: NSLocalizedString("glossary.allin.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.blinds", comment: ""), definition: NSLocalizedString("glossary.blinds.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.board", comment: ""), definition: NSLocalizedString("glossary.board.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.btn", comment: ""), definition: NSLocalizedString("glossary.btn.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.cbet", comment: ""), definition: NSLocalizedString("glossary.cbet.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.co", comment: ""), definition: NSLocalizedString("glossary.co.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.equity", comment: ""), definition: NSLocalizedString("glossary.equity.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.ev", comment: ""), definition: NSLocalizedString("glossary.ev.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.fold_equity", comment: ""), definition: NSLocalizedString("glossary.fold_equity.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.gto", comment: ""), definition: NSLocalizedString("glossary.gto.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.gutshot", comment: ""), definition: NSLocalizedString("glossary.gutshot.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.icm", comment: ""), definition: NSLocalizedString("glossary.icm.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.implied", comment: ""), definition: NSLocalizedString("glossary.implied.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.mp", comment: ""), definition: NSLocalizedString("glossary.mp.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.outs", comment: ""), definition: NSLocalizedString("glossary.outs.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.pot_odds", comment: ""), definition: NSLocalizedString("glossary.pot_odds.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.range", comment: ""), definition: NSLocalizedString("glossary.range.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.sb", comment: ""), definition: NSLocalizedString("glossary.sb.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.sizing", comment: ""), definition: NSLocalizedString("glossary.sizing.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.suited", comment: ""), definition: NSLocalizedString("glossary.suited.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.tight", comment: ""), definition: NSLocalizedString("glossary.tight.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.utg", comment: ""), definition: NSLocalizedString("glossary.utg.def", comment: "")),
+        GlossaryEntry(term: NSLocalizedString("glossary.value_bet", comment: ""), definition: NSLocalizedString("glossary.value_bet.def", comment: ""))
     ]
     
     private var filteredEntries: [GlossaryEntry] {
@@ -71,7 +71,7 @@ struct GlossaryView: View {
                     }
                     
                     if filteredEntries.isEmpty {
-                        Text("No se encontraron términos")
+                        Text(L10n.glossaryNoResults)
                             .font(.system(size: 14))
                             .foregroundColor(.white.opacity(0.3))
                             .frame(maxWidth: .infinity)
@@ -96,11 +96,11 @@ struct GlossaryView: View {
             }
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("GLOSARIO")
+                Text(L10n.glossaryTitle)
                     .font(.system(size: 22, weight: .black))
                     .foregroundColor(.white)
                 
-                Text("TÉRMINOS DE POKER")
+                Text(L10n.glossarySubtitle)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.5)
                     .foregroundColor(.white.opacity(0.4))
@@ -117,7 +117,7 @@ struct GlossaryView: View {
                 .font(.system(size: 14))
                 .foregroundColor(.white.opacity(0.3))
             
-            TextField("Buscar término...", text: $searchText)
+            TextField(L10n.glossarySearch, text: $searchText)
                 .font(.system(size: 15))
                 .foregroundColor(.white)
         }

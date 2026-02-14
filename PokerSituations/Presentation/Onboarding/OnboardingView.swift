@@ -75,7 +75,7 @@ struct OnboardingView: View {
     private var bottomBar: some View {
         HStack {
             // Step indicator
-            Text("PASO \(viewModel.currentStep + 1) DE \(viewModel.totalSteps)")
+            Text(L10n.onboardingStepOf(viewModel.currentStep + 1, viewModel.totalSteps))
                 .font(.system(size: 12, weight: .bold))
                 .tracking(1.5)
                 .foregroundColor(.white.opacity(0.4))
@@ -98,7 +98,7 @@ struct OnboardingView: View {
             // Next / Finish button
             Button(action: { viewModel.advance() }) {
                 HStack(spacing: 8) {
-                    Text(viewModel.isLastStep ? "Empezar" : "Siguiente")
+                    Text(viewModel.isLastStep ? L10n.onboardingFinish : L10n.onboardingNext)
                         .font(.system(size: 15, weight: .semibold))
                     
                     Image(systemName: viewModel.isLastStep ? "checkmark" : "arrow.right")

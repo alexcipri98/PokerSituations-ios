@@ -53,7 +53,7 @@ struct HandRangeTablesView: View {
             position: "BB",
             openRange: "Defend ~40%",
             threeBetRange: "~7%",
-            description: "Defiende amplio vs BTN/SB. 3-bet con premium + bluffs polarizados"
+            description: L10n.rangesBBDescription
         )
     ]
     
@@ -94,11 +94,11 @@ struct HandRangeTablesView: View {
             }
             
             VStack(alignment: .leading, spacing: 2) {
-                Text("TABLAS DE RANGO")
+                Text(L10n.rangesTitle)
                     .font(.system(size: 22, weight: .black))
                     .foregroundColor(.white)
                 
-                Text("RANGOS PREFLOP POR POSICIÓN")
+                Text(L10n.rangesSubtitle)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.5)
                     .foregroundColor(.white.opacity(0.4))
@@ -115,7 +115,7 @@ struct HandRangeTablesView: View {
                 .font(.system(size: 16))
                 .foregroundColor(Color(hex: "#00C896").opacity(0.6))
             
-            Text("Rangos aproximados para mesa de 6 jugadores (6-max). Ajusta según los tendencias de tus oponentes.")
+            Text(L10n.rangesInfo)
                 .font(.system(size: 12))
                 .foregroundColor(.white.opacity(0.5))
                 .fixedSize(horizontal: false, vertical: true)
@@ -152,7 +152,7 @@ struct RangeCard: View {
                 
                 VStack(alignment: .trailing, spacing: 2) {
                     HStack(spacing: 4) {
-                        Text("Open")
+                        Text(L10n.rangesOpen)
                             .font(.system(size: 11))
                             .foregroundColor(.white.opacity(0.4))
                         Text(entry.openRange)
@@ -161,7 +161,7 @@ struct RangeCard: View {
                     }
                     
                     HStack(spacing: 4) {
-                        Text("3-Bet")
+                        Text(L10n.ranges3Bet)
                             .font(.system(size: 11))
                             .foregroundColor(.white.opacity(0.4))
                         Text(entry.threeBetRange)

@@ -1,0 +1,240 @@
+/* ──────────────────────────────────────
+   Localizable.strings (Spanish — Base)
+   ────────────────────────────────────── */
+
+// MARK: - Header
+"header.stats" = "Stats";
+"header.learn" = "Aprender";
+
+// MARK: - Empty State
+"empty.title" = "No hay situaciones disponibles";
+"empty.subtitle" = "Comprueba tu conexión e inténtalo de nuevo.";
+"empty.retry" = "Reintentar";
+
+// MARK: - Feedback
+"feedback.correct" = "Bien jugado";
+"feedback.incorrect" = "Decisión subóptima";
+"feedback.next" = "SIGUIENTE SITUACIÓN";
+"feedback.why_not_others" = "¿Por qué no otras opciones?";
+
+// MARK: - Onboarding
+"onboarding.step_of" = "PASO %d DE %d";
+"onboarding.next" = "Siguiente";
+"onboarding.finish" = "Empezar";
+
+// Onboarding Q1
+"onboarding.q1.category" = "EXPERIENCIA PROFESIONAL";
+"onboarding.q1.question" = "¿Cuánto tiempo llevas jugando a nivel profesional?";
+"onboarding.q1.opt1" = "Menos de 1 año";
+"onboarding.q1.opt2" = "1 a 3 años";
+"onboarding.q1.opt3" = "3 a 5 años";
+"onboarding.q1.opt4" = "Más de 5 años";
+
+// Onboarding Q2
+"onboarding.q2.category" = "PRESUPUESTO SEMANAL";
+"onboarding.q2.question" = "¿Cuánto dinero sueles destinar a la semana a torneos o partidas?";
+"onboarding.q2.opt1" = "Menos de 50€";
+"onboarding.q2.opt2" = "50€ – 200€";
+"onboarding.q2.opt3" = "200€ – 500€";
+"onboarding.q2.opt4" = "Más de 500€";
+
+// Onboarding Q3
+"onboarding.q3.category" = "ESTILO DE JUEGO";
+"onboarding.q3.question" = "¿Cómo definirías tu estilo de juego?";
+"onboarding.q3.opt1" = "Conservador (tight-passive)";
+"onboarding.q3.opt2" = "Equilibrado (tight-aggressive)";
+"onboarding.q3.opt3" = "Agresivo (loose-aggressive)";
+"onboarding.q3.opt4" = "Superagresivo (maniac)";
+
+// Onboarding Q4
+"onboarding.q4.category" = "MODALIDAD PREFERIDA";
+"onboarding.q4.question" = "¿Qué modalidad de poker juegas con más frecuencia?";
+"onboarding.q4.opt1" = "Cash Game";
+"onboarding.q4.opt2" = "Torneos MTT";
+"onboarding.q4.opt3" = "Sit & Go";
+"onboarding.q4.opt4" = "Varias modalidades";
+
+// MARK: - Stats View
+"stats.title" = "TU RENDIMIENTO";
+"stats.subtitle" = "ANÁLISIS DE JUEGO GTO";
+"stats.global_score" = "PUNTUACIÓN GLOBAL";
+"stats.situations_played" = "%d situaciones jugadas";
+"stats.mistakes_button" = "Rehacer errores";
+"stats.mistakes_subtitle" = "Practica las situaciones que fallaste";
+"stats.coach_title" = "FEEDBACK DEL COACH";
+"stats.position_title" = "PRECISIÓN POR POSICIÓN";
+"stats.situations_count" = "%d situaciones";
+"stats.empty_title" = "Sin datos aún";
+"stats.empty_subtitle" = "Juega algunas situaciones para ver tus estadísticas aquí.";
+
+// MARK: - Coach Feedback
+"coach.not_enough_data" = "Aún no tienes suficientes datos para un análisis detallado. ¡Sigue practicando y vuelve pronto!";
+"coach.need_more_positions" = "Sigue jugando más situaciones en distintas posiciones para obtener un análisis completo.";
+"coach.best_position" = "Juegas muy bien desde %@ con un %d%% de acierto. ";
+"coach.worst_position" = "Sin embargo, necesitas mejorar en %@ donde solo aciertas el %d%%. ";
+"coach.blinds_weak" = "Tu juego desde las ciegas (SB/BB) es un punto débil — trabaja en defender mejor tu rango.";
+"coach.blinds_strong" = "Tu defensa desde las ciegas es sólida, ¡sigue así!";
+"coach.balanced" = "Tu rendimiento es equilibrado. Sigue practicando para identificar patrones más claros.";
+
+// MARK: - Mistakes View
+"mistakes.title" = "REHACER ERRORES";
+"mistakes.subtitle" = "SITUACIONES CRÍTICAS PENDIENTES";
+"mistakes.empty_title" = "¡Sin errores pendientes!";
+"mistakes.empty_subtitle" = "Has corregido todas tus situaciones falladas. ¡Sigue así!";
+"mistakes.tip" = "LAS SITUACIONES QUE FALLAS REPETIDAMENTE APARECEN ARRIBA. REHACERLAS ES CLAVE PARA FIJAR CONCEPTOS GTO.";
+"mistakes.fail_count" = "×%d fallos";
+
+// MARK: - Retry
+"retry.badge" = "REINTENTO";
+
+// MARK: - Learning View
+"learning.title" = "APRENDIZAJE";
+"learning.subtitle" = "MEJORA TU JUEGO";
+"learning.tips_title" = "Consejos GTO";
+"learning.tips_subtitle" = "Estrategia y conceptos clave";
+"learning.ranges_title" = "Tablas de Rango";
+"learning.ranges_subtitle" = "Rangos preflop por posición";
+"learning.calculator_title" = "Calculadora";
+"learning.calculator_subtitle" = "Pot odds y equity";
+"learning.glossary_title" = "Glosario";
+"learning.glossary_subtitle" = "Términos de poker";
+"learning.quick_tip" = "CONSEJO RÁPIDO";
+
+// MARK: - Tips View
+"tips.title" = "CONSEJOS GTO";
+"tips.subtitle" = "ESTRATEGIA Y CONCEPTOS";
+
+"tip.1.title" = "Posición es poder";
+"tip.1.content" = "Jugar en posición te da información extra sobre tus oponentes. Desde BTN y CO puedes abrir rangos más amplios porque actúas último postflop.";
+"tip.1.category" = "FUNDAMENTOS";
+
+"tip.2.title" = "Pot Odds básicas";
+"tip.2.content" = "Si necesitas invertir 10€ para ganar un bote de 40€, tus pot odds son 4:1 (20%). Solo necesitas ganar 1 de cada 5 veces para que sea rentable.";
+"tip.2.category" = "MATEMÁTICAS";
+
+"tip.3.title" = "El concepto de 3-Bet";
+"tip.3.content" = "Una 3-bet preflop muestra fuerza y reduce el campo. Hazla con manos premium y también como bluff con manos que tienen buen equity (como suited connectors).";
+"tip.3.category" = "ESTRATEGIA";
+
+"tip.4.title" = "Defiende tus ciegas";
+"tip.4.content" = "No defiendas todas las manos desde BB, pero tampoco foldees demasiado. Contra un open de BTN, defiende con un rango amplio ya que tienes buen precio.";
+"tip.4.category" = "CIEGAS";
+
+"tip.5.title" = "Sizing del C-Bet";
+"tip.5.content" = "En boards secos (ej: K♠ 7♦ 2♣) usa c-bets pequeñas (25-33% del bote). En boards conectados, usa sizings más grandes (66-75%) para proteger tu rango.";
+"tip.5.category" = "POSTFLOP";
+
+"tip.6.title" = "Fold Equity";
+"tip.6.content" = "Un all-in no solo gana cuando tienes la mejor mano. La fold equity es el valor añadido de que tu oponente foldee. Con 15BB o menos, el push/fold es clave.";
+"tip.6.category" = "TORNEOS";
+
+"tip.7.title" = "ICM en burbuja";
+"tip.7.content" = "Cerca de los premios, el valor de tus fichas cambia. Evita coinflips innecesarios y presiona a los stacks cortos que no pueden arriesgar su torneo.";
+"tip.7.category" = "TORNEOS";
+
+"tip.8.title" = "Bloqueo y desbloqueo";
+"tip.8.content" = "Si tienes el A♠ en un board con 3 espadas, bloqueas el nut flush de tu oponente. Esto hace que tus bluffs sean más efectivos en esa situación.";
+"tip.8.category" = "AVANZADO";
+
+// MARK: - Range Tables
+"ranges.title" = "TABLAS DE RANGO";
+"ranges.subtitle" = "RANGOS PREFLOP POR POSICIÓN";
+"ranges.info" = "Rangos aproximados para mesa de 6 jugadores (6-max). Ajusta según las tendencias de tus oponentes.";
+"ranges.open" = "Open";
+"ranges.3bet" = "3-Bet";
+"ranges.bb_description" = "Defiende amplio vs BTN/SB. 3-bet con premium + bluffs polarizados";
+
+// MARK: - Calculator
+"calc.title" = "CALCULADORA";
+"calc.subtitle" = "POT ODDS Y EQUITY";
+"calc.pot_size" = "TAMAÑO DEL BOTE";
+"calc.bet_to_call" = "APUESTA A PAGAR";
+"calc.outs_label" = "OUTS (CARTAS QUE MEJORAN TU MANO)";
+"calc.pot_placeholder" = "Ej: 100";
+"calc.bet_placeholder" = "Ej: 25";
+"calc.outs_placeholder" = "Ej: 9";
+"calc.results" = "RESULTADOS";
+"calc.pot_odds" = "Pot Odds";
+"calc.required_equity" = "Equity necesaria";
+"calc.outs_equity" = "Equity (outs)";
+"calc.call_ev" = "CALL rentable (+EV)";
+"calc.fold_ev" = "FOLD recomendado (-EV)";
+"calc.outs_reference" = "REFERENCIA DE OUTS";
+"calc.flush_draw" = "Flush draw";
+"calc.oesd" = "Open-ended straight";
+"calc.gutshot" = "Gutshot straight";
+"calc.overcards" = "Dos overcards";
+"calc.set" = "Set (pocket pair)";
+"calc.combo_draw" = "Flush + straight draw";
+
+// MARK: - Glossary
+"glossary.title" = "GLOSARIO";
+"glossary.subtitle" = "TÉRMINOS DE POKER";
+"glossary.search" = "Buscar término...";
+"glossary.no_results" = "No se encontraron términos";
+
+"glossary.3bet" = "3-Bet";
+"glossary.3bet.def" = "La tercera apuesta en una ronda. Primero las ciegas (1), luego el open raise (2), y la re-raise es la 3-bet.";
+"glossary.allin" = "All-In";
+"glossary.allin.def" = "Apostar todas tus fichas restantes en una sola acción.";
+"glossary.blinds" = "Blinds";
+"glossary.blinds.def" = "Apuestas obligatorias que ponen el Small Blind y el Big Blind antes de repartir las cartas.";
+"glossary.board" = "Board";
+"glossary.board.def" = "Las cartas comunitarias visibles en la mesa (flop, turn y river).";
+"glossary.btn" = "BTN (Button)";
+"glossary.btn.def" = "La posición del dealer. La mejor posición en la mesa porque actúas último postflop.";
+"glossary.cbet" = "C-Bet";
+"glossary.cbet.def" = "Continuation bet. Apostar en el flop después de haber sido el agresor preflop.";
+"glossary.co" = "CO (Cutoff)";
+"glossary.co.def" = "La posición justo a la derecha del Button. Segunda mejor posición en la mesa.";
+"glossary.equity" = "Equity";
+"glossary.equity.def" = "El porcentaje de veces que tu mano ganará contra el rango de tu oponente si se juegan todas las cartas.";
+"glossary.ev" = "EV (Expected Value)";
+"glossary.ev.def" = "Valor esperado. Si una jugada es +EV, ganas dinero a largo plazo. Si es -EV, pierdes.";
+"glossary.fold_equity" = "Fold Equity";
+"glossary.fold_equity.def" = "El valor adicional que obtienes cuando tu oponente foldea ante tu apuesta o raise.";
+"glossary.gto" = "GTO";
+"glossary.gto.def" = "Game Theory Optimal. Estrategia matemáticamente equilibrada que no puede ser explotada.";
+"glossary.gutshot" = "Gutshot";
+"glossary.gutshot.def" = "Proyecto de escalera que necesita una carta específica en el medio. Tiene 4 outs.";
+"glossary.icm" = "ICM";
+"glossary.icm.def" = "Independent Chip Model. Modelo que calcula el valor real de tus fichas en torneos según la estructura de premios.";
+"glossary.implied" = "Implied Odds";
+"glossary.implied.def" = "Las odds que incluyen el dinero que esperas ganar en calles futuras si completas tu proyecto.";
+"glossary.mp" = "MP (Middle Position)";
+"glossary.mp.def" = "Posiciones intermedias en la mesa, entre UTG y el Cutoff.";
+"glossary.outs" = "Outs";
+"glossary.outs.def" = "Cartas restantes en el mazo que mejorarían tu mano a la mejor mano probable.";
+"glossary.pot_odds" = "Pot Odds";
+"glossary.pot_odds.def" = "La relación entre el tamaño del bote y la apuesta que debes pagar. Determina si un call es rentable.";
+"glossary.range" = "Range";
+"glossary.range.def" = "El conjunto de manos posibles que un jugador puede tener en una situación determinada.";
+"glossary.sb" = "SB (Small Blind)";
+"glossary.sb.def" = "La posición a la izquierda del Button. Pone la ciega pequeña obligatoria.";
+"glossary.sizing" = "Sizing";
+"glossary.sizing.def" = "El tamaño de una apuesta, generalmente expresado como porcentaje del bote.";
+"glossary.suited" = "Suited Connectors";
+"glossary.suited.def" = "Dos cartas consecutivas del mismo palo (ej: 7♠8♠). Buenas para hacer escaleras y colores.";
+"glossary.tight" = "Tight";
+"glossary.tight.def" = "Estilo de juego que juega pocas manos, solo las más fuertes.";
+"glossary.utg" = "UTG (Under the Gun)";
+"glossary.utg.def" = "La primera posición en actuar preflop. La peor posición porque actúas sin información.";
+"glossary.value_bet" = "Value Bet";
+"glossary.value_bet.def" = "Apuesta hecha con una mano fuerte para extraer valor de manos peores que pagarán.";
+
+// MARK: - Table UI
+"table.your_cards" = "TUS CARTAS";
+"table.current_pot" = "BOTE ACTUAL";
+"table.active_pot" = "BOTE ACTIVO";
+"table.you" = "TÚ";
+
+// MARK: - Actions
+"action.fold" = "FOLD";
+"action.call" = "CALL";
+"action.raise" = "RAISE";
+"action.bet" = "BET";
+"action.allin" = "ALL-IN";
+"action.open" = "OPEN";
+"action.3bet" = "3BET";
+"action.4bet" = "4BET";
+"action.reraise" = "RERAISE";

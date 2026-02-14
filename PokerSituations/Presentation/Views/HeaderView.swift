@@ -22,7 +22,7 @@ struct HeaderView: View {
                         Image(systemName: "book.fill")
                             .font(.system(size: 13, weight: .semibold))
                         
-                        Text("Aprender")
+                        Text(L10n.headerLearn)
                             .font(.system(size: 13, weight: .semibold))
                     }
                     .foregroundColor(Color(hex: "#5B7FFF"))
@@ -45,7 +45,7 @@ struct HeaderView: View {
                         Image(systemName: "chart.bar.fill")
                             .font(.system(size: 13, weight: .semibold))
                         
-                        Text("Stats")
+                        Text(L10n.headerStats)
                             .font(.system(size: 13, weight: .semibold))
                     }
                     .foregroundColor(Color(hex: "#00C896"))

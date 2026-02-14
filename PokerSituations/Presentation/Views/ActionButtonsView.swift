@@ -35,15 +35,15 @@ struct ActionButtonsView: View {
     private func title(for type: ActionType) -> String {
         switch type {
         case .fold:
-            return "FOLD"
+            return L10n.actionFold
         case .call:
-            return "CALL"
+            return L10n.actionCall
         case .raise:
-            return "RAISE"
+            return L10n.actionRaise
         case .bet:
-            return "BET"
+            return L10n.actionBet
         case .allIn:
-            return "ALL-IN"
+            return L10n.actionAllIn
         }
     }
 
