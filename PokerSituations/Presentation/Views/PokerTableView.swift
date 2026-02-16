@@ -17,38 +17,39 @@ struct PokerTableView: View {
 
             ZStack {
                 ZStack {
-                    // Base table
-                    RoundedRectangle(cornerRadius: tableHeight / 6)
-                        .fill(Color(hex: "#02070B"))
+                    // Base table (dark ellipse)
+                    Ellipse()
+                        .fill(Color(hex: "#0A1A14"))
                         .frame(width: tableWidth, height: tableHeight)
 
                     // Outer glow stroke
-                    RoundedRectangle(cornerRadius: tableHeight / 2)
+                    Ellipse()
                         .stroke(
                             LinearGradient(
                                 colors: [
-                                    Color.green.opacity(0.35),
-                                    Color.clear
+                                    Color(hex: "#2E7D52").opacity(0.6),
+                                    Color(hex: "#1B4D34").opacity(0.3)
                                 ],
                                 startPoint: .top,
                                 endPoint: .bottom
                             ),
-                            lineWidth: 2
+                            lineWidth: 2.5
                         )
-                        .frame(width: tableWidth * 0.96,
-                               height: tableHeight * 0.92)
+                        .frame(width: tableWidth * 0.97,
+                               height: tableHeight * 0.95)
 
                     // Inner felt
-                    RoundedRectangle(cornerRadius: tableHeight / 2)
+                    Ellipse()
                         .fill(
                             RadialGradient(
                                 colors: [
-                                    Color(hex: "#0B1F1A"),
-                                    Color(hex: "#02070B")
+                                    Color(hex: "#1A5C3A"),
+                                    Color(hex: "#0F3524"),
+                                    Color(hex: "#0A1A14")
                                 ],
                                 center: .center,
                                 startRadius: 10,
-                                endRadius: tableWidth
+                                endRadius: tableWidth * 0.55
                             )
                         )
                         .frame(width: tableWidth * 0.92,
