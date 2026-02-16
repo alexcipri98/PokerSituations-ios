@@ -10,9 +10,16 @@ import Foundation
 
 @main
 struct PokerSituationsApp: App {
+    @ObservedObject private var userProfileManager = UserProfileManager.shared
+    
     var body: some Scene {
         WindowGroup {
-            SituationView()
+            if userProfileManager.profile.hasCompletedOnboarding {
+                SituationView()
+            } else {
+                OnboardingView()
+            }
         }
+        .environmentObject(userProfileManager)
     }
 }

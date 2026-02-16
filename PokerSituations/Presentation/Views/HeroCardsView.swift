@@ -14,7 +14,7 @@ struct HeroCardsView: View {
     var body: some View {
         HStack {
             VStack {
-                Text("YOUR CARDS")
+                Text(L10n.yourCards)
                     .padding(.vertical, 8)
                     .font(.caption2)
                     .foregroundColor(.gray)

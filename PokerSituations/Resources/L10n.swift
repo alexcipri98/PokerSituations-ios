@@ -1,0 +1,184 @@
+//
+//  L10n.swift
+//  PokerSituations
+//
+//  Created by Alex Ciprian lopez on 14/2/26.
+//
+
+import Foundation
+
+enum L10n {
+    
+    // MARK: - Header
+    static let headerStats = NSLocalizedString("header.stats", comment: "")
+    static let headerLearn = NSLocalizedString("header.learn", comment: "")
+    
+    // MARK: - Empty State
+    static let emptyTitle = NSLocalizedString("empty.title", comment: "")
+    static let emptySubtitle = NSLocalizedString("empty.subtitle", comment: "")
+    static let emptyRetry = NSLocalizedString("empty.retry", comment: "")
+    
+    // MARK: - Feedback
+    static let feedbackCorrect = NSLocalizedString("feedback.correct", comment: "")
+    static let feedbackIncorrect = NSLocalizedString("feedback.incorrect", comment: "")
+    static let feedbackNext = NSLocalizedString("feedback.next", comment: "")
+    
+    // MARK: - Onboarding
+    static func onboardingStepOf(_ current: Int, _ total: Int) -> String {
+        String(format: NSLocalizedString("onboarding.step_of", comment: ""), current, total)
+    }
+    static let onboardingNext = NSLocalizedString("onboarding.next", comment: "")
+    static let onboardingFinish = NSLocalizedString("onboarding.finish", comment: "")
+    
+    static let onboardingQ1Category = NSLocalizedString("onboarding.q1.category", comment: "")
+    static let onboardingQ1Question = NSLocalizedString("onboarding.q1.question", comment: "")
+    static let onboardingQ1Opt1 = NSLocalizedString("onboarding.q1.opt1", comment: "")
+    static let onboardingQ1Opt2 = NSLocalizedString("onboarding.q1.opt2", comment: "")
+    static let onboardingQ1Opt3 = NSLocalizedString("onboarding.q1.opt3", comment: "")
+    static let onboardingQ1Opt4 = NSLocalizedString("onboarding.q1.opt4", comment: "")
+    
+    static let onboardingQ2Category = NSLocalizedString("onboarding.q2.category", comment: "")
+    static let onboardingQ2Question = NSLocalizedString("onboarding.q2.question", comment: "")
+    static let onboardingQ2Opt1 = NSLocalizedString("onboarding.q2.opt1", comment: "")
+    static let onboardingQ2Opt2 = NSLocalizedString("onboarding.q2.opt2", comment: "")
+    static let onboardingQ2Opt3 = NSLocalizedString("onboarding.q2.opt3", comment: "")
+    static let onboardingQ2Opt4 = NSLocalizedString("onboarding.q2.opt4", comment: "")
+    
+    static let onboardingQ3Category = NSLocalizedString("onboarding.q3.category", comment: "")
+    static let onboardingQ3Question = NSLocalizedString("onboarding.q3.question", comment: "")
+    static let onboardingQ3Opt1 = NSLocalizedString("onboarding.q3.opt1", comment: "")
+    static let onboardingQ3Opt2 = NSLocalizedString("onboarding.q3.opt2", comment: "")
+    static let onboardingQ3Opt3 = NSLocalizedString("onboarding.q3.opt3", comment: "")
+    static let onboardingQ3Opt4 = NSLocalizedString("onboarding.q3.opt4", comment: "")
+    
+    static let onboardingQ4Category = NSLocalizedString("onboarding.q4.category", comment: "")
+    static let onboardingQ4Question = NSLocalizedString("onboarding.q4.question", comment: "")
+    static let onboardingQ4Opt1 = NSLocalizedString("onboarding.q4.opt1", comment: "")
+    static let onboardingQ4Opt2 = NSLocalizedString("onboarding.q4.opt2", comment: "")
+    static let onboardingQ4Opt3 = NSLocalizedString("onboarding.q4.opt3", comment: "")
+    static let onboardingQ4Opt4 = NSLocalizedString("onboarding.q4.opt4", comment: "")
+    
+    // MARK: - Stats
+    static let statsTitle = NSLocalizedString("stats.title", comment: "")
+    static let statsSubtitle = NSLocalizedString("stats.subtitle", comment: "")
+    static let statsGlobalScore = NSLocalizedString("stats.global_score", comment: "")
+    static func statsSituationsPlayed(_ count: Int) -> String {
+        String(format: NSLocalizedString("stats.situations_played", comment: ""), count)
+    }
+    static let statsMistakesButton = NSLocalizedString("stats.mistakes_button", comment: "")
+    static let statsMistakesSubtitle = NSLocalizedString("stats.mistakes_subtitle", comment: "")
+    static let statsCoachTitle = NSLocalizedString("stats.coach_title", comment: "")
+    static let statsPositionTitle = NSLocalizedString("stats.position_title", comment: "")
+    static func statsSituationsCount(_ count: Int) -> String {
+        String(format: NSLocalizedString("stats.situations_count", comment: ""), count)
+    }
+    static let statsEmptyTitle = NSLocalizedString("stats.empty_title", comment: "")
+    static let statsEmptySubtitle = NSLocalizedString("stats.empty_subtitle", comment: "")
+    
+    // MARK: - Coach Feedback
+    static let coachNotEnoughData = NSLocalizedString("coach.not_enough_data", comment: "")
+    static let coachNeedMorePositions = NSLocalizedString("coach.need_more_positions", comment: "")
+    static func coachBestPosition(_ position: String, _ accuracy: Int) -> String {
+        String(format: NSLocalizedString("coach.best_position", comment: ""), position, accuracy)
+    }
+    static func coachWorstPosition(_ position: String, _ accuracy: Int) -> String {
+        String(format: NSLocalizedString("coach.worst_position", comment: ""), position, accuracy)
+    }
+    static let coachBlindsWeak = NSLocalizedString("coach.blinds_weak", comment: "")
+    static let coachBlindsStrong = NSLocalizedString("coach.blinds_strong", comment: "")
+    static let coachBalanced = NSLocalizedString("coach.balanced", comment: "")
+    
+    // MARK: - Mistakes
+    static let mistakesTitle = NSLocalizedString("mistakes.title", comment: "")
+    static let mistakesSubtitle = NSLocalizedString("mistakes.subtitle", comment: "")
+    static let mistakesEmptyTitle = NSLocalizedString("mistakes.empty_title", comment: "")
+    static let mistakesEmptySubtitle = NSLocalizedString("mistakes.empty_subtitle", comment: "")
+    static let mistakesTip = NSLocalizedString("mistakes.tip", comment: "")
+    static func mistakesFailCount(_ count: Int) -> String {
+        String(format: NSLocalizedString("mistakes.fail_count", comment: ""), count)
+    }
+    
+    // MARK: - Retry
+    static let retryBadge = NSLocalizedString("retry.badge", comment: "")
+    
+    // MARK: - Learning
+    static let learningTitle = NSLocalizedString("learning.title", comment: "")
+    static let learningSubtitle = NSLocalizedString("learning.subtitle", comment: "")
+    static let learningTipsTitle = NSLocalizedString("learning.tips_title", comment: "")
+    static let learningTipsSubtitle = NSLocalizedString("learning.tips_subtitle", comment: "")
+    static let learningRangesTitle = NSLocalizedString("learning.ranges_title", comment: "")
+    static let learningRangesSubtitle = NSLocalizedString("learning.ranges_subtitle", comment: "")
+    static let learningCalculatorTitle = NSLocalizedString("learning.calculator_title", comment: "")
+    static let learningCalculatorSubtitle = NSLocalizedString("learning.calculator_subtitle", comment: "")
+    static let learningGlossaryTitle = NSLocalizedString("learning.glossary_title", comment: "")
+    static let learningGlossarySubtitle = NSLocalizedString("learning.glossary_subtitle", comment: "")
+    static let learningQuickTip = NSLocalizedString("learning.quick_tip", comment: "")
+    
+    // MARK: - Tips
+    static let tipsTitle = NSLocalizedString("tips.title", comment: "")
+    static let tipsSubtitle = NSLocalizedString("tips.subtitle", comment: "")
+    
+    // MARK: - Ranges
+    static let rangesTitle = NSLocalizedString("ranges.title", comment: "")
+    static let rangesSubtitle = NSLocalizedString("ranges.subtitle", comment: "")
+    static let rangesInfo = NSLocalizedString("ranges.info", comment: "")
+    static let rangesOpen = NSLocalizedString("ranges.open", comment: "")
+    static let ranges3Bet = NSLocalizedString("ranges.3bet", comment: "")
+    static let rangesBBDescription = NSLocalizedString("ranges.bb_description", comment: "")
+    
+    // MARK: - Calculator
+    static let calcTitle = NSLocalizedString("calc.title", comment: "")
+    static let calcSubtitle = NSLocalizedString("calc.subtitle", comment: "")
+    static let calcPotSize = NSLocalizedString("calc.pot_size", comment: "")
+    static let calcBetToCall = NSLocalizedString("calc.bet_to_call", comment: "")
+    static let calcOutsLabel = NSLocalizedString("calc.outs_label", comment: "")
+    static let calcPotPlaceholder = NSLocalizedString("calc.pot_placeholder", comment: "")
+    static let calcBetPlaceholder = NSLocalizedString("calc.bet_placeholder", comment: "")
+    static let calcOutsPlaceholder = NSLocalizedString("calc.outs_placeholder", comment: "")
+    static let calcResults = NSLocalizedString("calc.results", comment: "")
+    static let calcPotOdds = NSLocalizedString("calc.pot_odds", comment: "")
+    static let calcRequiredEquity = NSLocalizedString("calc.required_equity", comment: "")
+    static let calcOutsEquity = NSLocalizedString("calc.outs_equity", comment: "")
+    static let calcCallEV = NSLocalizedString("calc.call_ev", comment: "")
+    static let calcFoldEV = NSLocalizedString("calc.fold_ev", comment: "")
+    static let calcOutsReference = NSLocalizedString("calc.outs_reference", comment: "")
+    static let calcFlushDraw = NSLocalizedString("calc.flush_draw", comment: "")
+    static let calcOESD = NSLocalizedString("calc.oesd", comment: "")
+    static let calcGutshot = NSLocalizedString("calc.gutshot", comment: "")
+    static let calcOvercards = NSLocalizedString("calc.overcards", comment: "")
+    static let calcSet = NSLocalizedString("calc.set", comment: "")
+    static let calcComboDraw = NSLocalizedString("calc.combo_draw", comment: "")
+    
+    // MARK: - Glossary
+    static let glossaryTitle = NSLocalizedString("glossary.title", comment: "")
+    static let glossarySubtitle = NSLocalizedString("glossary.subtitle", comment: "")
+    static let glossarySearch = NSLocalizedString("glossary.search", comment: "")
+    static let glossaryNoResults = NSLocalizedString("glossary.no_results", comment: "")
+    
+    // MARK: - Position History
+    static let historySubtitle = NSLocalizedString("history.subtitle", comment: "")
+    static let historyEmptyTitle = NSLocalizedString("history.empty_title", comment: "")
+    static let historyEmptySubtitle = NSLocalizedString("history.empty_subtitle", comment: "")
+    static let historyYouChose = NSLocalizedString("history.you_chose", comment: "")
+    static let historyCorrectWas = NSLocalizedString("history.correct_was", comment: "")
+    
+    // MARK: - Feedback (extra)
+    static let feedbackWhyNotOthers = NSLocalizedString("feedback.why_not_others", comment: "")
+    
+    // MARK: - Table UI
+    static let yourCards = NSLocalizedString("table.your_cards", comment: "")
+    static let currentPot = NSLocalizedString("table.current_pot", comment: "")
+    static let activePot = NSLocalizedString("table.active_pot", comment: "")
+    static let you = NSLocalizedString("table.you", comment: "")
+    
+    // MARK: - Actions
+    static let actionFold = NSLocalizedString("action.fold", comment: "")
+    static let actionCall = NSLocalizedString("action.call", comment: "")
+    static let actionRaise = NSLocalizedString("action.raise", comment: "")
+    static let actionBet = NSLocalizedString("action.bet", comment: "")
+    static let actionAllIn = NSLocalizedString("action.allin", comment: "")
+    static let actionOpen = NSLocalizedString("action.open", comment: "")
+    static let action3Bet = NSLocalizedString("action.3bet", comment: "")
+    static let action4Bet = NSLocalizedString("action.4bet", comment: "")
+    static let actionReRaise = NSLocalizedString("action.reraise", comment: "")
+}

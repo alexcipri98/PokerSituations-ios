@@ -43,7 +43,7 @@ struct PlayerSeatView: View {
         if let action = seat.action {
             switch action.action {
             case .fold:
-                Text("FOLD")
+                Text(L10n.actionFold)
                     .font(.system(size: 9, weight: .medium))
                     .foregroundColor(.gray)
 
@@ -53,7 +53,7 @@ struct PlayerSeatView: View {
                     .foregroundColor(badgeColor)
 
             case .call:
-                Text("CALL")
+                Text(L10n.actionCall)
                     .font(.system(size: 9, weight: .bold))
                     .foregroundColor(.green)
 
@@ -83,10 +83,10 @@ struct PlayerSeatView: View {
 
     private var aggressionLabel: String {
         switch seat.aggressionType {
-        case .open: return "OPEN"
-        case .threeBet: return "3BET"
-        case .fourBet: return "4BET"
-        case .reRaise: return "RERAISE"
+        case .open: return L10n.actionOpen
+        case .threeBet: return L10n.action3Bet
+        case .fourBet: return L10n.action4Bet
+        case .reRaise: return L10n.actionReRaise
         default: return ""
         }
     }

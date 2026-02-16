@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct PokerSituation: Codable {
+struct PokerSituation: Codable, Identifiable {
     let id: String
     let gameType: GameType
     let tableSize: Int
@@ -93,15 +93,38 @@ struct CorrectAction: Codable {
 
 struct Explanation: Codable {
     let summary: String
+    let spanishSummary: String?
     let details: [String]
+    let spanishDetails: [String]?
     let whyNotOthers: [String: String]
+    let spanishWhyNotOthers: [String: String]?
+    
+    var localizedSummary: String {
+        let lang = Locale.current.language.languageCode?.identifier ?? "en"
+        if lang == "es", let es = spanishSummary { return es }
+        return summary
+    }
+    
+    var localizedDetails: [String] {
+        let lang = Locale.current.language.languageCode?.identifier ?? "en"
+        if lang == "es", let es = spanishDetails { return es }
+        return details
+    }
+    
+    var localizedWhyNotOthers: [String: String] {
+        let lang = Locale.current.language.languageCode?.identifier ?? "en"
+        if lang == "es", let es = spanishWhyNotOthers { return es }
+        return whyNotOthers
+    }
 }
 
 enum ActionType: String, Codable {
     case fold, call, raise, bet, allIn = "all-in"
 }
 
-enum Position: String, Codable, CaseIterable {
+enum Position: String, Codable, CaseIterable, Identifiable {
+    var id: String { rawValue }
+    
     case UTG
     case UTG1 = "UTG+1"
     case MP
