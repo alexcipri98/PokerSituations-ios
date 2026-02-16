@@ -97,6 +97,13 @@ final class SituationProvider {
 
         // 3️⃣ Ambas colas vacías → reconstruir y empezar de nuevo
         buildQueues()
-        return unseenQueue.popFirst() ?? seenQueue.popFirst()
+        if !unseenQueue.isEmpty {
+            return unseenQueue.removeFirst()
+        }
+        if !seenQueue.isEmpty {
+            return seenQueue.removeFirst()
+        }
+        return nil
     }
 }
+

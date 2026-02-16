@@ -28,6 +28,7 @@ final class SituationResultStore {
     
     func append(_ result: SituationResult) {
         var results = loadAll()
+        results.removeAll { $0.situationID == result.situationID }
         results.append(result)
         save(results)
     }

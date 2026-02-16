@@ -37,7 +37,9 @@ struct PositionHistoryView: View {
             }
         }
         .onAppear { viewModel.refresh() }
-        .fullScreenCover(item: $viewModel.retrySituation) { situation in
+        .fullScreenCover(item: $viewModel.retrySituation, onDismiss: {
+            viewModel.refresh()
+        }) { situation in
             RetrySituationView(situation: situation)
         }
     }
