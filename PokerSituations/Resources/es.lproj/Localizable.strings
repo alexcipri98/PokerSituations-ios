@@ -17,6 +17,13 @@
 "feedback.next" = "SIGUIENTE SITUACIÓN";
 "feedback.why_not_others" = "¿Por qué no otras opciones?";
 
+// MARK: - Position History
+"history.subtitle" = "HISTORIAL DE SITUACIONES";
+"history.empty_title" = "Sin historial";
+"history.empty_subtitle" = "Aún no has jugado situaciones en esta posición.";
+"history.you_chose" = "Elegiste";
+"history.correct_was" = "Correcta";
+
 // MARK: - Onboarding
 "onboarding.step_of" = "PASO %d DE %d";
 "onboarding.next" = "Siguiente";

@@ -11,6 +11,7 @@ struct StatsView: View {
     @StateObject private var viewModel = StatsViewModel()
     @Environment(\.dismiss) private var dismiss
     @State private var showMistakes = false
+    @State private var selectedPosition: Position?
     
     var body: some View {
         ZStack {
@@ -41,6 +42,9 @@ struct StatsView: View {
         .onAppear { viewModel.refresh() }
         .fullScreenCover(isPresented: $showMistakes) {
             MistakesView()
+        }
+        .fullScreenCover(item: $selectedPosition) { position in
+            PositionHistoryView(position: position)
         }
     }
     
@@ -200,7 +204,12 @@ struct StatsView: View {
                 .padding(.top, 4)
             
             ForEach(viewModel.positionStats) { row in
-                PositionStatCard(row: row)
+                Button {
+                    selectedPosition = row.position
+                } label: {
+                    PositionStatCard(row: row)
+                }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -278,6 +287,10 @@ struct PositionStatCard: View {
                     Text("\(row.stat.accuracyPercent)%")
                         .font(.system(size: 26, weight: .black))
                         .foregroundColor(cardColor)
+                    
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.2))
                 }
                 
                 // Progress bar
