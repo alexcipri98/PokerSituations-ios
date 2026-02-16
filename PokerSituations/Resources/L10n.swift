@@ -168,6 +168,7 @@ enum L10n {
     // MARK: - Table UI
     static let yourCards = NSLocalizedString("table.your_cards", comment: "")
     static let currentPot = NSLocalizedString("table.current_pot", comment: "")
+    static let pot = NSLocalizedString("table.pot", comment: "")
     static let activePot = NSLocalizedString("table.active_pot", comment: "")
     static let you = NSLocalizedString("table.you", comment: "")
     

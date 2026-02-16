@@ -232,6 +232,7 @@
 // MARK: - Table UI
 "table.your_cards" = "YOUR CARDS";
 "table.current_pot" = "CURRENT POT";
+"table.pot" = "POT";
 "table.active_pot" = "ACTIVE POT";
 "table.you" = "YOU";
 

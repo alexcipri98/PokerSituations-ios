@@ -232,6 +232,7 @@
 // MARK: - Table UI
 "table.your_cards" = "TUS CARTAS";
 "table.current_pot" = "BOTE ACTUAL";
+"table.pot" = "BOTE";
 "table.active_pot" = "BOTE ACTIVO";
 "table.you" = "TÚ";
 

@@ -82,13 +82,36 @@ struct PlayerSeatView: View {
         if seat.isLastAggressor {
             return PokerColors.actionOpen // bright orange for aggressor
         }
-        return PokerColors.textSecondary.opacity(0.4)
+        if let action = seat.action {
+            switch action.action {
+            case .call:
+                return PokerColors.actionCallLight // green for call
+            case .raise, .bet, .allIn:
+                return PokerColors.actionOpen // orange for raise
+            case .fold:
+                return PokerColors.textSecondary.opacity(0.3)
+            default:
+                return PokerColors.blindChip
+            }
+        }
+        // No action yet → visible gray ring
+        return PokerColors.blindChip
     }
 
     private var strokeWidth: CGFloat {
         if seat.isHero { return 3.0 }
         if seat.isLastAggressor { return 2.5 }
-        return 1.2
+        if let action = seat.action {
+            switch action.action {
+            case .call, .raise, .bet, .allIn:
+                return 2.0
+            case .fold:
+                return 1.2
+            default:
+                return 1.8
+            }
+        }
+        return 1.8
     }
 
     private var aggressionLabel: String {

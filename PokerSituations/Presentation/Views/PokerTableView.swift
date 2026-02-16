@@ -88,7 +88,7 @@ struct PokerTableView: View {
                 }
 
                 VStack(spacing: 4) {
-                    Text(L10n.currentPot)
+                    Text(L10n.pot)
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(PokerColors.textSecondary)
 
