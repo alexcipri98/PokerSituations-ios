@@ -84,15 +84,31 @@ struct PokerTableView: View {
                     }
                 }
 
-                VStack(spacing: 2) {
+                VStack(spacing: 4) {
                     Text(L10n.currentPot)
-                        .font(.caption2)
+                        .font(.system(size: 10, weight: .medium))
                         .foregroundColor(.gray)
 
-                    Text("\(situation.pot.currentSizeBB, specifier: "%.1f") bb")
-                        .font(.headline)
-                        .foregroundColor(.white)
+                    HStack(spacing: 5) {
+                        Circle()
+                            .fill(Color.green)
+                            .frame(width: 8, height: 8)
+
+                        Text("\(situation.pot.currentSizeBB, specifier: "%.1f") bb")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundColor(.white)
+                    }
                 }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color(hex: "#1C2C2A").opacity(0.85))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                )
                 .scaleEffect(animateRaise ? 1.0 : 0.85)
                 .opacity(animateRaise ? 1 : 0)
             }
