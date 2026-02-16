@@ -3,7 +3,7 @@
    ────────────────────────────────────── */
 
 // MARK: - Header
-"header.stats" = "Stats";
+"header.stats" = "Estadísticas";
 "header.learn" = "Aprender";
 
 // MARK: - Empty State
