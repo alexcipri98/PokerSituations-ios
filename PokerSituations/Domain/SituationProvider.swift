@@ -11,23 +11,17 @@ final class SituationProvider {
 
     private let localRepository = LocalSituationRepository()
     private let remoteRepository = RemoteSituationRepository()
+    private let progressStore = ProgressStore()
     private let environment = AppEnvironment.shared.getEnvironment()
 
     private var situations: [PokerSituation] = []
-
-    private var currentIndex: Int {
-        get {
-            UserDefaults.standard.integer(forKey: "currentSituationIndex")
-        }
-        set {
-            UserDefaults.standard.set(newValue, forKey: "currentSituationIndex")
-        }
-    }
+    private var unseenQueue: [PokerSituation] = []
+    private var seenQueue: [PokerSituation] = []
 
     /// Carga inicial:
     /// 1. Local
     /// 2. Remoto (si hay)
-    /// 3. Shuffle
+    /// 3. Construir colas unseen/seen
     func load(completion: @escaping () -> Void) {
         switch environment {
             // ───────────────
@@ -35,7 +29,7 @@ final class SituationProvider {
             // ───────────────
         case .development:
             situations = localRepository.loadFromBundle()
-            currentIndex = 0
+            buildQueues()
             completion()
             // ───────────────
             // PRODUCTION
@@ -45,7 +39,8 @@ final class SituationProvider {
             let localSituations = localRepository.loadAll()
             
             if !localSituations.isEmpty {
-                situations = localSituations.shuffled()
+                situations = localSituations
+                buildQueues()
                 completion()
             }
             
@@ -56,9 +51,9 @@ final class SituationProvider {
                 DispatchQueue.main.async {
                     switch result {
                     case .success(let remoteSituations) where !remoteSituations.isEmpty:
-                        self.situations = remoteSituations.shuffled()
+                        self.situations = remoteSituations
                         self.localRepository.save(remoteSituations)
-                        self.currentIndex = 0
+                        self.buildQueues()
                         completion()
                         
                     case .failure:
@@ -73,23 +68,35 @@ final class SituationProvider {
             }
         }
     }
+    
+    /// Separa situaciones en unseen (no jugadas) y seen (ya jugadas), ambas shuffled
+    private func buildQueues() {
+        let playedIDs = Set(progressStore.load().keys)
+        unseenQueue = situations.filter { !playedIDs.contains($0.id) }.shuffled()
+        seenQueue = situations.filter { playedIDs.contains($0.id) }.shuffled()
+    }
 
     /// Busca una situación por su ID
     func find(byID id: String) -> PokerSituation? {
         situations.first(where: { $0.id == id })
     }
 
-    /// Devuelve la siguiente situación
+    /// Devuelve la siguiente situación priorizando las no jugadas
     func next() -> PokerSituation? {
         guard !situations.isEmpty else { return nil }
 
-        if currentIndex >= situations.count {
-            situations.shuffle()
-            currentIndex = 0
+        // 1️⃣ Priorizar situaciones no jugadas
+        if !unseenQueue.isEmpty {
+            return unseenQueue.removeFirst()
         }
 
-        let situation = situations[currentIndex]
-        currentIndex += 1
-        return situation
+        // 2️⃣ Si no quedan nuevas, usar las ya jugadas
+        if !seenQueue.isEmpty {
+            return seenQueue.removeFirst()
+        }
+
+        // 3️⃣ Ambas colas vacías → reconstruir y empezar de nuevo
+        buildQueues()
+        return unseenQueue.popFirst() ?? seenQueue.popFirst()
     }
 }
