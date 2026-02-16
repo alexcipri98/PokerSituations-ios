@@ -56,7 +56,7 @@ struct RetrySituationView: View {
                 Spacer()
                 
                 HStack {
-                    HeroCardsView(hero: situation.hero, pot: situation.pot)
+                    HeroCardsView(hero: situation.hero)
                     Spacer()
                     ActivePotView(pot: situation.pot)
                 }

@@ -17,38 +17,39 @@ struct PokerTableView: View {
 
             ZStack {
                 ZStack {
-                    // Base table
-                    RoundedRectangle(cornerRadius: tableHeight / 6)
-                        .fill(Color(hex: "#02070B"))
+                    // Base table (dark ellipse)
+                    Ellipse()
+                        .fill(PokerColors.feltEdge)
                         .frame(width: tableWidth, height: tableHeight)
 
                     // Outer glow stroke
-                    RoundedRectangle(cornerRadius: tableHeight / 2)
+                    Ellipse()
                         .stroke(
                             LinearGradient(
                                 colors: [
-                                    Color.green.opacity(0.35),
-                                    Color.clear
+                                    PokerColors.feltBorderRing.opacity(0.6),
+                                    PokerColors.feltShadow.opacity(0.3)
                                 ],
                                 startPoint: .top,
                                 endPoint: .bottom
                             ),
-                            lineWidth: 2
+                            lineWidth: 2.5
                         )
-                        .frame(width: tableWidth * 0.96,
-                               height: tableHeight * 0.92)
+                        .frame(width: tableWidth * 0.97,
+                               height: tableHeight * 0.95)
 
                     // Inner felt
-                    RoundedRectangle(cornerRadius: tableHeight / 2)
+                    Ellipse()
                         .fill(
                             RadialGradient(
                                 colors: [
-                                    Color(hex: "#0B1F1A"),
-                                    Color(hex: "#02070B")
+                                    PokerColors.feltCenter,
+                                    PokerColors.feltMid,
+                                    PokerColors.feltEdge
                                 ],
                                 center: .center,
                                 startRadius: 10,
-                                endRadius: tableWidth
+                                endRadius: tableWidth * 0.55
                             )
                         )
                         .frame(width: tableWidth * 0.92,
@@ -60,8 +61,11 @@ struct PokerTableView: View {
                                               in: CGSize(width: tableWidth,
                                                          height: tableHeight))
 
-                    PlayerSeatView(seat: seat)
-                        .position(seatPoint)
+                    PlayerSeatView(
+                        seat: seat,
+                        holeCards: seat.isHero ? situation.hero.holeCards : nil
+                    )
+                    .position(seatPoint)
 
                     if let amount = chipAmount(for: seat) {
                         let center = CGPoint(x: tableWidth / 2, y: tableHeight / 2)
@@ -83,25 +87,41 @@ struct PokerTableView: View {
                     }
                 }
 
-                VStack(spacing: 2) {
-                    Text(L10n.currentPot)
-                        .font(.caption2)
-                        .foregroundColor(.gray)
+                VStack(spacing: 4) {
+                    Text(L10n.pot)
+                        .font(.system(size: 10, weight: .medium))
+                        .foregroundColor(PokerColors.textSecondary)
 
-                    Text("\(situation.pot.currentSizeBB, specifier: "%.1f") bb")
-                        .font(.headline)
-                        .foregroundColor(.white)
+                    HStack(spacing: 5) {
+                        Circle()
+                            .fill(PokerColors.potChipGreen)
+                            .frame(width: 8, height: 8)
+
+                        Text("\(situation.pot.currentSizeBB, specifier: "%.1f") bb")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundColor(PokerColors.textPrimary)
+                    }
                 }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(PokerColors.glassBackground)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(PokerColors.glassBorder, lineWidth: 1)
+                )
                 .scaleEffect(animateRaise ? 1.0 : 0.85)
                 .opacity(animateRaise ? 1 : 0)
             }
             .frame(width: tableWidth, height: tableHeight)
             .position(
                 x: geo.size.width / 2,
-                y: tableHeight / 2 + 12
+                y: tableHeight / 2 + 30
             )
         }
-        .frame(height: 340)
+        .frame(height: 380)
         .onAppear {
             if lastAggressor() != nil {
                 withAnimation(.easeOut(duration: 0.8)) {

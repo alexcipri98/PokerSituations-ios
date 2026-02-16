@@ -2,40 +2,48 @@ import SwiftUI
 
 struct PlayerSeatView: View {
     let seat: SeatModel
+    var holeCards: [String]? = nil
+
+    private let circleSize: CGFloat = 44
 
     var body: some View {
-        VStack(spacing: 4) {
-            if seat.isHero {
-                Text(L10n.you)
-                    .font(.caption2)
-                    .fontWeight(.bold)
-                    .foregroundColor(.green)
-            }
-            Image(systemName: seat.isHero ? "person.crop.circle.fill.badge.checkmark" : "person.circle.fill")
-                .foregroundColor(iconColor)
-                .scaleEffect(seat.isHero ? 1.15 : 1.0)
+        VStack(spacing: 6) {
+            // Circle with position text
+            ZStack {
+                Circle()
+                    .fill(PokerColors.feltEdge)
+                    .frame(width: circleSize, height: circleSize)
 
-            Text(seat.position.rawValue)
-                .font(.caption)
-                .foregroundColor(.white)
+                Circle()
+                    .stroke(strokeColor, lineWidth: strokeWidth)
+                    .frame(width: circleSize, height: circleSize)
+                    .shadow(color: strokeColor.opacity(0.5), radius: seat.isHero || seat.isLastAggressor ? 4 : 0)
+
+                Text(seat.position.rawValue)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundColor(.white)
+            }
+
+            // Stack below the circle
             if let stack = seat.stack {
-                Text("\(stack, specifier: "%.1f")bb")
-                    .font(.caption2)
+                Text("\(stack, specifier: "%.0f") bb")
+                    .font(.system(size: 10))
                     .foregroundColor(.gray)
             }
 
+            // Hero's hole cards below the stack
+            if let cards = holeCards {
+                HStack(spacing: 3) {
+                    ForEach(cards, id: \.self) { card in
+                        MiniCardView(card: card)
+                    }
+                }
+            }
+
+            // Action badge below stack
             actionBadge
         }
-        .padding(8)
-        .background(background)
-        .cornerRadius(12)
-        .overlay(
-            [.bet, .raise, .call].contains(seat.action?.action) == true
-                ? RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color.orange, lineWidth: 1.5)
-                : nil
-        )
-        .opacity(seat.isHero ? 1.0 : (seat.action?.action == .fold ? 0.35 : 0.85))
+        .opacity(seat.action?.action == .fold ? 0.4 : 1.0)
     }
 
     // MARK: - Action badge
@@ -46,18 +54,18 @@ struct PlayerSeatView: View {
             switch action.action {
             case .fold:
                 Text(L10n.actionFold)
-                    .font(.caption2)
-                    .foregroundColor(.gray)
+                    .font(.system(size: 9, weight: .medium))
+                    .foregroundColor(PokerColors.seatFoldText)
 
             case .raise:
                 Text(aggressionLabel)
-                    .font(.caption2)
+                    .font(.system(size: 9, weight: .bold))
                     .foregroundColor(badgeColor)
 
             case .call:
                 Text(L10n.actionCall)
-                    .font(.caption2)
-                    .foregroundColor(.green)
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundColor(PokerColors.actionCallLight)
 
             default:
                 EmptyView()
@@ -67,29 +75,43 @@ struct PlayerSeatView: View {
 
     // MARK: - Styling helpers
 
-    private var iconColor: Color {
+    private var strokeColor: Color {
         if seat.isHero {
-            return .green
+            return PokerColors.accent // bright cyan for hero
         }
-        if seat.action?.action == .fold {
-            return .gray
+        if seat.isLastAggressor {
+            return PokerColors.actionOpen // bright orange for aggressor
         }
-        return .white
+        if let action = seat.action {
+            switch action.action {
+            case .call:
+                return PokerColors.actionCallLight // green for call
+            case .raise, .bet, .allIn:
+                return PokerColors.actionOpen // orange for raise
+            case .fold:
+                return PokerColors.textSecondary.opacity(0.3)
+            default:
+                return PokerColors.blindChip
+            }
+        }
+        // No action yet → visible gray ring
+        return PokerColors.blindChip
     }
 
-    private var background: Color {
-        if seat.isHero {
-            return Color.green.opacity(0.35)
+    private var strokeWidth: CGFloat {
+        if seat.isHero { return 3.0 }
+        if seat.isLastAggressor { return 2.5 }
+        if let action = seat.action {
+            switch action.action {
+            case .call, .raise, .bet, .allIn:
+                return 2.0
+            case .fold:
+                return 1.2
+            default:
+                return 1.8
+            }
         }
-
-        if seat.isLastAggressor {
-            return Color.orange.opacity(0.12)
-        }
-
-        if seat.aggressionType == .threeBet {
-            return Color.red.opacity(0.10)
-        }
-        return Color.black.opacity(0.3)
+        return 1.8
     }
 
     private var aggressionLabel: String {
@@ -105,9 +127,9 @@ struct PlayerSeatView: View {
     private var badgeColor: Color {
         switch seat.aggressionType {
         case .open:
-            return .orange
+            return PokerColors.actionOpen
         case .threeBet:
-            return .red   // más agresivo
+            return PokerColors.incorrectRed
         case .fourBet:
             return .purple
         case .reRaise:

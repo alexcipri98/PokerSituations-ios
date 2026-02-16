@@ -7,12 +7,8 @@ struct SituationView: View {
 
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [.black, Color(hex: "#0B1220")],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
+            PokerColors.screenBackground
+                .ignoresSafeArea()
 
             if viewModel.isLoading {
                 LoadingSkeletonView()
@@ -39,30 +35,41 @@ struct SituationView: View {
                         .padding(.horizontal)
 
                     Spacer()
-                    // Hero cards + pot
+
+                    // Difficulty bar
                     HStack {
-                        HeroCardsView(hero: situation.hero, pot: situation.pot)
                         Spacer()
-                        ActivePotView(pot: situation.pot)
+                        DifficultyBarView(difficulty: situation.difficulty)
                     }
                     .padding(.horizontal)
 
-                    // Bottom action zone
-                    ActionButtonsView(
-                        actions: situation.availableActions,
-                        onAction: { action in
-                            viewModel.submit(action: action)
-                        }
-                    )
-                    .padding(.top, 16)
-                    .padding(.bottom, 28)
-                    .padding(.horizontal)
-                    .background(
-                        LinearGradient(
-                            colors: [Color(hex: "#0B1220"), .black],
-                            startPoint: .top,
-                            endPoint: .bottom
+                    // Bottom panel: hero cards + action buttons
+                    VStack(spacing: 32) {
+                        HeroCardsView(hero: situation.hero)
+
+                        ActionButtonsView(
+                            actions: situation.availableActions,
+                            onAction: { action in
+                                viewModel.submit(action: action)
+                            }
                         )
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 24)
+                    .padding(.bottom, 34)
+                    .background(
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .fill(
+                                LinearGradient(
+                                    colors: [
+                                        Color(hex: 0x0F2B3A),
+                                        Color(hex: 0x0A1E2A)
+                                    ],
+                                    startPoint: .top,
+                                    endPoint: .bottom
+                                )
+                            )
+                            .ignoresSafeArea(edges: .bottom)
                     )
                 }.opacity(viewModel.showFeedback ? 0.4 : 1.0)
             }

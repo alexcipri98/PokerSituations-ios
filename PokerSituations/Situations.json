@@ -781,7 +781,7 @@
     "gameType": "Cash",
     "tableSize": 8,
     "blinds": { "smallBlind": 0.5, "bigBlind": 1 },
-    "hero": { "position": "BTN", "stackBB": 100, "holeCards": ["Qc", "Qd"] },
+    "hero": { "position": "BB", "stackBB": 60, "holeCards": ["Qc", "Qd"] },
     "players": [
       { "position": "UTG", "stackBB": 80 },
       { "position": "UTG+1", "stackBB": 100 },

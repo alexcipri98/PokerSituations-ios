@@ -12,25 +12,33 @@ struct ActionButtonsView: View {
     let onAction: (ActionType) -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             ForEach(actions, id: \.type) { action in
                 Button {
                     onAction(action.type)
                 } label: {
-                    Text(title(for: action.type))
-                        .font(.headline)
-                        .fontWeight(.bold)
+                    Text(label(for: action))
+                        .font(.system(size: 15, weight: .bold))
                         .foregroundColor(.white)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 54)
+                        .frame(height: 50)
                         .background(background(for: action.type))
-                        .cornerRadius(16)
+                        .cornerRadius(14)
                 }
             }
         }
     }
 
     // MARK: - Helpers
+
+    private func label(for action: AvailableAction) -> String {
+        let base = title(for: action.type)
+        if let cost = action.costBB, action.type == .call {
+            let formatted = cost == cost.rounded() ? String(format: "%.0f", cost) : String(format: "%.1f", cost)
+            return "\(base) \(formatted)bb"
+        }
+        return base
+    }
 
     private func title(for type: ActionType) -> String {
         switch type {
@@ -50,13 +58,13 @@ struct ActionButtonsView: View {
     private func background(for type: ActionType) -> Color {
         switch type {
         case .fold:
-            return Color(hex: "#1E2430")
+            return Color(hex: 0x2A2E38)
         case .call:
-            return Color(hex: "#00C27A")
+            return PokerColors.actionCallLight
         case .raise, .bet:
-            return Color(hex: "#E6003A")
+            return PokerColors.actionOpen
         case .allIn:
-            return Color(hex: "#E6003A")
+            return PokerColors.incorrectRed
         }
     }
 }
