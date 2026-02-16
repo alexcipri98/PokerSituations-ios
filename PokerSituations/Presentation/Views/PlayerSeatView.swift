@@ -3,39 +3,37 @@ import SwiftUI
 struct PlayerSeatView: View {
     let seat: SeatModel
 
-    var body: some View {
-        VStack(spacing: 4) {
-            if seat.isHero {
-                Text("YOU")
-                    .font(.caption2)
-                    .fontWeight(.bold)
-                    .foregroundColor(.green)
-            }
-            Image(systemName: seat.isHero ? "person.crop.circle.fill.badge.checkmark" : "person.circle.fill")
-                .foregroundColor(iconColor)
-                .scaleEffect(seat.isHero ? 1.15 : 1.0)
+    private let circleSize: CGFloat = 44
 
-            Text(seat.position.rawValue)
-                .font(.caption)
-                .foregroundColor(.white)
+    var body: some View {
+        VStack(spacing: 6) {
+            // Circle with position text
+            ZStack {
+                Circle()
+                    .fill(Color(hex: "#1C2C2A"))
+                    .frame(width: circleSize, height: circleSize)
+
+                Circle()
+                    .stroke(strokeColor, lineWidth: strokeWidth)
+                    .frame(width: circleSize, height: circleSize)
+                    .shadow(color: strokeColor.opacity(0.5), radius: seat.isHero || seat.isLastAggressor ? 4 : 0)
+
+                Text(seat.position.rawValue)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundColor(.white)
+            }
+
+            // Stack below the circle
             if let stack = seat.stack {
-                Text("\(stack, specifier: "%.1f")bb")
-                    .font(.caption2)
+                Text("\(stack, specifier: "%.0f") bb")
+                    .font(.system(size: 10))
                     .foregroundColor(.gray)
             }
 
+            // Action badge below stack
             actionBadge
         }
-        .padding(8)
-        .background(background)
-        .cornerRadius(12)
-        .overlay(
-            [.bet, .raise, .call].contains(seat.action?.action) == true
-                ? RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color.orange, lineWidth: 1.5)
-                : nil
-        )
-        .opacity(seat.isHero ? 1.0 : (seat.action?.action == .fold ? 0.35 : 0.85))
+        .opacity(seat.action?.action == .fold ? 0.4 : 1.0)
     }
 
     // MARK: - Action badge
@@ -46,17 +44,17 @@ struct PlayerSeatView: View {
             switch action.action {
             case .fold:
                 Text("FOLD")
-                    .font(.caption2)
+                    .font(.system(size: 9, weight: .medium))
                     .foregroundColor(.gray)
 
             case .raise:
                 Text(aggressionLabel)
-                    .font(.caption2)
+                    .font(.system(size: 9, weight: .bold))
                     .foregroundColor(badgeColor)
 
             case .call:
                 Text("CALL")
-                    .font(.caption2)
+                    .font(.system(size: 9, weight: .bold))
                     .foregroundColor(.green)
 
             default:
@@ -67,29 +65,20 @@ struct PlayerSeatView: View {
 
     // MARK: - Styling helpers
 
-    private var iconColor: Color {
+    private var strokeColor: Color {
         if seat.isHero {
-            return .green
+            return Color(hex: "#00E5FF") // bright cyan for hero
         }
-        if seat.action?.action == .fold {
-            return .gray
+        if seat.isLastAggressor {
+            return Color(hex: "#FF9500") // bright orange for aggressor
         }
-        return .white
+        return Color.gray.opacity(0.4)
     }
 
-    private var background: Color {
-        if seat.isHero {
-            return Color.green.opacity(0.35)
-        }
-
-        if seat.isLastAggressor {
-            return Color.orange.opacity(0.12)
-        }
-
-        if seat.aggressionType == .threeBet {
-            return Color.red.opacity(0.10)
-        }
-        return Color.black.opacity(0.3)
+    private var strokeWidth: CGFloat {
+        if seat.isHero { return 3.0 }
+        if seat.isLastAggressor { return 2.5 }
+        return 1.2
     }
 
     private var aggressionLabel: String {
@@ -107,7 +96,7 @@ struct PlayerSeatView: View {
         case .open:
             return .orange
         case .threeBet:
-            return .red   // más agresivo
+            return .red
         case .fourBet:
             return .purple
         case .reRaise:
