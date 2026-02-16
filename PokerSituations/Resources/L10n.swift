@@ -155,6 +155,13 @@ enum L10n {
     static let glossarySearch = NSLocalizedString("glossary.search", comment: "")
     static let glossaryNoResults = NSLocalizedString("glossary.no_results", comment: "")
     
+    // MARK: - Position History
+    static let historySubtitle = NSLocalizedString("history.subtitle", comment: "")
+    static let historyEmptyTitle = NSLocalizedString("history.empty_title", comment: "")
+    static let historyEmptySubtitle = NSLocalizedString("history.empty_subtitle", comment: "")
+    static let historyYouChose = NSLocalizedString("history.you_chose", comment: "")
+    static let historyCorrectWas = NSLocalizedString("history.correct_was", comment: "")
+    
     // MARK: - Feedback (extra)
     static let feedbackWhyNotOthers = NSLocalizedString("feedback.why_not_others", comment: "")
     

@@ -52,6 +52,12 @@ final class StatsManager {
         return PositionStat(results: results)
     }
     
+    func results(for position: Position) -> [SituationResult] {
+        store.loadAll()
+            .filter { $0.heroPosition == position }
+            .sorted { $0.date > $1.date }
+    }
+    
     // MARK: - Stats by Game Type
     
     func statsByGameType() -> [GameType: PositionStat] {

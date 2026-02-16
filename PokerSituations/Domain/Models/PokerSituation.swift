@@ -122,7 +122,9 @@ enum ActionType: String, Codable {
     case fold, call, raise, bet, allIn = "all-in"
 }
 
-enum Position: String, Codable, CaseIterable {
+enum Position: String, Codable, CaseIterable, Identifiable {
+    var id: String { rawValue }
+    
     case UTG
     case UTG1 = "UTG+1"
     case MP
