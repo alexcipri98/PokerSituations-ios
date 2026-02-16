@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PlayerSeatView: View {
     let seat: SeatModel
+    var holeCards: [String]? = nil
 
     private let circleSize: CGFloat = 44
 
@@ -10,7 +11,7 @@ struct PlayerSeatView: View {
             // Circle with position text
             ZStack {
                 Circle()
-                    .fill(Color(hex: "#1C2C2A"))
+                    .fill(PokerColors.feltEdge)
                     .frame(width: circleSize, height: circleSize)
 
                 Circle()
@@ -30,6 +31,15 @@ struct PlayerSeatView: View {
                     .foregroundColor(.gray)
             }
 
+            // Hero's hole cards below the stack
+            if let cards = holeCards {
+                HStack(spacing: 3) {
+                    ForEach(cards, id: \.self) { card in
+                        MiniCardView(card: card)
+                    }
+                }
+            }
+
             // Action badge below stack
             actionBadge
         }
@@ -45,7 +55,7 @@ struct PlayerSeatView: View {
             case .fold:
                 Text(L10n.actionFold)
                     .font(.system(size: 9, weight: .medium))
-                    .foregroundColor(.gray)
+                    .foregroundColor(PokerColors.seatFoldText)
 
             case .raise:
                 Text(aggressionLabel)
@@ -55,7 +65,7 @@ struct PlayerSeatView: View {
             case .call:
                 Text(L10n.actionCall)
                     .font(.system(size: 9, weight: .bold))
-                    .foregroundColor(.green)
+                    .foregroundColor(PokerColors.actionCallLight)
 
             default:
                 EmptyView()
@@ -67,12 +77,12 @@ struct PlayerSeatView: View {
 
     private var strokeColor: Color {
         if seat.isHero {
-            return Color(hex: "#00E5FF") // bright cyan for hero
+            return PokerColors.accent // bright cyan for hero
         }
         if seat.isLastAggressor {
-            return Color(hex: "#FF9500") // bright orange for aggressor
+            return PokerColors.actionOpen // bright orange for aggressor
         }
-        return Color.gray.opacity(0.4)
+        return PokerColors.textSecondary.opacity(0.4)
     }
 
     private var strokeWidth: CGFloat {
@@ -94,9 +104,9 @@ struct PlayerSeatView: View {
     private var badgeColor: Color {
         switch seat.aggressionType {
         case .open:
-            return .orange
+            return PokerColors.actionOpen
         case .threeBet:
-            return .red
+            return PokerColors.incorrectRed
         case .fourBet:
             return .purple
         case .reRaise:

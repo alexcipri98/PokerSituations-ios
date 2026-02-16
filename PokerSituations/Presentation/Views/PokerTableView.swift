@@ -19,7 +19,7 @@ struct PokerTableView: View {
                 ZStack {
                     // Base table (dark ellipse)
                     Ellipse()
-                        .fill(Color(hex: "#0A1A14"))
+                        .fill(PokerColors.feltEdge)
                         .frame(width: tableWidth, height: tableHeight)
 
                     // Outer glow stroke
@@ -27,8 +27,8 @@ struct PokerTableView: View {
                         .stroke(
                             LinearGradient(
                                 colors: [
-                                    Color(hex: "#2E7D52").opacity(0.6),
-                                    Color(hex: "#1B4D34").opacity(0.3)
+                                    PokerColors.feltBorderRing.opacity(0.6),
+                                    PokerColors.feltShadow.opacity(0.3)
                                 ],
                                 startPoint: .top,
                                 endPoint: .bottom
@@ -43,9 +43,9 @@ struct PokerTableView: View {
                         .fill(
                             RadialGradient(
                                 colors: [
-                                    Color(hex: "#1A5C3A"),
-                                    Color(hex: "#0F3524"),
-                                    Color(hex: "#0A1A14")
+                                    PokerColors.feltCenter,
+                                    PokerColors.feltMid,
+                                    PokerColors.feltEdge
                                 ],
                                 center: .center,
                                 startRadius: 10,
@@ -61,8 +61,11 @@ struct PokerTableView: View {
                                               in: CGSize(width: tableWidth,
                                                          height: tableHeight))
 
-                    PlayerSeatView(seat: seat)
-                        .position(seatPoint)
+                    PlayerSeatView(
+                        seat: seat,
+                        holeCards: seat.isHero ? situation.hero.holeCards : nil
+                    )
+                    .position(seatPoint)
 
                     if let amount = chipAmount(for: seat) {
                         let center = CGPoint(x: tableWidth / 2, y: tableHeight / 2)
@@ -87,27 +90,27 @@ struct PokerTableView: View {
                 VStack(spacing: 4) {
                     Text(L10n.currentPot)
                         .font(.system(size: 10, weight: .medium))
-                        .foregroundColor(.gray)
+                        .foregroundColor(PokerColors.textSecondary)
 
                     HStack(spacing: 5) {
                         Circle()
-                            .fill(Color.green)
+                            .fill(PokerColors.potChipGreen)
                             .frame(width: 8, height: 8)
 
                         Text("\(situation.pot.currentSizeBB, specifier: "%.1f") bb")
                             .font(.system(size: 18, weight: .bold))
-                            .foregroundColor(.white)
+                            .foregroundColor(PokerColors.textPrimary)
                     }
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 10)
                 .background(
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(Color(hex: "#1C2C2A").opacity(0.85))
+                        .fill(PokerColors.glassBackground)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
-                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                        .stroke(PokerColors.glassBorder, lineWidth: 1)
                 )
                 .scaleEffect(animateRaise ? 1.0 : 0.85)
                 .opacity(animateRaise ? 1 : 0)
@@ -115,10 +118,10 @@ struct PokerTableView: View {
             .frame(width: tableWidth, height: tableHeight)
             .position(
                 x: geo.size.width / 2,
-                y: tableHeight / 2 + 12
+                y: tableHeight / 2 + 30
             )
         }
-        .frame(height: 340)
+        .frame(height: 380)
         .onAppear {
             if lastAggressor() != nil {
                 withAnimation(.easeOut(duration: 0.8)) {

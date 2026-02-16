@@ -55,9 +55,9 @@ struct CardView: View {
     private var color: Color {
         switch suit {
         case "h", "d":
-            return .red
+            return PokerColors.suitRed
         default:
-            return .black
+            return PokerColors.suitBlack
         }
     }
 }
