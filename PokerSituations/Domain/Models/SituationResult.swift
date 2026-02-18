@@ -14,6 +14,7 @@ struct SituationResult: Codable, Identifiable {
     
     // Context from the situation
     let heroPosition: Position
+    let heroCards: [String]
     let gameType: GameType
     let difficulty: Difficulty
     let tableSize: Int
@@ -24,6 +25,22 @@ struct SituationResult: Codable, Identifiable {
     let correctAction: ActionType
     let isCorrect: Bool
     
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        situationID = try container.decode(String.self, forKey: .situationID)
+        date = try container.decode(Date.self, forKey: .date)
+        heroPosition = try container.decode(Position.self, forKey: .heroPosition)
+        heroCards = try container.decodeIfPresent([String].self, forKey: .heroCards) ?? []
+        gameType = try container.decode(GameType.self, forKey: .gameType)
+        difficulty = try container.decode(Difficulty.self, forKey: .difficulty)
+        tableSize = try container.decode(Int.self, forKey: .tableSize)
+        tags = try container.decode([String].self, forKey: .tags)
+        selectedAction = try container.decode(ActionType.self, forKey: .selectedAction)
+        correctAction = try container.decode(ActionType.self, forKey: .correctAction)
+        isCorrect = try container.decode(Bool.self, forKey: .isCorrect)
+    }
+    
     init(
         situation: PokerSituation,
         selectedAction: ActionType,
@@ -33,6 +50,7 @@ struct SituationResult: Codable, Identifiable {
         self.situationID = situation.id
         self.date = Date()
         self.heroPosition = situation.hero.position
+        self.heroCards = situation.hero.holeCards
         self.gameType = situation.gameType
         self.difficulty = situation.difficulty
         self.tableSize = situation.tableSize

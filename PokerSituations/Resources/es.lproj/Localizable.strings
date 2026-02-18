@@ -24,6 +24,9 @@
 "history.empty_subtitle" = "Aún no has jugado situaciones en esta posición.";
 "history.you_chose" = "Elegiste";
 "history.correct_was" = "Correcta";
+"history.filter_all" = "Todas";
+"history.filter_correct" = "Aciertos";
+"history.filter_incorrect" = "Errores";
 
 // MARK: - Onboarding
 "onboarding.step_of" = "PASO %d DE %d";
@@ -94,8 +97,12 @@
 "mistakes.subtitle" = "SITUACIONES CRÍTICAS PENDIENTES";
 "mistakes.empty_title" = "¡Sin errores pendientes!";
 "mistakes.empty_subtitle" = "Has corregido todas tus situaciones falladas. ¡Sigue así!";
-"mistakes.tip" = "LAS SITUACIONES QUE FALLAS REPETIDAMENTE APARECEN ARRIBA. REHACERLAS ES CLAVE PARA FIJAR CONCEPTOS GTO.";
+"mistakes.tip" = "Los errores se eliminan automáticamente cuando los corriges.";
 "mistakes.fail_count" = "×%d fallos";
+"mistakes.filter_all" = "Todas";
+"mistakes.sort_date" = "Fecha";
+"mistakes.sort_position" = "Posición";
+"mistakes.sort_difficulty" = "Dificultad";
 
 // MARK: - Retry
 "retry.badge" = "REINTENTO";

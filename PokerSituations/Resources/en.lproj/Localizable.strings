@@ -24,6 +24,9 @@
 "history.empty_subtitle" = "You haven't played any situations in this position yet.";
 "history.you_chose" = "You chose";
 "history.correct_was" = "Correct";
+"history.filter_all" = "All";
+"history.filter_correct" = "Correct";
+"history.filter_incorrect" = "Mistakes";
 
 // MARK: - Onboarding
 "onboarding.step_of" = "STEP %d OF %d";
@@ -94,8 +97,12 @@
 "mistakes.subtitle" = "PENDING CRITICAL SITUATIONS";
 "mistakes.empty_title" = "No pending mistakes!";
 "mistakes.empty_subtitle" = "You've corrected all your failed situations. Keep it up!";
-"mistakes.tip" = "SITUATIONS YOU FAIL REPEATEDLY APPEAR AT THE TOP. REDOING THEM IS KEY TO MASTERING GTO CONCEPTS.";
+"mistakes.tip" = "Mistakes are automatically removed when you correct them.";
 "mistakes.fail_count" = "×%d fails";
+"mistakes.filter_all" = "All";
+"mistakes.sort_date" = "Date";
+"mistakes.sort_position" = "Position";
+"mistakes.sort_difficulty" = "Difficulty";
 
 // MARK: - Retry
 "retry.badge" = "RETRY";

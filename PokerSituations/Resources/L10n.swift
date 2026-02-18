@@ -103,6 +103,10 @@ enum L10n {
     static func mistakesFailCount(_ count: Int) -> String {
         String(format: NSLocalizedString("mistakes.fail_count", comment: ""), count)
     }
+    static let mistakesFilterAll = NSLocalizedString("mistakes.filter_all", comment: "")
+    static let mistakesSortDate = NSLocalizedString("mistakes.sort_date", comment: "")
+    static let mistakesSortPosition = NSLocalizedString("mistakes.sort_position", comment: "")
+    static let mistakesSortDifficulty = NSLocalizedString("mistakes.sort_difficulty", comment: "")
     
     // MARK: - Retry
     static let retryBadge = NSLocalizedString("retry.badge", comment: "")
@@ -166,6 +170,9 @@ enum L10n {
     static let historyEmptyTitle = NSLocalizedString("history.empty_title", comment: "")
     static let historyEmptySubtitle = NSLocalizedString("history.empty_subtitle", comment: "")
     static let historyYouChose = NSLocalizedString("history.you_chose", comment: "")
+    static let historyFilterAll = NSLocalizedString("history.filter_all", comment: "")
+    static let historyFilterCorrect = NSLocalizedString("history.filter_correct", comment: "")
+    static let historyFilterIncorrect = NSLocalizedString("history.filter_incorrect", comment: "")
     static let historyCorrectWas = NSLocalizedString("history.correct_was", comment: "")
     
     // MARK: - Feedback (extra)

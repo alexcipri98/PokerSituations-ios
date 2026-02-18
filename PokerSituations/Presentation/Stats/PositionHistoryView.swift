@@ -29,10 +29,18 @@ struct PositionHistoryView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                 
-                if viewModel.results.isEmpty {
+                if viewModel.results.isEmpty && viewModel.filterCorrect == nil {
                     emptyState
                 } else {
-                    resultsList
+                    filtersBar
+                        .padding(.horizontal, 20)
+                        .padding(.top, 16)
+                    
+                    if viewModel.results.isEmpty {
+                        emptyState
+                    } else {
+                        resultsList
+                    }
                 }
             }
         }
@@ -72,6 +80,60 @@ struct PositionHistoryView: View {
         }
     }
     
+    // MARK: - Filters Bar
+    
+    private var filtersBar: some View {
+        VStack(spacing: 12) {
+            // Result filter chips
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    FilterChip(
+                        label: L10n.historyFilterAll,
+                        isSelected: viewModel.filterCorrect == nil
+                    ) {
+                        viewModel.filterCorrect = nil
+                        viewModel.applyFilterAndSort()
+                    }
+                    
+                    FilterChip(
+                        label: L10n.historyFilterCorrect,
+                        isSelected: viewModel.filterCorrect == true
+                    ) {
+                        viewModel.filterCorrect = true
+                        viewModel.applyFilterAndSort()
+                    }
+                    
+                    FilterChip(
+                        label: L10n.historyFilterIncorrect,
+                        isSelected: viewModel.filterCorrect == false
+                    ) {
+                        viewModel.filterCorrect = false
+                        viewModel.applyFilterAndSort()
+                    }
+                }
+            }
+            
+            // Sort options
+            HStack(spacing: 8) {
+                SortChip(
+                    label: L10n.mistakesSortDate,
+                    isSelected: viewModel.sortOption == .date,
+                    ascending: viewModel.sortOption == .date ? viewModel.sortAscending : nil
+                ) {
+                    viewModel.toggleSort(.date)
+                }
+                SortChip(
+                    label: L10n.mistakesSortDifficulty,
+                    isSelected: viewModel.sortOption == .difficulty,
+                    ascending: viewModel.sortOption == .difficulty ? viewModel.sortAscending : nil
+                ) {
+                    viewModel.toggleSort(.difficulty)
+                }
+                Spacer()
+            }
+        }
+    }
+    
     // MARK: - Results List
     
     private var resultsList: some View {
@@ -81,7 +143,10 @@ struct PositionHistoryView: View {
                     Button {
                         viewModel.retry(result)
                     } label: {
-                        HistoryResultRow(result: result)
+                        HistoryResultRow(
+                            result: result,
+                            heroCards: viewModel.heroCards(for: result.situationID)
+                        )
                     }
                     .buttonStyle(.plain)
                 }
@@ -122,6 +187,7 @@ struct PositionHistoryView: View {
 
 struct HistoryResultRow: View {
     let result: SituationResult
+    let heroCards: [String]
     
     private var dateFormatted: String {
         let formatter = DateFormatter()
@@ -130,53 +196,85 @@ struct HistoryResultRow: View {
         return formatter.string(from: result.date)
     }
     
+    private var formattedCards: String {
+        heroCards.map { card in
+            guard card.count >= 2 else { return card }
+            let rank = String(card.dropLast())
+            let suit = card.last.map(String.init) ?? ""
+            let suitSymbol: String
+            switch suit.lowercased() {
+            case "h": suitSymbol = "♥"
+            case "s": suitSymbol = "♠"
+            case "d": suitSymbol = "♦"
+            case "c": suitSymbol = "♣"
+            default: suitSymbol = suit
+            }
+            return rank + suitSymbol
+        }.joined(separator: " ")
+    }
+    
+    private var rowColor: Color {
+        result.isCorrect ? Color(hex: "#00C896") : Color(hex: "#FF4D4D")
+    }
+    
     var body: some View {
         HStack(spacing: 14) {
-            // Correct/Incorrect icon
-            Image(systemName: result.isCorrect ? "checkmark.circle.fill" : "xmark.circle.fill")
-                .font(.system(size: 28))
-                .foregroundColor(result.isCorrect ? Color(hex: "#00C896") : Color(hex: "#E74C3C"))
+            // Result icon badge
+            Image(systemName: result.isCorrect ? "checkmark" : "xmark")
+                .font(.system(size: 14, weight: .bold))
+                .foregroundColor(rowColor)
+                .frame(width: 44, height: 44)
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(rowColor.opacity(0.15))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .strokeBorder(rowColor.opacity(0.3), lineWidth: 1)
+                        )
+                )
             
             // Info
-            VStack(alignment: .leading, spacing: 4) {
-                Text(result.situationID)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(.white)
-                    .lineLimit(1)
-                
-                HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
+                    Text(heroCards.isEmpty ? result.heroPosition.rawValue : formattedCards)
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundColor(.white)
+                    
                     if !result.isCorrect {
                         Text("\(L10n.historyYouChose): \(result.selectedAction.rawValue.uppercased())")
-                            .font(.system(size: 11))
-                            .foregroundColor(Color(hex: "#E74C3C").opacity(0.8))
-                        
-                        Text("\(L10n.historyCorrectWas): \(result.correctAction.rawValue.uppercased())")
-                            .font(.system(size: 11))
-                            .foregroundColor(Color(hex: "#00C896").opacity(0.8))
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundColor(Color(hex: "#FF4D4D").opacity(0.9))
                     }
                 }
                 
                 Text(dateFormatted)
-                    .font(.system(size: 11))
-                    .foregroundColor(.white.opacity(0.3))
+                    .font(.system(size: 12))
+                    .foregroundColor(.white.opacity(0.4))
             }
             
             Spacer()
             
+            // Difficulty bars
+            DifficultyBars(difficulty: result.difficulty)
+            
+            // Arrow
             Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
-                .foregroundColor(.white.opacity(0.2))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundColor(.white.opacity(0.3))
         }
         .padding(14)
         .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color.white.opacity(0.04))
+            RoundedRectangle(cornerRadius: 28)
+                .fill(
+                    LinearGradient(
+                        colors: [rowColor.opacity(0.14), rowColor.opacity(0.03)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 14)
-                        .strokeBorder(
-                            (result.isCorrect ? Color(hex: "#00C896") : Color(hex: "#E74C3C")).opacity(0.12),
-                            lineWidth: 1
-                        )
+                    RoundedRectangle(cornerRadius: 28)
+                        .strokeBorder(rowColor.opacity(0.2), lineWidth: 1)
                 )
         )
     }
