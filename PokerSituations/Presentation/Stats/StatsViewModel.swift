@@ -48,6 +48,7 @@ final class StatsViewModel: ObservableObject {
     
     @Published var globalStat: PositionStat = PositionStat(results: [])
     @Published var positionStats: [PositionStatRow] = []
+    @Published var positionStatMap: [Position: PositionStat] = [:]
     @Published var coachFeedback: String = ""
     @Published var globalTier: StatTier = .average
     @Published var hasData: Bool = false
@@ -61,6 +62,7 @@ final class StatsViewModel: ObservableObject {
         hasData = global.total > 0
         
         let byPosition = statsManager.statsByPosition()
+        positionStatMap = byPosition
         
         positionStats = Position.allCases.compactMap { position in
             guard let stat = byPosition[position], stat.total > 0 else { return nil }

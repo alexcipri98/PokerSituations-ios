@@ -74,6 +74,11 @@
 "stats.situations_count" = "%d situations";
 "stats.empty_title" = "No data yet";
 "stats.empty_subtitle" = "Play some situations to see your stats here.";
+"stats.show_positions" = "Show positions";
+"stats.hide_positions" = "Hide positions";
+"stats.tier.improvable" = "Improvable";
+"stats.tier.good" = "Good";
+"stats.tier.excellent" = "Excellent";
 
 // MARK: - Coach Feedback
 "coach.not_enough_data" = "You don't have enough data for a detailed analysis yet. Keep practicing and come back soon!";

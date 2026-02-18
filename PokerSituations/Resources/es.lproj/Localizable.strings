@@ -74,6 +74,11 @@
 "stats.situations_count" = "%d situaciones";
 "stats.empty_title" = "Sin datos aún";
 "stats.empty_subtitle" = "Juega algunas situaciones para ver tus estadísticas aquí.";
+"stats.show_positions" = "Mostrar posiciones";
+"stats.hide_positions" = "Ocultar posiciones";
+"stats.tier.improvable" = "Mejorable";
+"stats.tier.good" = "Bueno";
+"stats.tier.excellent" = "Excelente";
 
 // MARK: - Coach Feedback
 "coach.not_enough_data" = "Aún no tienes suficientes datos para un análisis detallado. ¡Sigue practicando y vuelve pronto!";

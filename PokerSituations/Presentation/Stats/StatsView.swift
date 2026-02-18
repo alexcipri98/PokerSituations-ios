@@ -12,6 +12,7 @@ struct StatsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showMistakes = false
     @State private var selectedPosition: Position?
+    @State private var showPositions = false
     
     var body: some View {
         ZStack {
@@ -96,7 +97,7 @@ struct StatsView: View {
                     .foregroundColor(tierColor(viewModel.globalTier).opacity(0.7))
             }
             
-            Text(viewModel.globalTier.rawValue)
+            Text(globalTierLabel)
                 .font(.system(size: 13, weight: .bold))
                 .tracking(2)
                 .foregroundColor(tierColor(viewModel.globalTier))
@@ -104,15 +105,60 @@ struct StatsView: View {
             Text(L10n.statsSituationsPlayed(viewModel.globalStat.total))
                 .font(.system(size: 13))
                 .foregroundColor(.white.opacity(0.4))
+            
+            // Divider
+            Rectangle()
+                .fill(Color.white.opacity(0.06))
+                .frame(height: 1)
+                .padding(.horizontal, 20)
+            
+            // Show/Hide positions toggle
+            Button {
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    showPositions.toggle()
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Text(showPositions ? L10n.statsHidePositions : L10n.statsShowPositions)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.5))
+                    
+                    Image(systemName: showPositions ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundColor(.white.opacity(0.5))
+                }
+            }
+            .buttonStyle(.plain)
+            
+            // Position circles grid
+            if showPositions {
+                let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: 4)
+                
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(Position.allCases) { position in
+                        let stat = viewModel.positionStatMap[position]
+                        PositionCircle(position: position, stat: stat)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 28)
         .background(
-            RoundedRectangle(cornerRadius: 20)
-                .fill(Color.white.opacity(0.05))
+            RoundedRectangle(cornerRadius: 12)
+                .fill(
+                    LinearGradient(
+                        colors: [Color(hex: "#F5A623").opacity(0.12), Color(hex: "#F5A623").opacity(0.03)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 20)
-                        .strokeBorder(tierColor(viewModel.globalTier).opacity(0.2), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(Color(hex: "#F5A623").opacity(0.25), lineWidth: 1)
                 )
         )
     }
@@ -122,13 +168,13 @@ struct StatsView: View {
     private var mistakesButton: some View {
         Button(action: { showMistakes = true }) {
             HStack(spacing: 12) {
-                Image(systemName: "arrow.counterclockwise")
-                    .font(.system(size: 15, weight: .bold))
-                    .foregroundColor(Color(hex: "#E74C3C"))
+                Image(systemName: "exclamationmark.circle.fill")
+                    .font(.system(size: 22))
+                    .foregroundColor(Color(hex: "#F5A623"))
                     .frame(width: 40, height: 40)
                     .background(
-                        RoundedRectangle(cornerRadius: 10)
-                            .fill(Color(hex: "#E74C3C").opacity(0.12))
+                        Circle()
+                            .fill(Color(hex: "#F5A623").opacity(0.12))
                     )
                 
                 VStack(alignment: .leading, spacing: 2) {
@@ -149,11 +195,17 @@ struct StatsView: View {
             }
             .padding(16)
             .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.white.opacity(0.04))
+                RoundedRectangle(cornerRadius: 28)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color(hex: "#F5A623").opacity(0.14), Color(hex: "#F5A623").opacity(0.04)],
+                            startPoint: .leading,
+                            endPoint: .trailing
+                        )
+                    )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .strokeBorder(Color(hex: "#E74C3C").opacity(0.15), lineWidth: 1)
+                        RoundedRectangle(cornerRadius: 28)
+                            .strokeBorder(Color(hex: "#F5A623").opacity(0.2), lineWidth: 1)
                     )
             )
         }
@@ -167,12 +219,12 @@ struct StatsView: View {
             HStack(spacing: 8) {
                 Image(systemName: "sparkles")
                     .font(.system(size: 14))
-                    .foregroundColor(Color(hex: "#00C896"))
+                    .foregroundColor(Color(hex: "#7B61FF"))
                 
                 Text(L10n.statsCoachTitle)
                     .font(.system(size: 11, weight: .bold))
                     .tracking(2)
-                    .foregroundColor(Color(hex: "#00C896"))
+                    .foregroundColor(Color(hex: "#7B61FF"))
             }
             
             Text(viewModel.coachFeedback)
@@ -184,11 +236,17 @@ struct StatsView: View {
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: 18)
-                .fill(Color.white.opacity(0.05))
+            RoundedRectangle(cornerRadius: 12)
+                .fill(
+                    LinearGradient(
+                        colors: [Color(hex: "#7B61FF").opacity(0.14), Color(hex: "#7B61FF").opacity(0.04)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18)
-                        .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 12)
+                        .strokeBorder(Color(hex: "#7B61FF").opacity(0.2), lineWidth: 1)
                 )
         )
     }
@@ -237,6 +295,13 @@ struct StatsView: View {
     
     // MARK: - Helpers
     
+    private var globalTierLabel: String {
+        let percent = viewModel.globalStat.accuracyPercent
+        if percent >= 65 { return L10n.statsTierExcellent }
+        if percent >= 35 { return L10n.statsTierGood }
+        return L10n.statsTierImprovable
+    }
+    
     private func tierColor(_ tier: StatTier) -> Color {
         switch tier {
         case .elite: return Color(hex: "#00C896")
@@ -244,6 +309,49 @@ struct StatsView: View {
         case .good: return Color(hex: "#F5A623")
         case .average: return Color(hex: "#F5A623")
         case .weak: return Color(hex: "#E74C3C")
+        }
+    }
+}
+
+// MARK: - Position Circle
+
+struct PositionCircle: View {
+    let position: Position
+    let stat: PositionStat?
+    
+    private var accuracy: Double {
+        stat?.accuracy ?? 0
+    }
+    
+    private var hasData: Bool {
+        (stat?.total ?? 0) > 0
+    }
+    
+    private var ringColor: Color {
+        guard hasData else { return Color.white.opacity(0.15) }
+        let percent = stat?.accuracyPercent ?? 0
+        if percent >= 65 { return Color(hex: "#00C896") }
+        if percent >= 35 { return Color(hex: "#F5A623") }
+        return Color(hex: "#E74C3C")
+    }
+    
+    var body: some View {
+        ZStack {
+            // Background ring
+            Circle()
+                .stroke(Color.white.opacity(0.08), lineWidth: 4)
+                .frame(width: 52, height: 52)
+            
+            // Progress ring
+            Circle()
+                .trim(from: 0, to: hasData ? accuracy : 0)
+                .stroke(ringColor, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                .frame(width: 52, height: 52)
+                .rotationEffect(.degrees(-90))
+            
+            Text(position.rawValue)
+                .font(.system(size: 11, weight: .bold))
+                .foregroundColor(hasData ? .white : .white.opacity(0.3))
         }
     }
 }
@@ -310,11 +418,17 @@ struct PositionStatCard: View {
         }
         .padding(16)
         .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.white.opacity(0.06))
+            RoundedRectangle(cornerRadius: 28)
+                .fill(
+                    LinearGradient(
+                        colors: [cardColor.opacity(0.14), cardColor.opacity(0.03)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .strokeBorder(cardColor.opacity(0.15), lineWidth: 1)
+                    RoundedRectangle(cornerRadius: 28)
+                        .strokeBorder(cardColor.opacity(0.2), lineWidth: 1)
                 )
         )
     }

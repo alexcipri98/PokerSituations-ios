@@ -75,6 +75,11 @@ enum L10n {
     }
     static let statsEmptyTitle = NSLocalizedString("stats.empty_title", comment: "")
     static let statsEmptySubtitle = NSLocalizedString("stats.empty_subtitle", comment: "")
+    static let statsShowPositions = NSLocalizedString("stats.show_positions", comment: "")
+    static let statsHidePositions = NSLocalizedString("stats.hide_positions", comment: "")
+    static let statsTierImprovable = NSLocalizedString("stats.tier.improvable", comment: "")
+    static let statsTierGood = NSLocalizedString("stats.tier.good", comment: "")
+    static let statsTierExcellent = NSLocalizedString("stats.tier.excellent", comment: "")
     
     // MARK: - Coach Feedback
     static let coachNotEnoughData = NSLocalizedString("coach.not_enough_data", comment: "")
