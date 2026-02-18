@@ -84,6 +84,7 @@ struct RetrySituationView: View {
             if showFeedback {
                 FeedbackView(
                     wasCorrect: wasCorrect,
+                    correctAction: situation.correctAction.type,
                     explanation: situation.explanation,
                     onNext: { dismiss() }
                 )

@@ -44,18 +44,14 @@ struct LearningView: View {
                         
                         HStack(spacing: 14) {
                             LearningSectionCard(
-                                icon: "function",
-                                title: L10n.learningCalculatorTitle,
-                                subtitle: L10n.learningCalculatorSubtitle,
-                                color: Color(hex: "#5B7FFF")
-                            ) { selectedSection = .calculator }
-                            
-                            LearningSectionCard(
                                 icon: "book.fill",
                                 title: L10n.learningGlossaryTitle,
                                 subtitle: L10n.learningGlossarySubtitle,
                                 color: Color(hex: "#E74C3C")
                             ) { selectedSection = .glossary }
+                            
+                            Color.clear
+                                .frame(maxWidth: .infinity)
                         }
                     }
                     
@@ -72,8 +68,6 @@ struct LearningView: View {
                 PokerTipsView()
             case .rangeTables:
                 HandRangeTablesView()
-            case .calculator:
-                OddsCalculatorView()
             case .glossary:
                 GlossaryView()
             }
@@ -149,7 +143,7 @@ struct LearningView: View {
 // MARK: - Learning Section Enum
 
 enum LearningSection: String, Identifiable {
-    case tips, rangeTables, calculator, glossary
+    case tips, rangeTables, glossary
     var id: String { rawValue }
 }
 

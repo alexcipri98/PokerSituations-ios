@@ -9,6 +9,7 @@ import SwiftUI
 
 struct FeedbackView: View {
     let wasCorrect: Bool
+    let correctAction: ActionType
     let explanation: Explanation
     let onNext: () -> Void
     
@@ -28,6 +29,14 @@ struct FeedbackView: View {
                 .font(.title2)
                 .fontWeight(.bold)
                 .foregroundColor(.white)
+
+            // Correct action (only when wrong)
+            if !wasCorrect {
+                Text("\(L10n.feedbackCorrectOption): \(correctAction.rawValue.uppercased())")
+                    .font(.subheadline)
+                    .fontWeight(.bold)
+                    .foregroundColor(Color(hex: "#F5A623"))
+            }
 
             // Explanation box
             VStack(alignment: .leading, spacing: 12) {

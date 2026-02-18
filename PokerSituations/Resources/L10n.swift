@@ -21,6 +21,7 @@ enum L10n {
     // MARK: - Feedback
     static let feedbackCorrect = NSLocalizedString("feedback.correct", comment: "")
     static let feedbackIncorrect = NSLocalizedString("feedback.incorrect", comment: "")
+    static let feedbackCorrectOption = NSLocalizedString("feedback.correct_option", comment: "")
     static let feedbackNext = NSLocalizedString("feedback.next", comment: "")
     
     // MARK: - Onboarding

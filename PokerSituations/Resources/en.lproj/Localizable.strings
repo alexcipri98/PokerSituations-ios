@@ -14,6 +14,7 @@
 // MARK: - Feedback
 "feedback.correct" = "Well played";
 "feedback.incorrect" = "Suboptimal decision";
+"feedback.correct_option" = "Correct option";
 "feedback.next" = "NEXT SITUATION";
 "feedback.why_not_others" = "Why not other options?";
 

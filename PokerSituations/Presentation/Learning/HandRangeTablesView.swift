@@ -7,81 +7,167 @@
 
 import SwiftUI
 
-struct RangeEntry: Identifiable {
-    let id = UUID()
-    let position: String
-    let openRange: String
-    let threeBetRange: String
-    let description: String
+// MARK: - Hand Range Grid Data
+
+private let ranks = ["A","K","Q","J","T","9","8","7","6","5","4","3","2"]
+
+private func handLabel(row: Int, col: Int) -> String {
+    if row == col {
+        return "\(ranks[row])\(ranks[col])"       // pocket pair
+    } else if col > row {
+        return "\(ranks[row])\(ranks[col])s"       // suited (above diagonal)
+    } else {
+        return "\(ranks[col])\(ranks[row])o"       // offsuit (below diagonal)
+    }
 }
+
+// MARK: - Position Ranges (hands in range)
+
+struct PositionRange {
+    let name: String
+    let openHands: Set<String>
+    let threeBetHands: Set<String>
+}
+
+private let positionRanges: [PositionRange] = [
+    PositionRange(
+        name: "UTG",
+        openHands: Set(["AA","KK","QQ","JJ","TT",
+                         "AKs","AQs","AJs","KQs",
+                         "AKo"]),
+        threeBetHands: Set(["AA","KK","QQ","AKs"])
+    ),
+    PositionRange(
+        name: "MP",
+        openHands: Set(["AA","KK","QQ","JJ","TT","99",
+                         "AKs","AQs","AJs","ATs","KQs","KJs",
+                         "AKo","AQo","AJo"]),
+        threeBetHands: Set(["AA","KK","QQ","JJ","AKs","AQs"])
+    ),
+    PositionRange(
+        name: "CO",
+        openHands: Set(["AA","KK","QQ","JJ","TT","99","88","77",
+                         "AKs","AQs","AJs","ATs","A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+                         "KQs","KJs","KTs","QJs","QTs","JTs",
+                         "AKo","AQo","AJo","ATo","KQo"]),
+        threeBetHands: Set(["AA","KK","QQ","JJ","TT","AKs","AQs","AJs","KQs","AKo"])
+    ),
+    PositionRange(
+        name: "BTN",
+        openHands: Set(["AA","KK","QQ","JJ","TT","99","88","77","66","55",
+                         "AKs","AQs","AJs","ATs","A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+                         "KQs","KJs","KTs","K9s","K8s","K7s","K6s","K5s","K4s","K3s","K2s",
+                         "QJs","QTs","Q9s","Q8s","Q7s","Q6s","Q5s",
+                         "JTs","J9s","J8s","J7s",
+                         "T9s","T8s","T7s",
+                         "98s","97s","87s",
+                         "AKo","AQo","AJo","ATo",
+                         "KQo","KJo","KTo",
+                         "QJo","QTo","JTo"]),
+        threeBetHands: Set(["AA","KK","QQ","JJ","TT","99",
+                             "AKs","AQs","AJs","ATs","KQs","KJs",
+                             "AKo","AQo"])
+    ),
+    PositionRange(
+        name: "SB",
+        openHands: Set(["AA","KK","QQ","JJ","TT","99","88","77","66",
+                         "AKs","AQs","AJs","ATs","A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+                         "KQs","KJs","KTs","K9s","K8s","K7s","K6s","K5s","K4s",
+                         "QJs","QTs","Q9s","Q8s","Q7s",
+                         "JTs","J9s","J8s",
+                         "T9s","T8s","98s",
+                         "AKo","AQo","AJo","ATo",
+                         "KQo","KJo","KTo","QJo"]),
+        threeBetHands: Set(["AA","KK","QQ","JJ","TT","99","88",
+                             "AKs","AQs","AJs","ATs","A9s",
+                             "KQs","KJs",
+                             "AKo","AQo","AJo"])
+    ),
+    PositionRange(
+        name: "BB",
+        openHands: Set(["AA","KK","QQ","JJ","TT","99","88","77","66","55","44",
+                         "AKs","AQs","AJs","ATs","A9s","A8s","A7s","A6s","A5s","A4s","A3s","A2s",
+                         "KQs","KJs","KTs","K9s","K8s","K7s","K6s","K5s","K4s","K3s",
+                         "QJs","QTs","Q9s","Q8s","Q7s","Q6s",
+                         "JTs","J9s","J8s","J7s",
+                         "T9s","T8s","T7s",
+                         "98s","97s","87s","86s","76s",
+                         "AKo","AQo","AJo","ATo","A9o",
+                         "KQo","KJo","KTo",
+                         "QJo","QTo","JTo"]),
+        threeBetHands: Set(["AA","KK","QQ","JJ","TT",
+                             "AKs","AQs","AJs",
+                             "KQs",
+                             "AKo"])
+    )
+]
+
+// MARK: - Main View
 
 struct HandRangeTablesView: View {
     @Environment(\.dismiss) private var dismiss
-    
-    private let ranges: [RangeEntry] = [
-        RangeEntry(
-            position: "UTG",
-            openRange: "~15%",
-            threeBetRange: "~3%",
-            description: "AA-TT, AKs-AJs, KQs, AKo"
-        ),
-        RangeEntry(
-            position: "MP",
-            openRange: "~18%",
-            threeBetRange: "~4%",
-            description: "AA-99, AKs-ATs, KQs-KJs, AKo-AJo"
-        ),
-        RangeEntry(
-            position: "CO",
-            openRange: "~27%",
-            threeBetRange: "~6%",
-            description: "AA-77, AKs-A2s, KQs-KTs, QJs-QTs, JTs, AKo-ATo, KQo"
-        ),
-        RangeEntry(
-            position: "BTN",
-            openRange: "~42%",
-            threeBetRange: "~8%",
-            description: "AA-55, A2s+, K2s+, Q5s+, J7s+, T7s+, 97s+, 87s, ATo+, KTo+, QTo+, JTo"
-        ),
-        RangeEntry(
-            position: "SB",
-            openRange: "~36%",
-            threeBetRange: "~10%",
-            description: "AA-66, A2s+, K4s+, Q7s+, J8s+, T8s+, 98s, ATo+, KTo+, QJo"
-        ),
-        RangeEntry(
-            position: "BB",
-            openRange: "Defend ~40%",
-            threeBetRange: "~7%",
-            description: L10n.rangesBBDescription
-        )
-    ]
-    
+    @State private var selectedIndex = 0
+
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [.black, Color(hex: "#0B1220")],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
-            
-            ScrollView(.vertical, showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 20) {
-                    header
-                    
-                    infoCard
-                    
-                    ForEach(ranges) { range in
-                        RangeCard(entry: range)
+            PokerColors.screenBackground
+                .ignoresSafeArea()
+
+            VStack(spacing: 16) {
+                header
+
+                // Position picker
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(0..<positionRanges.count, id: \.self) { i in
+                            let pos = positionRanges[i]
+                            Button {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    selectedIndex = i
+                                }
+                            } label: {
+                                Text(pos.name)
+                                    .font(.system(size: 13, weight: .bold))
+                                    .foregroundColor(selectedIndex == i ? .white : .white.opacity(0.5))
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 8)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .fill(selectedIndex == i
+                                                  ? PokerColors.accent.opacity(0.25)
+                                                  : Color.white.opacity(0.06))
+                                    )
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: 10)
+                                            .stroke(selectedIndex == i
+                                                    ? PokerColors.accent.opacity(0.5)
+                                                    : Color.clear, lineWidth: 1)
+                                    )
+                            }
+                        }
                     }
+                    .padding(.horizontal, 20)
+                }
+
+                // Legend
+                HStack(spacing: 16) {
+                    legendItem(color: PokerColors.actionCallLight, label: L10n.rangesOpen)
+                    legendItem(color: Color(hex: 0xF5A623), label: L10n.ranges3Bet)
+                    legendItem(color: Color.white.opacity(0.06), label: "—")
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 40)
+
+                // 13x13 Grid
+                ScrollView(.vertical, showsIndicators: false) {
+                    let range = positionRanges[selectedIndex]
+                    RangeGridView(range: range)
+                        .padding(.horizontal, 8)
+                        .padding(.bottom, 40)
+                }
             }
         }
     }
-    
+
     private var header: some View {
         HStack(spacing: 14) {
             Button(action: { dismiss() }) {
@@ -92,100 +178,90 @@ struct HandRangeTablesView: View {
                     .background(Color.white.opacity(0.08))
                     .clipShape(Circle())
             }
-            
+
             VStack(alignment: .leading, spacing: 2) {
                 Text(L10n.rangesTitle)
                     .font(.system(size: 22, weight: .black))
                     .foregroundColor(.white)
-                
+
                 Text(L10n.rangesSubtitle)
                     .font(.system(size: 11, weight: .semibold))
                     .tracking(1.5)
                     .foregroundColor(.white.opacity(0.4))
             }
-            
+
             Spacer()
         }
+        .padding(.horizontal, 20)
         .padding(.top, 8)
     }
-    
-    private var infoCard: some View {
-        HStack(spacing: 12) {
-            Image(systemName: "info.circle.fill")
-                .font(.system(size: 16))
-                .foregroundColor(Color(hex: "#00C896").opacity(0.6))
-            
-            Text(L10n.rangesInfo)
-                .font(.system(size: 12))
-                .foregroundColor(.white.opacity(0.5))
-                .fixedSize(horizontal: false, vertical: true)
+
+    private func legendItem(color: Color, label: String) -> some View {
+        HStack(spacing: 5) {
+            RoundedRectangle(cornerRadius: 3)
+                .fill(color)
+                .frame(width: 14, height: 14)
+            Text(label)
+                .font(.system(size: 11))
+                .foregroundColor(.white.opacity(0.6))
         }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 14)
-                .fill(Color(hex: "#00C896").opacity(0.06))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14)
-                        .strokeBorder(Color(hex: "#00C896").opacity(0.12), lineWidth: 1)
-                )
-        )
     }
 }
 
-struct RangeCard: View {
-    let entry: RangeEntry
-    
+// MARK: - 13x13 Range Grid
+
+struct RangeGridView: View {
+    let range: PositionRange
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(entry.position)
-                    .font(.system(size: 14, weight: .black))
-                    .foregroundColor(.white)
-                    .frame(width: 44, height: 44)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(Color.white.opacity(0.1))
-                    )
-                
-                Spacer()
-                
-                VStack(alignment: .trailing, spacing: 2) {
-                    HStack(spacing: 4) {
-                        Text(L10n.rangesOpen)
-                            .font(.system(size: 11))
-                            .foregroundColor(.white.opacity(0.4))
-                        Text(entry.openRange)
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(Color(hex: "#00C896"))
-                    }
-                    
-                    HStack(spacing: 4) {
-                        Text(L10n.ranges3Bet)
-                            .font(.system(size: 11))
-                            .foregroundColor(.white.opacity(0.4))
-                        Text(entry.threeBetRange)
-                            .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(Color(hex: "#F5A623"))
+        GeometryReader { geo in
+            let spacing: CGFloat = 2
+            let cellSize = (geo.size.width - spacing * 12) / 13
+
+            VStack(spacing: spacing) {
+                ForEach(0..<13, id: \.self) { row in
+                    HStack(spacing: spacing) {
+                        ForEach(0..<13, id: \.self) { col in
+                            let hand = handLabel(row: row, col: col)
+                            RangeCell(
+                                hand: hand,
+                                cellSize: cellSize,
+                                cellColor: cellColor(for: hand)
+                            )
+                        }
                     }
                 }
             }
-            
-            Text(entry.description)
-                .font(.system(size: 13))
-                .foregroundColor(.white.opacity(0.6))
-                .lineSpacing(3)
-                .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color.white.opacity(0.04))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .strokeBorder(Color.white.opacity(0.06), lineWidth: 1)
-                )
-        )
+        .aspectRatio(1, contentMode: .fit)
+    }
+
+    private func cellColor(for hand: String) -> Color {
+        if range.threeBetHands.contains(hand) {
+            return Color(hex: 0xF5A623)
+        }
+        if range.openHands.contains(hand) {
+            return PokerColors.actionCallLight
+        }
+        return Color.white.opacity(0.06)
+    }
+}
+
+// MARK: - Single Cell
+
+struct RangeCell: View {
+    let hand: String
+    let cellSize: CGFloat
+    let cellColor: Color
+
+    var body: some View {
+        Text(hand)
+            .font(.system(size: cellSize * 0.32, weight: .semibold))
+            .foregroundColor(.white)
+            .frame(width: cellSize, height: cellSize)
+            .background(
+                RoundedRectangle(cornerRadius: 3)
+                    .fill(cellColor)
+            )
     }
 }

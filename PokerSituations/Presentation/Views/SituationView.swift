@@ -78,6 +78,7 @@ struct SituationView: View {
 
                 FeedbackView(
                     wasCorrect: viewModel.wasCorrect,
+                    correctAction: situation.correctAction.type,
                     explanation: situation.explanation,
                     onNext: viewModel.loadNext
                 )
