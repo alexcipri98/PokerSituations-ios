@@ -28,6 +28,11 @@
 "history.filter_correct" = "Aciertos";
 "history.filter_incorrect" = "Errores";
 
+// MARK: - Force Update
+"force_update.title" = "Actualización necesaria";
+"force_update.subtitle" = "Hay una nueva versión disponible con mejoras importantes. Actualiza para seguir disfrutando de la mejor experiencia.";
+"force_update.button" = "Actualizar ahora";
+
 // MARK: - Onboarding
 "onboarding.step_of" = "PASO %d DE %d";
 "onboarding.next" = "Siguiente";

@@ -50,3 +50,6 @@ fastlane/test_output
 
 # Logs
 *.log
+
+# Firebase
+GoogleService-Info.plist

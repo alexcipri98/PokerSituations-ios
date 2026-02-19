@@ -175,6 +175,11 @@ enum L10n {
     static let historyFilterIncorrect = NSLocalizedString("history.filter_incorrect", comment: "")
     static let historyCorrectWas = NSLocalizedString("history.correct_was", comment: "")
     
+    // MARK: - Force Update
+    static let forceUpdateTitle = NSLocalizedString("force_update.title", comment: "")
+    static let forceUpdateSubtitle = NSLocalizedString("force_update.subtitle", comment: "")
+    static let forceUpdateButton = NSLocalizedString("force_update.button", comment: "")
+    
     // MARK: - Feedback (extra)
     static let feedbackWhyNotOthers = NSLocalizedString("feedback.why_not_others", comment: "")
     
