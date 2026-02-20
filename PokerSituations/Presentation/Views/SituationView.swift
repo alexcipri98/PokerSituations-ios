@@ -4,6 +4,7 @@ struct SituationView: View {
     @StateObject private var viewModel = SituationViewModel()
     @State private var showStats = false
     @State private var showLearning = false
+    @StateObject private var router = NavigationRouter.shared
 
     var body: some View {
         ZStack {
@@ -86,6 +87,12 @@ struct SituationView: View {
         }
         .onAppear {
             viewModel.load()
+        }
+        .onChange(of: router.shouldOpenLearn) { shouldOpen in
+            if shouldOpen {
+                showLearning = true
+                router.shouldOpenLearn = false
+            }
         }
         .fullScreenCover(isPresented: $showStats) {
             StatsView()
