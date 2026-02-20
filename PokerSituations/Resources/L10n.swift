@@ -44,6 +44,7 @@ enum L10n {
     static let onboardingQ2Opt2 = NSLocalizedString("onboarding.q2.opt2", comment: "")
     static let onboardingQ2Opt3 = NSLocalizedString("onboarding.q2.opt3", comment: "")
     static let onboardingQ2Opt4 = NSLocalizedString("onboarding.q2.opt4", comment: "")
+    static let onboardingQ2Opt5 = NSLocalizedString("onboarding.q2.opt5", comment: "")
     
     static let onboardingQ3Category = NSLocalizedString("onboarding.q3.category", comment: "")
     static let onboardingQ3Question = NSLocalizedString("onboarding.q3.question", comment: "")
@@ -51,6 +52,7 @@ enum L10n {
     static let onboardingQ3Opt2 = NSLocalizedString("onboarding.q3.opt2", comment: "")
     static let onboardingQ3Opt3 = NSLocalizedString("onboarding.q3.opt3", comment: "")
     static let onboardingQ3Opt4 = NSLocalizedString("onboarding.q3.opt4", comment: "")
+    static let onboardingQ3Opt5 = NSLocalizedString("onboarding.q3.opt5", comment: "")
     
     static let onboardingQ4Category = NSLocalizedString("onboarding.q4.category", comment: "")
     static let onboardingQ4Question = NSLocalizedString("onboarding.q4.question", comment: "")
@@ -58,6 +60,56 @@ enum L10n {
     static let onboardingQ4Opt2 = NSLocalizedString("onboarding.q4.opt2", comment: "")
     static let onboardingQ4Opt3 = NSLocalizedString("onboarding.q4.opt3", comment: "")
     static let onboardingQ4Opt4 = NSLocalizedString("onboarding.q4.opt4", comment: "")
+    static let onboardingQ4Opt5 = NSLocalizedString("onboarding.q4.opt5", comment: "")
+    
+    static let onboardingQ5Category = NSLocalizedString("onboarding.q5.category", comment: "")
+    static let onboardingQ5Question = NSLocalizedString("onboarding.q5.question", comment: "")
+    static let onboardingQ5Opt1 = NSLocalizedString("onboarding.q5.opt1", comment: "")
+    static let onboardingQ5Opt2 = NSLocalizedString("onboarding.q5.opt2", comment: "")
+    static let onboardingQ5Opt3 = NSLocalizedString("onboarding.q5.opt3", comment: "")
+    static let onboardingQ5Opt4 = NSLocalizedString("onboarding.q5.opt4", comment: "")
+    static let onboardingQ5Opt5 = NSLocalizedString("onboarding.q5.opt5", comment: "")
+    
+    static let onboardingQ6Category = NSLocalizedString("onboarding.q6.category", comment: "")
+    static let onboardingQ6Question = NSLocalizedString("onboarding.q6.question", comment: "")
+    static let onboardingQ6Opt1 = NSLocalizedString("onboarding.q6.opt1", comment: "")
+    static let onboardingQ6Opt2 = NSLocalizedString("onboarding.q6.opt2", comment: "")
+    static let onboardingQ6Opt3 = NSLocalizedString("onboarding.q6.opt3", comment: "")
+    static let onboardingQ6Opt4 = NSLocalizedString("onboarding.q6.opt4", comment: "")
+    
+    static let onboardingQ7Category = NSLocalizedString("onboarding.q7.category", comment: "")
+    static let onboardingQ7Question = NSLocalizedString("onboarding.q7.question", comment: "")
+    static let onboardingQ7Opt1 = NSLocalizedString("onboarding.q7.opt1", comment: "")
+    static let onboardingQ7Opt2 = NSLocalizedString("onboarding.q7.opt2", comment: "")
+    static let onboardingQ7Opt3 = NSLocalizedString("onboarding.q7.opt3", comment: "")
+    static let onboardingQ7Opt4 = NSLocalizedString("onboarding.q7.opt4", comment: "")
+    static let onboardingQ7Opt5 = NSLocalizedString("onboarding.q7.opt5", comment: "")
+    
+    static let onboardingQ8Category = NSLocalizedString("onboarding.q8.category", comment: "")
+    static let onboardingQ8Question = NSLocalizedString("onboarding.q8.question", comment: "")
+    static let onboardingQ8Opt1 = NSLocalizedString("onboarding.q8.opt1", comment: "")
+    static let onboardingQ8Opt2 = NSLocalizedString("onboarding.q8.opt2", comment: "")
+    static let onboardingQ8Opt3 = NSLocalizedString("onboarding.q8.opt3", comment: "")
+    static let onboardingQ8Opt4 = NSLocalizedString("onboarding.q8.opt4", comment: "")
+    
+    static let paywallTitle = NSLocalizedString("onboarding.paywall.title", comment: "")
+    static func paywallSubtitle(_ format: String) -> String {
+        String(format: NSLocalizedString("onboarding.paywall.subtitle", comment: ""), format)
+    }
+    static let paywallFeature1 = NSLocalizedString("onboarding.paywall.feature1", comment: "")
+    static let paywallFeature2 = NSLocalizedString("onboarding.paywall.feature2", comment: "")
+    static let paywallFeature3 = NSLocalizedString("onboarding.paywall.feature3", comment: "")
+    static let paywallFeature4 = NSLocalizedString("onboarding.paywall.feature4", comment: "")
+    static let paywallWeekly = NSLocalizedString("onboarding.paywall.weekly", comment: "")
+    static let paywallWeeklyPrice = NSLocalizedString("onboarding.paywall.weekly_price", comment: "")
+    static let paywallMonthly = NSLocalizedString("onboarding.paywall.monthly", comment: "")
+    static let paywallMonthlyPrice = NSLocalizedString("onboarding.paywall.monthly_price", comment: "")
+    static let paywallAnnual = NSLocalizedString("onboarding.paywall.annual", comment: "")
+    static let paywallAnnualPrice = NSLocalizedString("onboarding.paywall.annual_price", comment: "")
+    static let paywallAnnualSave = NSLocalizedString("onboarding.paywall.annual_save", comment: "")
+    static let paywallButton = NSLocalizedString("onboarding.paywall.button", comment: "")
+    static let paywallFree = NSLocalizedString("onboarding.paywall.free", comment: "")
+    static let paywallRestore = NSLocalizedString("onboarding.paywall.restore", comment: "")
     
     // MARK: - Stats
     static let statsTitle = NSLocalizedString("stats.title", comment: "")

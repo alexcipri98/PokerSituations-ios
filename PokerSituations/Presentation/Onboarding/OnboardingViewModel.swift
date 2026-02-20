@@ -9,11 +9,17 @@ import Foundation
 import SwiftUI
 import Combine
 
+enum PaywallPlan: String, CaseIterable {
+    case weekly, monthly, annual
+}
+
 final class OnboardingViewModel: ObservableObject {
     
     @Published var currentStep: Int = 0
     @Published var selectedOptions: [Int: String] = [:]
     @Published var isCompleted: Bool = false
+    @Published var showFinalScreen: Bool = false
+    @Published var selectedPlan: PaywallPlan = .annual
     
     let questions: [OnboardingQuestion] = [
         OnboardingQuestion(
@@ -30,38 +36,91 @@ final class OnboardingViewModel: ObservableObject {
         ),
         OnboardingQuestion(
             id: 1,
-            icon: "dollarsign.circle.fill",
+            icon: "suit.spade.fill",
             category: L10n.onboardingQ2Category,
             question: L10n.onboardingQ2Question,
             options: [
                 L10n.onboardingQ2Opt1,
                 L10n.onboardingQ2Opt2,
                 L10n.onboardingQ2Opt3,
-                L10n.onboardingQ2Opt4
+                L10n.onboardingQ2Opt4,
+                L10n.onboardingQ2Opt5
             ]
         ),
         OnboardingQuestion(
             id: 2,
-            icon: "flame.fill",
+            icon: "dollarsign.circle.fill",
             category: L10n.onboardingQ3Category,
             question: L10n.onboardingQ3Question,
             options: [
                 L10n.onboardingQ3Opt1,
                 L10n.onboardingQ3Opt2,
                 L10n.onboardingQ3Opt3,
-                L10n.onboardingQ3Opt4
+                L10n.onboardingQ3Opt4,
+                L10n.onboardingQ3Opt5
             ]
         ),
         OnboardingQuestion(
             id: 3,
-            icon: "suit.spade.fill",
+            icon: "flame.fill",
             category: L10n.onboardingQ4Category,
             question: L10n.onboardingQ4Question,
             options: [
                 L10n.onboardingQ4Opt1,
                 L10n.onboardingQ4Opt2,
                 L10n.onboardingQ4Opt3,
-                L10n.onboardingQ4Opt4
+                L10n.onboardingQ4Opt4,
+                L10n.onboardingQ4Opt5
+            ]
+        ),
+        OnboardingQuestion(
+            id: 4,
+            icon: "bolt.heart.fill",
+            category: L10n.onboardingQ5Category,
+            question: L10n.onboardingQ5Question,
+            options: [
+                L10n.onboardingQ5Opt1,
+                L10n.onboardingQ5Opt2,
+                L10n.onboardingQ5Opt3,
+                L10n.onboardingQ5Opt4,
+                L10n.onboardingQ5Opt5
+            ]
+        ),
+        OnboardingQuestion(
+            id: 5,
+            icon: "book.fill",
+            category: L10n.onboardingQ6Category,
+            question: L10n.onboardingQ6Question,
+            options: [
+                L10n.onboardingQ6Opt1,
+                L10n.onboardingQ6Opt2,
+                L10n.onboardingQ6Opt3,
+                L10n.onboardingQ6Opt4
+            ]
+        ),
+        OnboardingQuestion(
+            id: 6,
+            icon: "trophy.fill",
+            category: L10n.onboardingQ7Category,
+            question: L10n.onboardingQ7Question,
+            options: [
+                L10n.onboardingQ7Opt1,
+                L10n.onboardingQ7Opt2,
+                L10n.onboardingQ7Opt3,
+                L10n.onboardingQ7Opt4,
+                L10n.onboardingQ7Opt5
+            ]
+        ),
+        OnboardingQuestion(
+            id: 7,
+            icon: "target",
+            category: L10n.onboardingQ8Category,
+            question: L10n.onboardingQ8Question,
+            options: [
+                L10n.onboardingQ8Opt1,
+                L10n.onboardingQ8Opt2,
+                L10n.onboardingQ8Opt3,
+                L10n.onboardingQ8Opt4
             ]
         )
     ]
@@ -90,9 +149,15 @@ final class OnboardingViewModel: ObservableObject {
         }
     }
     
+    var selectedGameFormat: String {
+        selectedOptions[1] ?? "poker"
+    }
+    
     func advance() {
         if isLastStep {
-            completeOnboarding()
+            withAnimation(.easeInOut(duration: 0.35)) {
+                showFinalScreen = true
+            }
         } else {
             withAnimation(.easeInOut(duration: 0.35)) {
                 currentStep += 1
@@ -101,19 +166,20 @@ final class OnboardingViewModel: ObservableObject {
     }
     
     func goBack() {
+        if showFinalScreen {
+            withAnimation(.easeInOut(duration: 0.35)) {
+                showFinalScreen = false
+            }
+            return
+        }
         guard currentStep > 0 else { return }
         withAnimation(.easeInOut(duration: 0.35)) {
             currentStep -= 1
         }
     }
     
-    private func completeOnboarding() {
-        UserProfileManager.shared.completeOnboarding(
-            experienceYears: selectedOptions[0],
-            weeklyBudget: selectedOptions[1],
-            playingStyle: selectedOptions[2],
-            preferredGameType: selectedOptions[3]
-        )
+    func completeOnboarding() {
+        UserProfileManager.shared.completeOnboarding(answers: selectedOptions)
         
         withAnimation(.easeInOut(duration: 0.4)) {
             isCompleted = true

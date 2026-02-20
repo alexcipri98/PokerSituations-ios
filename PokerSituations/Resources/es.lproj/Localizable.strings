@@ -39,36 +39,91 @@
 "onboarding.finish" = "Empezar";
 
 // Onboarding Q1
-"onboarding.q1.category" = "EXPERIENCIA PROFESIONAL";
-"onboarding.q1.question" = "¿Cuánto tiempo llevas jugando a nivel profesional?";
-"onboarding.q1.opt1" = "Menos de 1 año";
-"onboarding.q1.opt2" = "1 a 3 años";
-"onboarding.q1.opt3" = "3 a 5 años";
+"onboarding.q1.category" = "EXPERIENCIA";
+"onboarding.q1.question" = "¿Cuánto tiempo llevas jugando al poker?";
+"onboarding.q1.opt1" = "Menos de 6 meses";
+"onboarding.q1.opt2" = "6 meses – 2 años";
+"onboarding.q1.opt3" = "2 – 5 años";
 "onboarding.q1.opt4" = "Más de 5 años";
 
 // Onboarding Q2
-"onboarding.q2.category" = "PRESUPUESTO SEMANAL";
-"onboarding.q2.question" = "¿Cuánto dinero sueles destinar a la semana a torneos o partidas?";
-"onboarding.q2.opt1" = "Menos de 50€";
-"onboarding.q2.opt2" = "50€ – 200€";
-"onboarding.q2.opt3" = "200€ – 500€";
-"onboarding.q2.opt4" = "Más de 500€";
+"onboarding.q2.category" = "MODALIDAD";
+"onboarding.q2.question" = "¿Qué modalidad juegas principalmente?";
+"onboarding.q2.opt1" = "Cash Game";
+"onboarding.q2.opt2" = "Torneos (MTT)";
+"onboarding.q2.opt3" = "Sit & Go";
+"onboarding.q2.opt4" = "Spin & Go";
+"onboarding.q2.opt5" = "Partidas recreativas con amigos";
 
 // Onboarding Q3
-"onboarding.q3.category" = "ESTILO DE JUEGO";
-"onboarding.q3.question" = "¿Cómo definirías tu estilo de juego?";
-"onboarding.q3.opt1" = "Conservador (tight-passive)";
-"onboarding.q3.opt2" = "Equilibrado (tight-aggressive)";
-"onboarding.q3.opt3" = "Agresivo (loose-aggressive)";
-"onboarding.q3.opt4" = "Superagresivo (maniac)";
+"onboarding.q3.category" = "PRESUPUESTO";
+"onboarding.q3.question" = "¿Cuántos fondos destinas al poker cada semana?";
+"onboarding.q3.opt1" = "Menos de 20€";
+"onboarding.q3.opt2" = "20€ – 100€";
+"onboarding.q3.opt3" = "100€ – 500€";
+"onboarding.q3.opt4" = "Más de 500€";
+"onboarding.q3.opt5" = "Prefiero no decirlo";
 
 // Onboarding Q4
-"onboarding.q4.category" = "MODALIDAD PREFERIDA";
-"onboarding.q4.question" = "¿Qué modalidad de poker juegas con más frecuencia?";
-"onboarding.q4.opt1" = "Cash Game";
-"onboarding.q4.opt2" = "Torneos MTT";
-"onboarding.q4.opt3" = "Sit & Go";
-"onboarding.q4.opt4" = "Varias modalidades";
+"onboarding.q4.category" = "ESTILO DE JUEGO";
+"onboarding.q4.question" = "¿Cómo definirías tu estilo de juego?";
+"onboarding.q4.opt1" = "Muy conservador (fold frecuente)";
+"onboarding.q4.opt2" = "Equilibrado";
+"onboarding.q4.opt3" = "Agresivo";
+"onboarding.q4.opt4" = "Muy agresivo / presión constante";
+"onboarding.q4.opt5" = "No estoy seguro";
+
+// Onboarding Q5
+"onboarding.q5.category" = "FRUSTRACIONES";
+"onboarding.q5.question" = "¿Qué es lo que más te frustra cuando juegas?";
+"onboarding.q5.opt1" = "No saber si mi decisión fue correcta";
+"onboarding.q5.opt2" = "Perder en spots ajustados";
+"onboarding.q5.opt3" = "No entender bien las probabilidades";
+"onboarding.q5.opt4" = "Sentir que otros jugadores piensan mejor";
+"onboarding.q5.opt5" = "El tilt después de perder";
+
+// Onboarding Q6
+"onboarding.q6.category" = "ESTUDIO";
+"onboarding.q6.question" = "Después de una sesión, ¿revisas tus manos?";
+"onboarding.q6.opt1" = "Siempre";
+"onboarding.q6.opt2" = "A veces";
+"onboarding.q6.opt3" = "Casi nunca";
+"onboarding.q6.opt4" = "Nunca";
+
+// Onboarding Q7
+"onboarding.q7.category" = "AMBICIÓN";
+"onboarding.q7.question" = "Si mejoras tu nivel, ¿qué cambiaría para ti?";
+"onboarding.q7.opt1" = "Ganaría más dinero";
+"onboarding.q7.opt2" = "Me sentiría más seguro jugando";
+"onboarding.q7.opt3" = "Subiría de stakes";
+"onboarding.q7.opt4" = "Quiero competir a nivel alto";
+"onboarding.q7.opt5" = "Simplemente quiero entender mejor el juego";
+
+// Onboarding Q8
+"onboarding.q8.category" = "ENTRENAMIENTO";
+"onboarding.q8.question" = "¿Te gustaría tener un plan de entrenamiento personalizado según tu perfil?";
+"onboarding.q8.opt1" = "Sí, quiero mejorar en serio";
+"onboarding.q8.opt2" = "Sí, pero algo flexible";
+"onboarding.q8.opt3" = "Prefiero practicar libremente";
+"onboarding.q8.opt4" = "Solo quiero probar primero";
+
+// Onboarding Paywall
+"onboarding.paywall.title" = "Desbloquea todo tu potencial";
+"onboarding.paywall.subtitle" = "Según tu perfil, podemos ayudarte a mejorar tu toma de decisiones en %@ y reducir errores en situaciones clave.";
+"onboarding.paywall.feature1" = "Situaciones ilimitadas";
+"onboarding.paywall.feature2" = "Sin anuncios";
+"onboarding.paywall.feature3" = "Estadísticas avanzadas";
+"onboarding.paywall.feature4" = "Repetición ilimitada de errores";
+"onboarding.paywall.weekly" = "Semanal";
+"onboarding.paywall.weekly_price" = "0,99€/sem";
+"onboarding.paywall.monthly" = "Mensual";
+"onboarding.paywall.monthly_price" = "2,99€/mes";
+"onboarding.paywall.annual" = "Anual";
+"onboarding.paywall.annual_price" = "19,99€/año";
+"onboarding.paywall.annual_save" = "Ahorra 66%";
+"onboarding.paywall.button" = "Comenzar ahora";
+"onboarding.paywall.free" = "Continuar con la versión gratuita";
+"onboarding.paywall.restore" = "Restaurar compras";
 
 // MARK: - Stats View
 "stats.title" = "TU RENDIMIENTO";

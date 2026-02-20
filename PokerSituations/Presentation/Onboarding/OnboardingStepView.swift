@@ -13,41 +13,42 @@ struct OnboardingStepView: View {
     let onSelect: (String) -> Void
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            // Icon
-            Image(systemName: question.icon)
-                .font(.system(size: 28))
-                .foregroundColor(.white)
-                .frame(width: 56, height: 56)
-                .background(Color(hex: "#00C896").opacity(0.15))
-                .cornerRadius(14)
-            
-            // Category label
-            Text(question.category)
-                .font(.system(size: 12, weight: .bold))
-                .tracking(2)
-                .foregroundColor(Color(hex: "#00C896"))
-            
-            // Question
-            Text(question.question)
-                .font(.system(size: 30, weight: .bold))
-                .foregroundColor(.white)
-                .fixedSize(horizontal: false, vertical: true)
-            
-            Spacer().frame(height: 8)
-            
-            // Options
-            VStack(spacing: 14) {
-                ForEach(question.options, id: \.self) { option in
-                    OptionRow(
-                        text: option,
-                        isSelected: selectedOption == option,
-                        onTap: { onSelect(option) }
-                    )
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 24) {
+                // Icon
+                Image(systemName: question.icon)
+                    .font(.system(size: 28))
+                    .foregroundColor(.white)
+                    .frame(width: 56, height: 56)
+                    .background(Color(hex: "#00C896").opacity(0.15))
+                    .cornerRadius(14)
+                
+                // Category label
+                Text(question.category)
+                    .font(.system(size: 12, weight: .bold))
+                    .tracking(2)
+                    .foregroundColor(Color(hex: "#00C896"))
+                
+                // Question
+                Text(question.question)
+                    .font(.system(size: 28, weight: .bold))
+                    .foregroundColor(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+                
+                Spacer().frame(height: 4)
+                
+                // Options
+                VStack(spacing: 12) {
+                    ForEach(question.options, id: \.self) { option in
+                        OptionRow(
+                            text: option,
+                            isSelected: selectedOption == option,
+                            onTap: { onSelect(option) }
+                        )
+                    }
                 }
             }
-            
-            Spacer()
+            .padding(.bottom, 20)
         }
     }
 }

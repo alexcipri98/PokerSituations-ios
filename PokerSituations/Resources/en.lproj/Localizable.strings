@@ -39,36 +39,91 @@
 "onboarding.finish" = "Start";
 
 // Onboarding Q1
-"onboarding.q1.category" = "PROFESSIONAL EXPERIENCE";
-"onboarding.q1.question" = "How long have you been playing professionally?";
-"onboarding.q1.opt1" = "Less than 1 year";
-"onboarding.q1.opt2" = "1 to 3 years";
-"onboarding.q1.opt3" = "3 to 5 years";
+"onboarding.q1.category" = "EXPERIENCE";
+"onboarding.q1.question" = "How long have you been playing poker?";
+"onboarding.q1.opt1" = "Less than 6 months";
+"onboarding.q1.opt2" = "6 months – 2 years";
+"onboarding.q1.opt3" = "2 – 5 years";
 "onboarding.q1.opt4" = "More than 5 years";
 
 // Onboarding Q2
-"onboarding.q2.category" = "WEEKLY BUDGET";
-"onboarding.q2.question" = "How much do you usually spend per week on tournaments or games?";
-"onboarding.q2.opt1" = "Less than €50";
-"onboarding.q2.opt2" = "€50 – €200";
-"onboarding.q2.opt3" = "€200 – €500";
-"onboarding.q2.opt4" = "More than €500";
+"onboarding.q2.category" = "FORMAT";
+"onboarding.q2.question" = "What format do you mainly play?";
+"onboarding.q2.opt1" = "Cash Game";
+"onboarding.q2.opt2" = "Tournaments (MTT)";
+"onboarding.q2.opt3" = "Sit & Go";
+"onboarding.q2.opt4" = "Spin & Go";
+"onboarding.q2.opt5" = "Recreational games with friends";
 
 // Onboarding Q3
-"onboarding.q3.category" = "PLAYING STYLE";
-"onboarding.q3.question" = "How would you describe your playing style?";
-"onboarding.q3.opt1" = "Conservative (tight-passive)";
-"onboarding.q3.opt2" = "Balanced (tight-aggressive)";
-"onboarding.q3.opt3" = "Aggressive (loose-aggressive)";
-"onboarding.q3.opt4" = "Super aggressive (maniac)";
+"onboarding.q3.category" = "BUDGET";
+"onboarding.q3.question" = "How much do you spend on poker each week?";
+"onboarding.q3.opt1" = "Less than €20";
+"onboarding.q3.opt2" = "€20 – €100";
+"onboarding.q3.opt3" = "€100 – €500";
+"onboarding.q3.opt4" = "More than €500";
+"onboarding.q3.opt5" = "Prefer not to say";
 
 // Onboarding Q4
-"onboarding.q4.category" = "PREFERRED FORMAT";
-"onboarding.q4.question" = "What poker format do you play most often?";
-"onboarding.q4.opt1" = "Cash Game";
-"onboarding.q4.opt2" = "MTT Tournaments";
-"onboarding.q4.opt3" = "Sit & Go";
-"onboarding.q4.opt4" = "Multiple formats";
+"onboarding.q4.category" = "PLAYING STYLE";
+"onboarding.q4.question" = "How would you describe your playing style?";
+"onboarding.q4.opt1" = "Very conservative (frequent fold)";
+"onboarding.q4.opt2" = "Balanced";
+"onboarding.q4.opt3" = "Aggressive";
+"onboarding.q4.opt4" = "Very aggressive / constant pressure";
+"onboarding.q4.opt5" = "Not sure";
+
+// Onboarding Q5
+"onboarding.q5.category" = "FRUSTRATIONS";
+"onboarding.q5.question" = "What frustrates you the most when playing?";
+"onboarding.q5.opt1" = "Not knowing if my decision was correct";
+"onboarding.q5.opt2" = "Losing in close spots";
+"onboarding.q5.opt3" = "Not understanding odds well";
+"onboarding.q5.opt4" = "Feeling that other players think better";
+"onboarding.q5.opt5" = "Tilt after losing";
+
+// Onboarding Q6
+"onboarding.q6.category" = "STUDY";
+"onboarding.q6.question" = "After a session, do you review your hands?";
+"onboarding.q6.opt1" = "Always";
+"onboarding.q6.opt2" = "Sometimes";
+"onboarding.q6.opt3" = "Rarely";
+"onboarding.q6.opt4" = "Never";
+
+// Onboarding Q7
+"onboarding.q7.category" = "AMBITION";
+"onboarding.q7.question" = "If you improve your level, what would change for you?";
+"onboarding.q7.opt1" = "I would earn more money";
+"onboarding.q7.opt2" = "I would feel more confident playing";
+"onboarding.q7.opt3" = "I would move up in stakes";
+"onboarding.q7.opt4" = "I want to compete at a high level";
+"onboarding.q7.opt5" = "I just want to understand the game better";
+
+// Onboarding Q8
+"onboarding.q8.category" = "TRAINING";
+"onboarding.q8.question" = "Would you like a personalized training plan based on your profile?";
+"onboarding.q8.opt1" = "Yes, I want to improve seriously";
+"onboarding.q8.opt2" = "Yes, but something flexible";
+"onboarding.q8.opt3" = "I prefer to practice freely";
+"onboarding.q8.opt4" = "I just want to try it first";
+
+// Onboarding Paywall
+"onboarding.paywall.title" = "Unlock your full potential";
+"onboarding.paywall.subtitle" = "Based on your profile, we can help you improve your decision-making in %@ and reduce errors in key situations.";
+"onboarding.paywall.feature1" = "Unlimited situations";
+"onboarding.paywall.feature2" = "No ads";
+"onboarding.paywall.feature3" = "Advanced statistics";
+"onboarding.paywall.feature4" = "Unlimited mistake replays";
+"onboarding.paywall.weekly" = "Weekly";
+"onboarding.paywall.weekly_price" = "€0.99/wk";
+"onboarding.paywall.monthly" = "Monthly";
+"onboarding.paywall.monthly_price" = "€2.99/mo";
+"onboarding.paywall.annual" = "Annual";
+"onboarding.paywall.annual_price" = "€19.99/yr";
+"onboarding.paywall.annual_save" = "Save 66%";
+"onboarding.paywall.button" = "Start now";
+"onboarding.paywall.free" = "Continue with the free version";
+"onboarding.paywall.restore" = "Restore purchases";
 
 // MARK: - Stats View
 "stats.title" = "YOUR PERFORMANCE";

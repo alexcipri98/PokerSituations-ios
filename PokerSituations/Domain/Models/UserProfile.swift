@@ -12,10 +12,14 @@ import Combine
 // MARK: - UserProfile Model
 
 struct UserProfile: Codable, Equatable {
-    var experienceYears: String?
+    var experience: String?
+    var gameFormat: String?
     var weeklyBudget: String?
     var playingStyle: String?
-    var preferredGameType: String?
+    var frustration: String?
+    var handReview: String?
+    var ambition: String?
+    var trainingPreference: String?
     var hasCompletedOnboarding: Bool = false
 }
 
@@ -36,16 +40,15 @@ final class UserProfileManager: ObservableObject {
         self.profile = store.load() ?? UserProfile()
     }
     
-    func completeOnboarding(
-        experienceYears: String?,
-        weeklyBudget: String?,
-        playingStyle: String?,
-        preferredGameType: String?
-    ) {
-        profile.experienceYears = experienceYears
-        profile.weeklyBudget = weeklyBudget
-        profile.playingStyle = playingStyle
-        profile.preferredGameType = preferredGameType
+    func completeOnboarding(answers: [Int: String]) {
+        profile.experience = answers[0]
+        profile.gameFormat = answers[1]
+        profile.weeklyBudget = answers[2]
+        profile.playingStyle = answers[3]
+        profile.frustration = answers[4]
+        profile.handReview = answers[5]
+        profile.ambition = answers[6]
+        profile.trainingPreference = answers[7]
         profile.hasCompletedOnboarding = true
     }
     
