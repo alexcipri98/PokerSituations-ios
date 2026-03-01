@@ -44,13 +44,18 @@ final class SituationProvider {
                 completion()
             }
             
-            // 2️⃣ Siempre intentamos remoto
+            // 2️⃣ Solo intentamos remoto si han pasado 3 días
+            guard localRepository.shouldFetchRemote() else {
+                return
+            }
+            
             remoteRepository.fetch { [weak self] result in
                 guard let self else { return }
                 
                 DispatchQueue.main.async {
                     switch result {
                     case .success(let remoteSituations) where !remoteSituations.isEmpty:
+                        self.localRepository.markRemoteFetched()
                         self.situations = remoteSituations
                         self.localRepository.save(remoteSituations)
                         self.buildQueues()

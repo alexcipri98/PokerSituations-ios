@@ -70,7 +70,7 @@ struct MistakesView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(L10n.mistakesTitle)
                     .font(.system(size: 22, weight: .black))
-                    .foregroundColor(Color(hex: "#E74C3C"))
+                    .foregroundColor(PokerColors.incorrectRed)
                 
                 Text(L10n.mistakesSubtitle)
                     .font(.system(size: 11, weight: .semibold))
@@ -249,10 +249,10 @@ struct MistakeRow: View {
                     .frame(width: 44, height: 44)
                     .background(
                         RoundedRectangle(cornerRadius: 12)
-                            .fill(Color(hex: "#FF4D4D").opacity(0.2))
+                            .fill(PokerColors.incorrectRed.opacity(0.2))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 12)
-                                    .strokeBorder(Color(hex: "#FF4D4D").opacity(0.4), lineWidth: 1)
+                                    .strokeBorder(PokerColors.incorrectRed.opacity(0.4), lineWidth: 1)
                             )
                     )
                 
@@ -266,7 +266,7 @@ struct MistakeRow: View {
                         if failCount > 1 {
                             Text(L10n.mistakesFailCount(failCount))
                                 .font(.system(size: 11, weight: .semibold))
-                                .foregroundColor(Color(hex: "#FF4D4D").opacity(0.9))
+                                .foregroundColor(PokerColors.incorrectRed.opacity(0.9))
                         }
                     }
                     
@@ -290,14 +290,14 @@ struct MistakeRow: View {
                 RoundedRectangle(cornerRadius: 28)
                     .fill(
                         LinearGradient(
-                            colors: [Color(hex: "#FF4D4D").opacity(0.18), Color(hex: "#FF4D4D").opacity(0.05)],
+                            colors: [PokerColors.incorrectRed.opacity(0.18), PokerColors.incorrectRed.opacity(0.05)],
                             startPoint: .leading,
                             endPoint: .trailing
                         )
                     )
                     .overlay(
                         RoundedRectangle(cornerRadius: 28)
-                            .strokeBorder(Color(hex: "#FF4D4D").opacity(0.25), lineWidth: 1)
+                            .strokeBorder(PokerColors.incorrectRed.opacity(0.25), lineWidth: 1)
                     )
             )
         }
@@ -321,7 +321,7 @@ struct FilterChip: View {
                 .padding(.vertical, 7)
                 .background(
                     Capsule()
-                        .fill(isSelected ? Color(hex: "#E74C3C") : Color.white.opacity(0.08))
+                        .fill(isSelected ? PokerColors.incorrectRed : Color.white.opacity(0.08))
                 )
         }
         .buttonStyle(.plain)
@@ -390,7 +390,7 @@ struct DifficultyBars: View {
                 .frame(width: 4, height: 13)
             
             RoundedRectangle(cornerRadius: 1.5)
-                .fill(level >= 3 ? Color(hex: "#E74C3C") : Color.white.opacity(0.15))
+                .fill(level >= 3 ? PokerColors.incorrectRed : Color.white.opacity(0.15))
                 .frame(width: 4, height: 18)
         }
     }

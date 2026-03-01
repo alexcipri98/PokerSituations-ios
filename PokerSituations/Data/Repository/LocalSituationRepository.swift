@@ -14,6 +14,8 @@ final class LocalSituationRepository: SituationRepository {
             .urls(for: .documentDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("situations_cache.json")
     }()
+    
+    private let timestampStore = CacheTimestampStore()
 
     // To get from the local json, only in development, not in production
     func loadFromBundle() -> [PokerSituation] {
@@ -49,5 +51,13 @@ final class LocalSituationRepository: SituationRepository {
         if let data = try? JSONEncoder().encode(situations) {
             try? data.write(to: cacheURL)
         }
+    }
+    
+    func shouldFetchRemote() -> Bool {
+        timestampStore.shouldFetch(for: .situationsFetch)
+    }
+    
+    func markRemoteFetched() {
+        timestampStore.markFetched(for: .situationsFetch)
     }
 }

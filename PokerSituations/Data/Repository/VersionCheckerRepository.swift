@@ -13,6 +13,7 @@ final class VersionChecker {
     static let shared = VersionChecker()
     
     private let remoteConfig = RemoteConfig.remoteConfig()
+    private let timestampStore = CacheTimestampStore()
     
     private init() {
         let settings = RemoteConfigSettings()
@@ -32,12 +33,19 @@ final class VersionChecker {
     
     func checkVersion(completion: @escaping (UpdateState) -> Void) {
         
+        guard timestampStore.shouldFetch(for: .versionCheck) else {
+            completion(.upToDate)
+            return
+        }
+        
         remoteConfig.fetchAndActivate { status, error in
             
             guard error == nil else {
                 completion(.upToDate)
                 return
             }
+            
+            self.timestampStore.markFetched(for: .versionCheck)
             
             let minimumVersion = self.remoteConfig
                 .configValue(forKey: "minimumiOSSupportedVersion")
