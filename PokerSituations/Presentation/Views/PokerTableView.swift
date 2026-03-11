@@ -170,19 +170,28 @@ struct PokerTableView: View {
         let rx = size.width * 0.42
         let ry = size.height * 0.46
 
-        // Angles tuned to match Figma / real poker table
-        let angles: [Position: Double] = [
-            .MP1: -90,     // Hero (top center)
-            .CO: -45,
-            .BTN: 0,
+        // Define positions in order around the table (clockwise from bottom)
+        let baseAngles: [Position: Double] = [
+            .BB: 90,      // Bottom center (hero position)
             .SB: 45,
-            .BB: 90,
-            .UTG: 135,
+            .BTN: 0,
+            .CO: -45,
+            .MP1: -90,    // Top center
+            .MP: -135,
             .UTG1: 180,
-            .MP: -135
+            .UTG: 135
         ]
 
-        let degrees = angles[position] ?? 0
+        // Calculate hero offset to rotate the table so hero is always at bottom (90°)
+        let heroPosition = situation.hero.position
+        let heroBaseAngle = baseAngles[heroPosition] ?? 0
+        let heroOffset = 90 - heroBaseAngle
+
+        // Get the base angle for the current position
+        let baseAngle = baseAngles[position] ?? 0
+        
+        // Apply the hero offset to rotate the table
+        let degrees = baseAngle + heroOffset
         let radians = degrees * .pi / 180
 
         return CGPoint(
