@@ -36,7 +36,9 @@ struct LearningView: View {
                                 color: Color(hex: "#F5A623")
                             ) { 
                                 Analytics.logEvent("learning_tips_accessed", parameters: ["source": "main_card"])
-                                selectedSection = .tips 
+                                DispatchQueue.main.async {
+                                    self.selectedSection = .tips 
+                                }
                             }
                             
                             LearningSectionCard(
@@ -46,7 +48,9 @@ struct LearningView: View {
                                 color: Color(hex: "#00C896")
                             ) { 
                                 Analytics.logEvent("learning_ranges_accessed", parameters: ["source": "main_card"])
-                                selectedSection = .rangeTables 
+                                DispatchQueue.main.async {
+                                    self.selectedSection = .rangeTables 
+                                }
                             }
                         }
                         
@@ -58,7 +62,9 @@ struct LearningView: View {
                                 color: Color(hex: "#E74C3C")
                             ) { 
                                 Analytics.logEvent("learning_glossary_accessed", parameters: ["source": "main_card"])
-                                selectedSection = .glossary 
+                                DispatchQueue.main.async {
+                                    self.selectedSection = .glossary 
+                                }
                             }
                             
                             Color.clear

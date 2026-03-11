@@ -57,16 +57,10 @@ struct GlossaryView: View {
         if searchText.isEmpty { 
             return entries 
         } else {
-            if !searchPerformed && !searchText.isEmpty {
-                searchPerformed = true
-                Analytics.logEvent("learning_glossary_search_performed", parameters: [
-                    "search_term": searchText
-                ])
+            return entries.filter {
+                $0.term.localizedCaseInsensitiveContains(searchText) ||
+                $0.definition.localizedCaseInsensitiveContains(searchText)
             }
-        }
-        return entries.filter {
-            $0.term.localizedCaseInsensitiveContains(searchText) ||
-            $0.definition.localizedCaseInsensitiveContains(searchText)
         }
     }
     
@@ -107,6 +101,14 @@ struct GlossaryView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 40)
+            }
+        }
+        .onChange(of: searchText) { newValue in
+            if !searchPerformed && !newValue.isEmpty {
+                searchPerformed = true
+                Analytics.logEvent("learning_glossary_search_performed", parameters: [
+                    "search_term": newValue
+                ])
             }
         }
         .onDisappear {

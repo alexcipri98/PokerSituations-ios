@@ -79,7 +79,11 @@ final class SituationViewModel: ObservableObject {
         Analytics.logEvent("situation_completed", parameters: ["situationId": situation.id,
                                                                "correct": wasCorrect,
                                                                "actionSelected": action.rawValue])
-        showFeedback = true
+        
+        // Evitar modificar estado durante view update
+        DispatchQueue.main.async {
+            self.showFeedback = true
+        }
     }
     
     // MARK: - Session Tracking
