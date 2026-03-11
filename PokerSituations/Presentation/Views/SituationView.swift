@@ -88,6 +88,9 @@ struct SituationView: View {
         .onAppear {
             viewModel.load()
         }
+        .onDisappear {
+            viewModel.endSession()
+        }
         .onChange(of: router.shouldOpenLearn) { shouldOpen in
             if shouldOpen {
                 showLearning = true

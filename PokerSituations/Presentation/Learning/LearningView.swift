@@ -6,10 +6,12 @@
 //
 
 import SwiftUI
+import Firebase
 
 struct LearningView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedSection: LearningSection?
+    @State private var viewStartTime = Date()
     
     var body: some View {
         ZStack {
@@ -32,14 +34,20 @@ struct LearningView: View {
                                 title: L10n.learningTipsTitle,
                                 subtitle: L10n.learningTipsSubtitle,
                                 color: Color(hex: "#F5A623")
-                            ) { selectedSection = .tips }
+                            ) { 
+                                Analytics.logEvent("learning_tips_accessed", parameters: ["source": "main_card"])
+                                selectedSection = .tips 
+                            }
                             
                             LearningSectionCard(
                                 icon: "tablecells.fill",
                                 title: L10n.learningRangesTitle,
                                 subtitle: L10n.learningRangesSubtitle,
                                 color: Color(hex: "#00C896")
-                            ) { selectedSection = .rangeTables }
+                            ) { 
+                                Analytics.logEvent("learning_ranges_accessed", parameters: ["source": "main_card"])
+                                selectedSection = .rangeTables 
+                            }
                         }
                         
                         HStack(spacing: 14) {
@@ -48,7 +56,10 @@ struct LearningView: View {
                                 title: L10n.learningGlossaryTitle,
                                 subtitle: L10n.learningGlossarySubtitle,
                                 color: Color(hex: "#E74C3C")
-                            ) { selectedSection = .glossary }
+                            ) { 
+                                Analytics.logEvent("learning_glossary_accessed", parameters: ["source": "main_card"])
+                                selectedSection = .glossary 
+                            }
                             
                             Color.clear
                                 .frame(maxWidth: .infinity)
@@ -65,13 +76,29 @@ struct LearningView: View {
         .fullScreenCover(item: $selectedSection) { section in
             switch section {
             case .tips:
-                PokerTipsView()
+                PokerTipsView(onViewComplete: trackLearningSectionCompletion)
             case .rangeTables:
-                HandRangeTablesView()
+                HandRangeTablesView(onViewComplete: trackLearningSectionCompletion)
             case .glossary:
-                GlossaryView()
+                GlossaryView(onViewComplete: trackLearningSectionCompletion)
             }
         }
+        .onDisappear {
+            let timeSpent = Date().timeIntervalSince(viewStartTime)
+            Analytics.logEvent("learning_main_view_duration", parameters: [
+                "time_seconds": Int(timeSpent),
+                "sections_accessed": selectedSection != nil ? 1 : 0
+            ])
+        }
+    }
+    
+    // MARK: - Analytics Helper
+    
+    private func trackLearningSectionCompletion(section: LearningSection, timeSpent: TimeInterval) {
+        Analytics.logEvent("learning_section_completed", parameters: [
+            "section": section.rawValue,
+            "time_seconds": Int(timeSpent)
+        ])
     }
     
     // MARK: - Header

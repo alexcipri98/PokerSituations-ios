@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import FirebaseAnalytics
 
 enum HistorySortOption {
     case date, difficulty
@@ -84,6 +85,7 @@ final class PositionHistoryViewModel: ObservableObject {
     
     func retry(_ result: SituationResult) {
         if let situation = situationProvider.find(byID: result.situationID) {
+            Analytics.logEvent("situationTappedToRetryInPositionHistoryView", parameters: ["situationId": result.situationID])
             retrySituation = situation
         }
     }

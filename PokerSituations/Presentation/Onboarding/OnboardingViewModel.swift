@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 import Combine
+import FirebaseAnalytics
 
 enum PaywallPlan: String, CaseIterable {
     case weekly, monthly, annual
@@ -154,6 +155,9 @@ final class OnboardingViewModel: ObservableObject {
     }
     
     func advance() {
+        if currentStep == 0 {
+            Analytics.logEvent("onBoardingStarted", parameters: [:])
+        }
         if isLastStep {
             withAnimation(.easeInOut(duration: 0.35)) {
                 showFinalScreen = true
@@ -180,7 +184,7 @@ final class OnboardingViewModel: ObservableObject {
     
     func completeOnboarding() {
         UserProfileManager.shared.completeOnboarding(answers: selectedOptions)
-        
+        Analytics.logEvent("onBoardingCompleted", parameters: ["experiencie": selectedOptions[0] ?? "-"])
         withAnimation(.easeInOut(duration: 0.4)) {
             isCompleted = true
         }

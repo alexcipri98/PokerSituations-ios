@@ -5,6 +5,7 @@
 //  Created by Alex Ciprian lopez on 6/2/26.
 //
 
+import FirebaseAnalytics
 import Foundation
 import Combine
 
@@ -18,6 +19,8 @@ final class SituationViewModel: ObservableObject {
 
     private let situationProvider = SituationProvider()
     private var didPresentInitialSituation = false
+    private var sessionStartTime: Date?
+    private var situationsCompletedCount = 0
 
     func loadNext() {
         situation = situationProvider.next()
@@ -28,6 +31,12 @@ final class SituationViewModel: ObservableObject {
         isLoading = true
         isEmpty = false
         didPresentInitialSituation = false
+        
+        // Iniciar sesión de situaciones si no está iniciada
+        if sessionStartTime == nil {
+            sessionStartTime = Date()
+            situationsCompletedCount = 0
+        }
 
         situationProvider.load { [weak self] in
             guard let self else { return }
@@ -52,6 +61,9 @@ final class SituationViewModel: ObservableObject {
 
         let correct = action == situation.correctAction.type
         wasCorrect = correct
+        
+        // Incrementar contador de situaciones completadas
+        situationsCompletedCount += 1
 
         ProgressStore().recordResult(
             situationID: situation.id,
@@ -64,6 +76,32 @@ final class SituationViewModel: ObservableObject {
             isCorrect: correct
         )
 
+        Analytics.logEvent("situation_completed", parameters: ["situationId": situation.id,
+                                                               "correct": wasCorrect,
+                                                               "actionSelected": action.rawValue])
         showFeedback = true
+    }
+    
+    // MARK: - Session Tracking
+    
+    func endSession() {
+        guard let startTime = sessionStartTime else { return }
+        
+        let sessionDuration = Date().timeIntervalSince(startTime)
+        
+        Analytics.logEvent("situations_session_completed", parameters: [
+            "session_duration_seconds": Int(sessionDuration),
+            "situations_completed": situationsCompletedCount,
+            "avg_time_per_situation": situationsCompletedCount > 0 ? Int(sessionDuration / Double(situationsCompletedCount)) : 0
+        ])
+        
+        // Resetear variables de sesión
+        sessionStartTime = nil
+        situationsCompletedCount = 0
+    }
+    
+    deinit {
+        // Trackear automáticamente cuando se destruye el ViewModel
+        endSession()
     }
 }

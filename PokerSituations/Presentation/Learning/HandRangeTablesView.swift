@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Firebase
 
 // MARK: - Hand Range Grid Data
 
@@ -107,6 +108,13 @@ private let positionRanges: [PositionRange] = [
 struct HandRangeTablesView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedIndex = 0
+    let onViewComplete: ((LearningSection, TimeInterval) -> Void)?
+    @State private var viewStartTime = Date()
+    @State private var selectedPositionCount = Set<String>()
+    
+    init(onViewComplete: ((LearningSection, TimeInterval) -> Void)? = nil) {
+        self.onViewComplete = onViewComplete
+    }
 
     var body: some View {
         ZStack {
@@ -124,6 +132,11 @@ struct HandRangeTablesView: View {
                             Button {
                                 withAnimation(.easeInOut(duration: 0.2)) {
                                     selectedIndex = i
+                                    selectedPositionCount.insert(positionRanges[i].name)
+                                    Analytics.logEvent("learning_ranges_position_selected", parameters: [
+                                        "position": positionRanges[i].name,
+                                        "total_positions_viewed": selectedPositionCount.count
+                                    ])
                                 }
                             } label: {
                                 Text(pos.name)
@@ -165,6 +178,15 @@ struct HandRangeTablesView: View {
                         .padding(.bottom, 40)
                 }
             }
+        }
+        .onDisappear {
+            let timeSpent = Date().timeIntervalSince(viewStartTime)
+            onViewComplete?(.rangeTables, timeSpent)
+            Analytics.logEvent("learning_ranges_view_duration", parameters: [
+                "time_seconds": Int(timeSpent),
+                "positions_explored": selectedPositionCount.count,
+                "total_positions": positionRanges.count
+            ])
         }
     }
 

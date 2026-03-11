@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Firebase
 
 struct PokerTip: Identifiable {
     let id = UUID()
@@ -59,6 +60,12 @@ struct PokerTip: Identifiable {
 
 struct PokerTipsView: View {
     @Environment(\.dismiss) private var dismiss
+    let onViewComplete: ((LearningSection, TimeInterval) -> Void)?
+    @State private var viewStartTime = Date()
+    
+    init(onViewComplete: ((LearningSection, TimeInterval) -> Void)? = nil) {
+        self.onViewComplete = onViewComplete
+    }
     
     var body: some View {
         ZStack {
@@ -104,6 +111,14 @@ struct PokerTipsView: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 40)
             }
+        }
+        .onDisappear {
+            let timeSpent = Date().timeIntervalSince(viewStartTime)
+            onViewComplete?(.tips, timeSpent)
+            Analytics.logEvent("learning_tips_view_duration", parameters: [
+                "time_seconds": Int(timeSpent),
+                "tips_count": PokerTip.quickTips.count
+            ])
         }
     }
 }

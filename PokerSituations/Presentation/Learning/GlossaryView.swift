@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Firebase
 
 struct GlossaryEntry: Identifiable {
     let id = UUID()
@@ -15,7 +16,15 @@ struct GlossaryEntry: Identifiable {
 
 struct GlossaryView: View {
     @Environment(\.dismiss) private var dismiss
+    let onViewComplete: ((LearningSection, TimeInterval) -> Void)?
+    @State private var viewStartTime = Date()
     @State private var searchText: String = ""
+    @State private var searchPerformed = false
+    @State private var termsViewed = Set<String>()
+    
+    init(onViewComplete: ((LearningSection, TimeInterval) -> Void)? = nil) {
+        self.onViewComplete = onViewComplete
+    }
     
     private let entries: [GlossaryEntry] = [
         GlossaryEntry(term: NSLocalizedString("glossary.3bet", comment: ""), definition: NSLocalizedString("glossary.3bet.def", comment: "")),
@@ -45,7 +54,16 @@ struct GlossaryView: View {
     ]
     
     private var filteredEntries: [GlossaryEntry] {
-        if searchText.isEmpty { return entries }
+        if searchText.isEmpty { 
+            return entries 
+        } else {
+            if !searchPerformed && !searchText.isEmpty {
+                searchPerformed = true
+                Analytics.logEvent("learning_glossary_search_performed", parameters: [
+                    "search_term": searchText
+                ])
+            }
+        }
         return entries.filter {
             $0.term.localizedCaseInsensitiveContains(searchText) ||
             $0.definition.localizedCaseInsensitiveContains(searchText)
@@ -67,7 +85,16 @@ struct GlossaryView: View {
                     searchBar
                     
                     ForEach(filteredEntries) { entry in
-                        GlossaryCard(entry: entry)
+                        GlossaryCard(
+                            entry: entry,
+                            onViewed: { term in
+                                termsViewed.insert(term)
+                                Analytics.logEvent("learning_glossary_term_viewed", parameters: [
+                                    "term": term,
+                                    "total_terms_viewed": termsViewed.count
+                                ])
+                            }
+                        )
                     }
                     
                     if filteredEntries.isEmpty {
@@ -81,6 +108,16 @@ struct GlossaryView: View {
                 .padding(.horizontal, 20)
                 .padding(.bottom, 40)
             }
+        }
+        .onDisappear {
+            let timeSpent = Date().timeIntervalSince(viewStartTime)
+            onViewComplete?(.glossary, timeSpent)
+            Analytics.logEvent("learning_glossary_view_duration", parameters: [
+                "time_seconds": Int(timeSpent),
+                "terms_viewed": termsViewed.count,
+                "search_performed": searchPerformed,
+                "total_terms_available": entries.count
+            ])
         }
     }
     
@@ -135,6 +172,7 @@ struct GlossaryView: View {
 
 struct GlossaryCard: View {
     let entry: GlossaryEntry
+    let onViewed: (String) -> Void
     
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -158,5 +196,8 @@ struct GlossaryCard: View {
                         .strokeBorder(Color.white.opacity(0.06), lineWidth: 1)
                 )
         )
+        .onAppear {
+            onViewed(entry.term)
+        }
     }
 }

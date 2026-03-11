@@ -7,6 +7,7 @@
 
 import Foundation
 import Combine
+import FirebaseAnalytics
 
 enum MistakeSortOption {
     case date, position, difficulty
@@ -89,6 +90,7 @@ final class MistakesViewModel: ObservableObject {
     
     func retry(_ mistake: SituationResult) {
         if let situation = situationProvider.find(byID: mistake.situationID) {
+            Analytics.logEvent("situationTappedToRetryInMistakesView", parameters: ["situationId":mistake.situationID])
             retrySituation = situation
         }
     }
