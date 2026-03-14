@@ -28,7 +28,7 @@ struct PlayerSeatView: View {
             if let stack = seat.stack {
                 Text("\(stack, specifier: "%.0f") bb")
                     .font(.system(size: 10))
-                    .foregroundColor(.gray)
+                    .foregroundColor(.white)
             }
 
             // Hero's hole cards below the stack

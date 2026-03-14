@@ -18,7 +18,7 @@ struct BetChipView: View {
 
             Text("\(amount, specifier: amount == amount.rounded() ? "%.0f" : "%.1f") bb")
                 .font(.system(size: 10, weight: .medium))
-                .foregroundColor(.gray)
+                .foregroundColor(.white)
         }
     }
 }
