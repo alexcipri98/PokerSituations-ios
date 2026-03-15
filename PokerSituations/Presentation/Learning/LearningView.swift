@@ -11,22 +11,14 @@ import Firebase
 struct LearningView: View {
     @State private var selectedSection: LearningSection?
     @State private var viewStartTime = Date()
-    @State private var isShowingSideMenu = false
-    @StateObject private var router = NavigationRouter.shared
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [.black, Color(hex: "#0B1220")],
-                startPoint: .top,
-                endPoint: .bottom
-            )
+            PokerColors.screenBackground
             .ignoresSafeArea()
             
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
-                    header
-                    
                     // Sections grid
                     VStack(spacing: 14) {
                         HStack(spacing: 14) {
@@ -90,12 +82,6 @@ struct LearningView: View {
                 GlossaryView(onViewComplete: trackLearningSectionCompletion)
             }
         }
-        .overlay(
-            SideMenuView(isShowing: $isShowingSideMenu) { item in
-                handleSideMenuSelection(item)
-            }
-            .ignoresSafeArea()
-        )
         .onDisappear {
             let timeSpent = Date().timeIntervalSince(viewStartTime)
             Analytics.logEvent("learning_main_view_duration", parameters: [
@@ -112,37 +98,6 @@ struct LearningView: View {
             "section": section.rawValue,
             "time_seconds": Int(timeSpent)
         ])
-    }
-
-    private func handleSideMenuSelection(_ item: SideMenuView.MenuItem) {
-        switch item {
-        case .practice:
-            router.currentSection = .practice
-        case .statistics:
-            router.currentSection = .stats
-        case .learning:
-            break
-        case .profile:
-            router.currentSection = .profile
-        case .settings:
-            router.currentSection = .settings
-        }
-    }
-    
-    // MARK: - Header
-    
-    private var header: some View {
-        HeaderView(
-            onMenuTapped: {
-                withAnimation(.easeInOut(duration: 0.3)) {
-                    isShowingSideMenu = true
-                }
-            },
-            onTitleTapped: {
-                router.currentSection = .practice
-            }
-        )
-        .padding(.top, 8)
     }
     
     // MARK: - Quick Tips

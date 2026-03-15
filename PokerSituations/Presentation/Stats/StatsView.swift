@@ -12,22 +12,14 @@ struct StatsView: View {
     @State private var showMistakes = false
     @State private var selectedPosition: Position?
     @State private var showPositions = false
-    @State private var isShowingSideMenu = false
-    @StateObject private var router = NavigationRouter.shared
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [.black, Color(hex: "#0B1220")],
-                startPoint: .top,
-                endPoint: .bottom
-            )
+            PokerColors.screenBackground
             .ignoresSafeArea()
             
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
-                    header
-                    
                     if viewModel.hasData {
                         globalScoreCard
                         mistakesButton
@@ -47,43 +39,6 @@ struct StatsView: View {
         }
         .fullScreenCover(item: $selectedPosition) { position in
             PositionHistoryView(position: position)
-        }
-        .overlay(
-            SideMenuView(isShowing: $isShowingSideMenu) { item in
-                handleSideMenuSelection(item)
-            }
-            .ignoresSafeArea()
-        )
-    }
-    
-    // MARK: - Header
-    
-    private var header: some View {
-        HeaderView(
-            onMenuTapped: {
-                withAnimation(.easeInOut(duration: 0.3)) {
-                    isShowingSideMenu = true
-                }
-            },
-            onTitleTapped: {
-                router.currentSection = .practice
-            }
-        )
-        .padding(.top, 8)
-    }
-
-    private func handleSideMenuSelection(_ item: SideMenuView.MenuItem) {
-        switch item {
-        case .practice:
-            router.currentSection = .practice
-        case .statistics:
-            break
-        case .learning:
-            router.currentSection = .learning
-        case .profile:
-            router.currentSection = .profile
-        case .settings:
-            router.currentSection = .settings
         }
     }
     

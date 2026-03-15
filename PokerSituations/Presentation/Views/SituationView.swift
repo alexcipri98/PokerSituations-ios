@@ -2,8 +2,6 @@ import SwiftUI
 
 struct SituationView: View {
     @StateObject private var viewModel = SituationViewModel()
-    @State private var isShowingSideMenu = false
-    @StateObject private var router = NavigationRouter.shared
 
     var body: some View {
         ZStack {
@@ -20,19 +18,6 @@ struct SituationView: View {
             }
             else if let situation = viewModel.situation {
                 VStack(spacing: 12) {
-
-                    // Header
-                    HeaderView(
-                        onMenuTapped: { 
-                            withAnimation(.easeInOut(duration: 0.3)) {
-                                isShowingSideMenu = true
-                            }
-                        },
-                        onTitleTapped: { router.currentSection = .practice }
-                    )
-                        .padding(.top, 8)
-                        .padding(.horizontal)
-
                     // Poker table (NO vertical padding)
                     PokerTableView(situation: situation)
                         .padding(.horizontal)
@@ -93,10 +78,5 @@ struct SituationView: View {
         .onDisappear {
             viewModel.endSession()
         }
-        .overlay(
-            // Side menu overlay
-            SideMenuView(isShowing: $isShowingSideMenu)
-                .ignoresSafeArea()
-        )
     }
 }

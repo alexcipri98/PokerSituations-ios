@@ -11,6 +11,7 @@ struct SideMenuView: View {
     @Binding var isShowing: Bool
     @StateObject private var router = NavigationRouter.shared
     var onItemSelected: ((MenuItem) -> Void)? = nil
+    private let closeAnimationDuration: Double = 0.28
     
     enum MenuItem: String, CaseIterable {
         case practice = "menu.practice"
@@ -52,9 +53,6 @@ struct SideMenuView: View {
                     // Header section
                     headerSection
                     
-                    Divider()
-                        .background(PokerColors.blindChipLight.opacity(0.3))
-                    
                     // Main menu items
                     ScrollView {
                         LazyVStack(spacing: 0) {
@@ -73,7 +71,7 @@ struct SideMenuView: View {
                     
                     // Bottom section divider
                     Divider()
-                        .background(PokerColors.blindChipLight.opacity(0.3))
+                        .background(PokerColors.blindChipLight)
                     
                     // Bottom menu items
                     VStack(spacing: 0) {
@@ -109,48 +107,55 @@ struct SideMenuView: View {
     }
     
     private var headerSection: some View {
-        VStack(spacing: 12) {
-            // App icon placeholder
-            RoundedRectangle(cornerRadius: 12)
-                .fill(PokerColors.accent.opacity(0.2))
-                .frame(width: 60, height: 60)
-                .overlay(
-                    Image(systemName: "suit.spade.fill")
-                        .font(.system(size: 24, weight: .bold))
-                        .foregroundColor(PokerColors.accent)
-                )
-            
-            // App name
-            Text("Poker Situations")
-                .font(.system(size: 20, weight: .semibold))
-                .foregroundColor(PokerColors.textPrimary)
-        }
-        .padding(.top, 50)
-        .padding(.bottom, 20)
+        VStack {
+            HStack {
+                // App icon placeholder
+                Image("PokerSituationsLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 36, height: 36)
+                
+                // App name
+                Text("Poker Situations")
+                    .font(.system(size: 20, weight: .semibold))
+                    .foregroundColor(PokerColors.textPrimary)
+                Spacer()
+            }
+            .padding(.top, 80)
+            .padding(.leading, 30)
+            .onTapGesture {
+                handleMenuTap(.practice)
+            }
+            Divider()
+                .background(PokerColors.blindChipLight.opacity(0.3))
+                .padding(.top, 10)
+        }.padding(.bottom, 8)
     }
     
     private func handleMenuTap(_ item: MenuItem) {
-        withAnimation(.easeInOut(duration: 0.3)) {
+        withAnimation(.easeOut(duration: closeAnimationDuration)) {
             isShowing = false
         }
 
-        if let onItemSelected {
-            onItemSelected(item)
-            return
-        }
-        
-        // Handle navigation based on selected item
-        switch item {
-        case .practice:
-            NavigationRouter.shared.currentSection = .practice
-        case .statistics:
-            NavigationRouter.shared.currentSection = .stats
-        case .learning:
-            NavigationRouter.shared.currentSection = .learning
-        case .profile:
-            NavigationRouter.shared.currentSection = .profile
-        case .settings:
-            NavigationRouter.shared.currentSection = .settings
+        DispatchQueue.main.asyncAfter(deadline: .now() + closeAnimationDuration) {
+            if let onItemSelected {
+                onItemSelected(item)
+                return
+            }
+
+            // Handle navigation based on selected item
+            switch item {
+            case .practice:
+                NavigationRouter.shared.currentSection = .practice
+            case .statistics:
+                NavigationRouter.shared.currentSection = .stats
+            case .learning:
+                NavigationRouter.shared.currentSection = .learning
+            case .profile:
+                NavigationRouter.shared.currentSection = .profile
+            case .settings:
+                NavigationRouter.shared.currentSection = .settings
+            }
         }
     }
 
@@ -193,7 +198,7 @@ struct SideMenuItem: View {
                 
                 Spacer()
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, 30)
             .padding(.vertical, 16)
             .background(
                 RoundedRectangle(cornerRadius: 12)
