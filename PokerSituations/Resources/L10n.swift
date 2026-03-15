@@ -8,10 +8,18 @@
 import Foundation
 
 enum L10n {
+    static let appName = NSLocalizedString("app.name", comment: "")
     
     // MARK: - Header
     static let headerStats = NSLocalizedString("header.stats", comment: "")
     static let headerLearn = NSLocalizedString("header.learn", comment: "")
+    
+    // MARK: - Side Menu
+    static let menuPractice = NSLocalizedString("menu.practice", comment: "")
+    static let menuStatistics = NSLocalizedString("menu.statistics", comment: "")
+    static let menuLearning = NSLocalizedString("menu.learning", comment: "")
+    static let menuProfile = NSLocalizedString("menu.profile", comment: "")
+    static let menuSettings = NSLocalizedString("menu.settings", comment: "")
     
     // MARK: - Empty State
     static let emptyTitle = NSLocalizedString("empty.title", comment: "")

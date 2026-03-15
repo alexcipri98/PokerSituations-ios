@@ -103,7 +103,7 @@ struct GlossaryView: View {
                 .padding(.bottom, 40)
             }
         }
-        .onChange(of: searchText) { newValue in
+        .onChange(of: searchText, initial: false) { oldValue, newValue in
             if !searchPerformed && !newValue.isEmpty {
                 searchPerformed = true
                 Analytics.logEvent("learning_glossary_search_performed", parameters: [

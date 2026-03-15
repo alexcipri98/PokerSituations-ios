@@ -9,9 +9,10 @@ import SwiftUI
 import Firebase
 
 struct LearningView: View {
-    @Environment(\.dismiss) private var dismiss
     @State private var selectedSection: LearningSection?
     @State private var viewStartTime = Date()
+    @State private var isShowingSideMenu = false
+    @StateObject private var router = NavigationRouter.shared
     
     var body: some View {
         ZStack {
@@ -89,6 +90,12 @@ struct LearningView: View {
                 GlossaryView(onViewComplete: trackLearningSectionCompletion)
             }
         }
+        .overlay(
+            SideMenuView(isShowing: $isShowingSideMenu) { item in
+                handleSideMenuSelection(item)
+            }
+            .ignoresSafeArea()
+        )
         .onDisappear {
             let timeSpent = Date().timeIntervalSince(viewStartTime)
             Analytics.logEvent("learning_main_view_duration", parameters: [
@@ -106,33 +113,35 @@ struct LearningView: View {
             "time_seconds": Int(timeSpent)
         ])
     }
+
+    private func handleSideMenuSelection(_ item: SideMenuView.MenuItem) {
+        switch item {
+        case .practice:
+            router.currentSection = .practice
+        case .statistics:
+            router.currentSection = .stats
+        case .learning:
+            break
+        case .profile:
+            router.currentSection = .profile
+        case .settings:
+            router.currentSection = .settings
+        }
+    }
     
     // MARK: - Header
     
     private var header: some View {
-        HStack(spacing: 14) {
-            Button(action: { dismiss() }) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Color.white.opacity(0.08))
-                    .clipShape(Circle())
+        HeaderView(
+            onMenuTapped: {
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    isShowingSideMenu = true
+                }
+            },
+            onTitleTapped: {
+                router.currentSection = .practice
             }
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(L10n.learningTitle)
-                    .font(.system(size: 22, weight: .black))
-                    .foregroundColor(.white)
-                
-                Text(L10n.learningSubtitle)
-                    .font(.system(size: 11, weight: .semibold))
-                    .tracking(1.5)
-                    .foregroundColor(.white.opacity(0.4))
-            }
-            
-            Spacer()
-        }
+        )
         .padding(.top, 8)
     }
     

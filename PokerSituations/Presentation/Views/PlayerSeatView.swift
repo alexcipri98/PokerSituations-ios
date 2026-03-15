@@ -90,8 +90,6 @@ struct PlayerSeatView: View {
                 return PokerColors.actionOpen // orange for raise
             case .fold:
                 return PokerColors.textSecondary.opacity(0.3)
-            default:
-                return PokerColors.blindChip
             }
         }
         // No action yet → visible gray ring
@@ -107,8 +105,6 @@ struct PlayerSeatView: View {
                 return 2.0
             case .fold:
                 return 1.2
-            default:
-                return 1.8
             }
         }
         return 1.8

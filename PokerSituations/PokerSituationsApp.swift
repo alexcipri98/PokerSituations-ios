@@ -24,7 +24,7 @@ struct PokerSituationsApp: App {
         WindowGroup {
             Group {
                 if userProfileManager.profile.hasCompletedOnboarding {
-                    SituationView()
+                    MainSectionContainerView()
                 } else {
                     OnboardingView()
                 }

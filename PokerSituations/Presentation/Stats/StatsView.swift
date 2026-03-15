@@ -9,10 +9,11 @@ import SwiftUI
 
 struct StatsView: View {
     @StateObject private var viewModel = StatsViewModel()
-    @Environment(\.dismiss) private var dismiss
     @State private var showMistakes = false
     @State private var selectedPosition: Position?
     @State private var showPositions = false
+    @State private var isShowingSideMenu = false
+    @StateObject private var router = NavigationRouter.shared
     
     var body: some View {
         ZStack {
@@ -47,35 +48,43 @@ struct StatsView: View {
         .fullScreenCover(item: $selectedPosition) { position in
             PositionHistoryView(position: position)
         }
+        .overlay(
+            SideMenuView(isShowing: $isShowingSideMenu) { item in
+                handleSideMenuSelection(item)
+            }
+            .ignoresSafeArea()
+        )
     }
     
     // MARK: - Header
     
     private var header: some View {
-        HStack(spacing: 14) {
-            Button(action: { dismiss() }) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Color.white.opacity(0.08))
-                    .clipShape(Circle())
+        HeaderView(
+            onMenuTapped: {
+                withAnimation(.easeInOut(duration: 0.3)) {
+                    isShowingSideMenu = true
+                }
+            },
+            onTitleTapped: {
+                router.currentSection = .practice
             }
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(L10n.statsTitle)
-                    .font(.system(size: 22, weight: .black))
-                    .foregroundColor(.white)
-                
-                Text(L10n.statsSubtitle)
-                    .font(.system(size: 11, weight: .semibold))
-                    .tracking(1.5)
-                    .foregroundColor(.white.opacity(0.4))
-            }
-            
-            Spacer()
-        }
+        )
         .padding(.top, 8)
+    }
+
+    private func handleSideMenuSelection(_ item: SideMenuView.MenuItem) {
+        switch item {
+        case .practice:
+            router.currentSection = .practice
+        case .statistics:
+            break
+        case .learning:
+            router.currentSection = .learning
+        case .profile:
+            router.currentSection = .profile
+        case .settings:
+            router.currentSection = .settings
+        }
     }
     
     // MARK: - Global Score

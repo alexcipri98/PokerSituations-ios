@@ -2,8 +2,7 @@ import SwiftUI
 
 struct SituationView: View {
     @StateObject private var viewModel = SituationViewModel()
-    @State private var showStats = false
-    @State private var showLearning = false
+    @State private var isShowingSideMenu = false
     @StateObject private var router = NavigationRouter.shared
 
     var body: some View {
@@ -24,9 +23,12 @@ struct SituationView: View {
 
                     // Header
                     HeaderView(
-                        situation: situation,
-                        onStatsTapped: { showStats = true },
-                        onLearningTapped: { showLearning = true }
+                        onMenuTapped: { 
+                            withAnimation(.easeInOut(duration: 0.3)) {
+                                isShowingSideMenu = true
+                            }
+                        },
+                        onTitleTapped: { router.currentSection = .practice }
                     )
                         .padding(.top, 8)
                         .padding(.horizontal)
@@ -91,17 +93,10 @@ struct SituationView: View {
         .onDisappear {
             viewModel.endSession()
         }
-        .onChange(of: router.shouldOpenLearn) { shouldOpen in
-            if shouldOpen {
-                showLearning = true
-                router.shouldOpenLearn = false
-            }
-        }
-        .fullScreenCover(isPresented: $showStats) {
-            StatsView()
-        }
-        .fullScreenCover(isPresented: $showLearning) {
-            LearningView()
-        }
+        .overlay(
+            // Side menu overlay
+            SideMenuView(isShowing: $isShowingSideMenu)
+                .ignoresSafeArea()
+        )
     }
 }

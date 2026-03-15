@@ -8,59 +8,31 @@
 import SwiftUI
 
 struct HeaderView: View {
-    let situation: PokerSituation
-    var onStatsTapped: (() -> Void)? = nil
-    var onLearningTapped: (() -> Void)? = nil
+    var onMenuTapped: (() -> Void)? = nil
+    var onTitleTapped: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 10) {
+            if let onMenuTapped {
+                Button(action: onMenuTapped) {
+                    Image(systemName: "line.3.horizontal")
+                        .font(.system(size: 24, weight: .medium))
+                        .foregroundColor(PokerColors.textPrimary)
+                        .frame(width: 44, height: 44)
+                }
+            } else {
+                Spacer().frame(width: 44)
+            }
+
+            if let onTitleTapped {
+                Button(action: onTitleTapped) {
+                    Text(L10n.appName)
+                        .font(.system(size: 24, weight: .bold))
+                        .foregroundColor(PokerColors.textPrimary)
+                }
+                .buttonStyle(.plain)
+            }
             Spacer()
-
-            if let onLearningTapped {
-                Button(action: onLearningTapped) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "book.fill")
-                            .font(.system(size: 13, weight: .semibold))
-                        
-                        Text(L10n.headerLearn)
-                            .font(.system(size: 13, weight: .semibold))
-                    }
-                    .foregroundColor(Color(hex: "#5B7FFF"))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(
-                        Capsule()
-                            .fill(Color(hex: "#5B7FFF").opacity(0.12))
-                            .overlay(
-                                Capsule()
-                                    .strokeBorder(Color(hex: "#5B7FFF").opacity(0.3), lineWidth: 1)
-                            )
-                    )
-                }
-            }
-
-            if let onStatsTapped {
-                Button(action: onStatsTapped) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "chart.bar.fill")
-                            .font(.system(size: 13, weight: .semibold))
-                        
-                        Text(L10n.headerStats)
-                            .font(.system(size: 13, weight: .semibold))
-                    }
-                    .foregroundColor(Color(hex: "#00C896"))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(
-                        Capsule()
-                            .fill(Color(hex: "#00C896").opacity(0.12))
-                            .overlay(
-                                Capsule()
-                                    .strokeBorder(Color(hex: "#00C896").opacity(0.3), lineWidth: 1)
-                            )
-                    )
-                }
-            }
         }
     }
 }
