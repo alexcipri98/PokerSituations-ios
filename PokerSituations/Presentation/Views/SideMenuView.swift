@@ -47,53 +47,9 @@ struct SideMenuView: View {
     
     var body: some View {
         GeometryReader { geometry in
-            HStack(spacing: 0) {
-                // Side menu content
-                VStack(spacing: 0) {
-                    // Header section
-                    headerSection
-                    
-                    // Main menu items
-                    ScrollView {
-                        LazyVStack(spacing: 0) {
-                            ForEach(MenuItem.allCases.filter { !$0.isBottomSection }, id: \.self) { item in
-                                SideMenuItem(
-                                    item: item,
-                                    isSelected: currentSelectedItem == item
-                                ) {
-                                    handleMenuTap(item)
-                                }
-                            }
-                        }
-                    }
-                    
-                    Spacer()
-                    
-                    // Bottom section divider
-                    Divider()
-                        .background(PokerColors.blindChipLight)
-                    
-                    // Bottom menu items
-                    VStack(spacing: 0) {
-                        ForEach(MenuItem.allCases.filter { $0.isBottomSection }, id: \.self) { item in
-                            SideMenuItem(
-                                item: item,
-                                isSelected: currentSelectedItem == item
-                            ) {
-                                handleMenuTap(item)
-                            }
-                        }
-                    }
-                    .padding(.bottom, 20)
-                }
-                .frame(width: geometry.size.width * 0.75)
-                .background(PokerColors.screenBackground)
-                .offset(x: isShowing ? 0 : -geometry.size.width * 0.75)
-                .animation(.easeInOut(duration: 0.3), value: isShowing)
-                
-                // Overlay background
+            ZStack(alignment: .leading) {
                 if isShowing {
-                    Color.black.opacity(0.3)
+                    Color.black.opacity(0.45)
                         .ignoresSafeArea()
                         .onTapGesture {
                             withAnimation(.easeInOut(duration: 0.3)) {
@@ -101,11 +57,58 @@ struct SideMenuView: View {
                             }
                         }
                         .transition(.opacity)
+                        .animation(.easeInOut(duration: 0.3), value: isShowing)
                 }
+
+                sideMenu
+                    .frame(width: geometry.size.width * 0.75)
+                    .background(PokerColors.screenBackground)
+                    .offset(x: isShowing ? 0 : -geometry.size.width * 0.75)
+                    .animation(.easeInOut(duration: 0.3), value: isShowing)
             }
         }
     }
     
+    private var sideMenu: some View {
+        // Side menu content
+        VStack(spacing: 0) {
+            // Header section
+            headerSection
+            
+            // Main menu items
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(MenuItem.allCases.filter { !$0.isBottomSection }, id: \.self) { item in
+                        SideMenuItem(
+                            item: item,
+                            isSelected: currentSelectedItem == item
+                        ) {
+                            handleMenuTap(item)
+                        }
+                    }
+                }
+            }
+            
+            Spacer()
+            
+            // Bottom section divider
+            Divider()
+                .background(PokerColors.blindChipLight)
+            
+            // Bottom menu items
+            VStack(spacing: 0) {
+                ForEach(MenuItem.allCases.filter { $0.isBottomSection }, id: \.self) { item in
+                    SideMenuItem(
+                        item: item,
+                        isSelected: currentSelectedItem == item
+                    ) {
+                        handleMenuTap(item)
+                    }
+                }
+            }
+            .padding(.bottom, 20)
+        }
+    }
     private var headerSection: some View {
         VStack {
             HStack {

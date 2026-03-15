@@ -70,7 +70,9 @@ struct SituationView: View {
                     wasCorrect: viewModel.wasCorrect,
                     correctAction: feedbackSituation.correctAction.type,
                     explanation: feedbackSituation.explanation,
-                    onNext: viewModel.loadNext
+                    onNext: {
+                        viewModel.showFeedback = false
+                    }
                 )
             }
         }
