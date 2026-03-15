@@ -61,9 +61,11 @@ struct SituationView: View {
                     )
                 }.opacity(viewModel.showFeedback ? 0.4 : 1.0)
             }
-            if viewModel.showFeedback,
-               let situation = viewModel.situation {
-
+        }
+        .sheet(isPresented: $viewModel.showFeedback) {
+            viewModel.loadNext()
+        } content: {
+            if let situation = viewModel.situation {
                 FeedbackView(
                     wasCorrect: viewModel.wasCorrect,
                     correctAction: situation.correctAction.type,

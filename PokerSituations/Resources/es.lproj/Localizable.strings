@@ -20,11 +20,11 @@
 "empty.retry" = "Reintentar";
 
 // MARK: - Feedback
-"feedback.correct" = "Bien jugado";
-"feedback.incorrect" = "Decisión subóptima";
+"feedback.correct" = "¡Correcto!";
+"feedback.incorrect" = "No del todo";
 "feedback.correct_option" = "Opción correcta";
-"feedback.next" = "SIGUIENTE SITUACIÓN";
-"feedback.why_not_others" = "¿Por qué no otras opciones?";
+"feedback.next" = "SIGUIENTE MANO";
+"feedback.why_not_others" = "¿Por qué no otras acciones?";
 
 // MARK: - Position History
 "history.subtitle" = "HISTORIAL DE SITUACIONES";
