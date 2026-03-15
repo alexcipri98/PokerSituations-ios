@@ -16,6 +16,9 @@ final class SituationViewModel: ObservableObject {
     @Published var wasCorrect = false
     @Published var isLoading: Bool = true
     @Published var isEmpty: Bool = false
+    
+    var feedbackSituation: PokerSituation?
+    private var nextSituation: PokerSituation?
 
     private let situationProvider = SituationProvider()
     private var didPresentInitialSituation = false
@@ -23,11 +26,20 @@ final class SituationViewModel: ObservableObject {
     private var situationsCompletedCount = 0
 
     func loadNext() {
-        situation = situationProvider.next()
+        if let next = nextSituation {
+            situation = next
+            nextSituation = nil
+        } else {
+            situation = situationProvider.next()
+        }
         showFeedback = false
+        feedbackSituation = nil
     }
 
     func load() {
+        // Solo cargar si realmente es necesario (primera vez o vista vacía)
+        guard situation == nil else { return }
+        
         isLoading = true
         isEmpty = false
         didPresentInitialSituation = false
@@ -79,6 +91,12 @@ final class SituationViewModel: ObservableObject {
         Analytics.logEvent("situation_completed", parameters: ["situationId": situation.id,
                                                                "correct": wasCorrect,
                                                                "actionSelected": action.rawValue])
+        
+        // Guardar situación actual para feedback
+        feedbackSituation = situation
+        
+        // Pre-cargar siguiente situación en background
+        nextSituation = situationProvider.next()
         
         // Evitar modificar estado durante view update
         DispatchQueue.main.async {

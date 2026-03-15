@@ -65,11 +65,11 @@ struct SituationView: View {
         .sheet(isPresented: $viewModel.showFeedback) {
             viewModel.loadNext()
         } content: {
-            if let situation = viewModel.situation {
+            if let feedbackSituation = viewModel.feedbackSituation {
                 FeedbackView(
                     wasCorrect: viewModel.wasCorrect,
-                    correctAction: situation.correctAction.type,
-                    explanation: situation.explanation,
+                    correctAction: feedbackSituation.correctAction.type,
+                    explanation: feedbackSituation.explanation,
                     onNext: viewModel.loadNext
                 )
             }
