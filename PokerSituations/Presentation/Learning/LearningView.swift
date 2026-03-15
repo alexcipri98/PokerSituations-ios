@@ -9,23 +9,16 @@ import SwiftUI
 import Firebase
 
 struct LearningView: View {
-    @Environment(\.dismiss) private var dismiss
     @State private var selectedSection: LearningSection?
     @State private var viewStartTime = Date()
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [.black, Color(hex: "#0B1220")],
-                startPoint: .top,
-                endPoint: .bottom
-            )
+            PokerColors.screenBackground
             .ignoresSafeArea()
             
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
-                    header
-                    
                     // Sections grid
                     VStack(spacing: 14) {
                         HStack(spacing: 14) {
@@ -105,35 +98,6 @@ struct LearningView: View {
             "section": section.rawValue,
             "time_seconds": Int(timeSpent)
         ])
-    }
-    
-    // MARK: - Header
-    
-    private var header: some View {
-        HStack(spacing: 14) {
-            Button(action: { dismiss() }) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Color.white.opacity(0.08))
-                    .clipShape(Circle())
-            }
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(L10n.learningTitle)
-                    .font(.system(size: 22, weight: .black))
-                    .foregroundColor(.white)
-                
-                Text(L10n.learningSubtitle)
-                    .font(.system(size: 11, weight: .semibold))
-                    .tracking(1.5)
-                    .foregroundColor(.white.opacity(0.4))
-            }
-            
-            Spacer()
-        }
-        .padding(.top, 8)
     }
     
     // MARK: - Quick Tips

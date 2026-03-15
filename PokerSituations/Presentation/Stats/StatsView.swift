@@ -9,24 +9,17 @@ import SwiftUI
 
 struct StatsView: View {
     @StateObject private var viewModel = StatsViewModel()
-    @Environment(\.dismiss) private var dismiss
     @State private var showMistakes = false
     @State private var selectedPosition: Position?
     @State private var showPositions = false
     
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [.black, Color(hex: "#0B1220")],
-                startPoint: .top,
-                endPoint: .bottom
-            )
+            PokerColors.screenBackground
             .ignoresSafeArea()
             
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 24) {
-                    header
-                    
                     if viewModel.hasData {
                         globalScoreCard
                         mistakesButton
@@ -47,35 +40,6 @@ struct StatsView: View {
         .fullScreenCover(item: $selectedPosition) { position in
             PositionHistoryView(position: position)
         }
-    }
-    
-    // MARK: - Header
-    
-    private var header: some View {
-        HStack(spacing: 14) {
-            Button(action: { dismiss() }) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Color.white.opacity(0.08))
-                    .clipShape(Circle())
-            }
-            
-            VStack(alignment: .leading, spacing: 2) {
-                Text(L10n.statsTitle)
-                    .font(.system(size: 22, weight: .black))
-                    .foregroundColor(.white)
-                
-                Text(L10n.statsSubtitle)
-                    .font(.system(size: 11, weight: .semibold))
-                    .tracking(1.5)
-                    .foregroundColor(.white.opacity(0.4))
-            }
-            
-            Spacer()
-        }
-        .padding(.top, 8)
     }
     
     // MARK: - Global Score

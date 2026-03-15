@@ -3,8 +3,16 @@
    ────────────────────────────────────── */
 
 // MARK: - Header
+"app.name" = "Poker Situations";
 "header.stats" = "Estadísticas";
 "header.learn" = "Aprender";
+
+// MARK: - Side Menu
+"menu.practice" = "Practicar";
+"menu.statistics" = "Estadísticas";
+"menu.learning" = "Aprender";
+"menu.profile" = "Perfil de jugador";
+"menu.settings" = "Ajustes";
 
 // MARK: - Empty State
 "empty.title" = "No hay situaciones disponibles";

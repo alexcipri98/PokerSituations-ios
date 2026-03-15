@@ -2,9 +2,6 @@ import SwiftUI
 
 struct SituationView: View {
     @StateObject private var viewModel = SituationViewModel()
-    @State private var showStats = false
-    @State private var showLearning = false
-    @StateObject private var router = NavigationRouter.shared
 
     var body: some View {
         ZStack {
@@ -21,16 +18,6 @@ struct SituationView: View {
             }
             else if let situation = viewModel.situation {
                 VStack(spacing: 12) {
-
-                    // Header
-                    HeaderView(
-                        situation: situation,
-                        onStatsTapped: { showStats = true },
-                        onLearningTapped: { showLearning = true }
-                    )
-                        .padding(.top, 8)
-                        .padding(.horizontal)
-
                     // Poker table (NO vertical padding)
                     PokerTableView(situation: situation)
                         .padding(.horizontal)
@@ -90,18 +77,6 @@ struct SituationView: View {
         }
         .onDisappear {
             viewModel.endSession()
-        }
-        .onChange(of: router.shouldOpenLearn) { shouldOpen in
-            if shouldOpen {
-                showLearning = true
-                router.shouldOpenLearn = false
-            }
-        }
-        .fullScreenCover(isPresented: $showStats) {
-            StatsView()
-        }
-        .fullScreenCover(isPresented: $showLearning) {
-            LearningView()
         }
     }
 }
