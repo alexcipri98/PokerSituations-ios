@@ -99,6 +99,7 @@ struct FeedbackView: View {
             .padding(.horizontal, 24)
             .padding(.top, 16)
             .padding(.bottom, 24)
+            .ignoresSafeArea(.container, edges: .bottom)
         }
         .fixedSize(horizontal: false, vertical: true)
         .background(
@@ -107,9 +108,10 @@ struct FeedbackView: View {
                     .onAppear { sheetHeight = geo.size.height }
             }
         )
-        .background(Color(hex: "#121826"))
+        .frame(maxWidth: .infinity)
         .presentationDetents([.height(sheetHeight)])
         .presentationDragIndicator(.hidden)
+        .presentationBackground(Color(hex: "#121826"))
     }
 
     private var feedbackIcon: some View {

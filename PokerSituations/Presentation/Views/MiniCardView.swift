@@ -9,24 +9,29 @@ struct MiniCardView: View {
     let card: String
 
     var body: some View {
-        VStack(spacing: 0) {
-            Text(rank)
-                .font(.system(size: 12, weight: .bold))
-                .foregroundColor(color)
+        ZStack {
+            RoundedRectangle(cornerRadius: PSTokens.Dimensions.cardMiniCorner)
+                .fill(LinearGradient(
+                    colors: [PSTokens.Colors.cardStockTop, PSTokens.Colors.cardStockBottom],
+                    startPoint: .top,
+                    endPoint: .bottom
+                ))
+                .overlay(
+                    RoundedRectangle(cornerRadius: PSTokens.Dimensions.cardMiniCorner)
+                        .stroke(PSTokens.Colors.cardOuterBorder, lineWidth: PSTokens.Dimensions.borderHairline)
+                )
 
-            Text(suitSymbol)
-                .font(.system(size: 10))
-                .foregroundColor(color)
+            VStack(spacing: 0) {
+                Text(rank)
+                    .font(PSTokens.Typography.cardRankMini)
+                    .foregroundColor(color)
+
+                Text(suitSymbol)
+                    .font(PSTokens.Typography.cardSuitMini)
+                    .foregroundColor(color)
+            }
         }
-        .frame(width: 24, height: 32)
-        .background(
-            RoundedRectangle(cornerRadius: 5)
-                .fill(Color.white)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 5)
-                .stroke(Color.black.opacity(0.1), lineWidth: 0.5)
-        )
+        .frame(width: PSTokens.Dimensions.cardMiniWidth, height: PSTokens.Dimensions.cardMiniHeight)
         .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)
     }
 

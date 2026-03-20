@@ -9,32 +9,31 @@ struct DifficultyBarView: View {
     let difficulty: Difficulty
 
     var body: some View {
-        HStack(spacing: 8) {
-            // Progress bar
+        HStack(spacing: PSTokens.Dimensions.difficultyItemSpacing) {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 3)
-                        .fill(Color.white.opacity(0.1))
-                        .frame(height: 6)
+                    RoundedRectangle(cornerRadius: PSTokens.Dimensions.cornerProgress)
+                        .fill(PSTokens.Colors.difficultyTrackBg)
+                        .frame(height: PSTokens.Dimensions.difficultyBarHeight)
 
-                    RoundedRectangle(cornerRadius: 3)
+                    RoundedRectangle(cornerRadius: PSTokens.Dimensions.cornerProgress)
                         .fill(difficultyColor)
-                        .frame(width: geo.size.width * fillAmount, height: 6)
+                        .frame(width: geo.size.width * fillAmount, height: PSTokens.Dimensions.difficultyBarHeight)
                 }
             }
-            .frame(width: 60, height: 6)
+            .frame(width: PSTokens.Dimensions.difficultyBarWidth, height: PSTokens.Dimensions.difficultyBarHeight)
 
             Text(difficulty.rawValue.uppercased())
-                .font(.system(size: 11, weight: .bold))
+                .font(PSTokens.Typography.labelSmall)
                 .foregroundColor(difficultyColor)
         }
     }
 
     private var fillAmount: CGFloat {
         switch difficulty {
-        case .easy: return 0.33
-        case .medium: return 0.66
-        case .hard: return 1.0
+        case .easy: return PSTokens.Dimensions.difficultyEasyFill
+        case .medium: return PSTokens.Dimensions.difficultyMediumFill
+        case .hard: return PSTokens.Dimensions.difficultyHardFill
         }
     }
 

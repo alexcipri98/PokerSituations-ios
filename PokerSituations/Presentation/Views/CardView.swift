@@ -11,24 +11,33 @@ struct CardView: View {
     let card: String
 
     var body: some View {
-        VStack(spacing: 2) {
-            Text(rank)
-                .font(.system(size: 22, weight: .bold))
-                .foregroundColor(color)
+        ZStack {
+            RoundedRectangle(cornerRadius: PSTokens.Dimensions.cardDefaultCorner)
+                .fill(LinearGradient(
+                    colors: [PSTokens.Colors.cardStockTop, PSTokens.Colors.cardStockBottom],
+                    startPoint: .top,
+                    endPoint: .bottom
+                ))
+                .overlay(
+                    RoundedRectangle(cornerRadius: PSTokens.Dimensions.cardDefaultCorner)
+                        .stroke(PSTokens.Colors.cardOuterBorder, lineWidth: PSTokens.Dimensions.borderCard)
+                )
 
-            Text(suitSymbol)
-                .font(.system(size: 20))
-                .foregroundColor(color)
+            RoundedRectangle(cornerRadius: PSTokens.Dimensions.cardDefaultCorner)
+                .inset(by: PSTokens.Dimensions.cardInnerInset)
+                .stroke(PSTokens.Colors.cardInnerBorder, lineWidth: PSTokens.Dimensions.borderHairline)
+
+            VStack(spacing: 2) {
+                Text(rank)
+                    .font(PSTokens.Typography.cardRankDefault)
+                    .foregroundColor(color)
+
+                Text(suitSymbol)
+                    .font(PSTokens.Typography.cardSuitDefault)
+                    .foregroundColor(color)
+            }
         }
-        .frame(width: 44, height: 60)
-        .background(
-            RoundedRectangle(cornerRadius: 10)
-                .fill(Color.white)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 10)
-                .stroke(Color.black.opacity(0.1), lineWidth: 1)
-        )
+        .frame(width: PSTokens.Dimensions.cardDefaultWidth, height: PSTokens.Dimensions.cardDefaultHeight)
         .shadow(color: .black.opacity(0.15), radius: 4, x: 0, y: 2)
     }
 
