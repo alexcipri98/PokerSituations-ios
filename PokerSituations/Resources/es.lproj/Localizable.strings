@@ -310,6 +310,55 @@
 "glossary.value_bet" = "Value Bet";
 "glossary.value_bet.def" = "Apuesta hecha con una mano fuerte para extraer valor de manos peores que pagarán.";
 
+// MARK: - Player Profile
+"profile.title" = "Perfil de jugador";
+"profile.loading" = "Cargando perfil…";
+"profile.error.generic" = "No se pudo cargar el perfil.";
+"profile.retry" = "Reintentar";
+"profile.empty.title" = "Completa tu perfil";
+"profile.empty.subtitle" = "Responde unas preguntas para personalizar tu experiencia.";
+"profile.empty.button" = "Comenzar";
+"profile.goal.title" = "Tu objetivo";
+"profile.section.experience" = "EXPERIENCIA & BANKROLL";
+"profile.row.experience" = "Experiencia";
+"profile.row.bankroll" = "Bankroll semanal";
+"profile.section.format" = "MODALIDAD & ESTILO";
+"profile.row.format" = "Modalidad principal";
+"profile.row.style" = "Estilo de juego";
+"profile.section.mental" = "MENTAL GAME";
+"profile.row.frustration" = "Principal frustración";
+"profile.row.handReview" = "Revisión de manos";
+"profile.section.training" = "ENTRENAMIENTO";
+"profile.row.plan" = "Plan activo";
+"profile.row.ambition" = "Ambición";
+"profile.value.unknown" = "Sin definir";
+"profile.edit.title" = "Editar";
+"profile.edit.subtitle" = "Perfil de jugador";
+"profile.edit.save" = "Guardar cambios";
+
+// MARK: - Settings
+"settings.title" = "Ajustes";
+"settings.section.notifications" = "NOTIFICACIONES";
+"settings.notifications.daily.title" = "Consejo diario";
+"settings.notifications.daily.subtitle" = "Un tip de poker cada día";
+"settings.notifications.inactivity.title" = "Recordatorio de práctica";
+"settings.notifications.inactivity.subtitle" = "Cada 3 días para no perder el ritmo";
+"settings.notifications.system.title" = "Configuración de notificaciones";
+"settings.notifications.system.subtitle" = "Gestionar permisos del sistema";
+"settings.section.support" = "SOPORTE";
+"settings.support.rate.title" = "Valorar Poker Situations";
+"settings.support.rate.subtitle" = "Tu opinión nos ayuda a mejorar";
+"settings.section.legal" = "LEGAL";
+"settings.legal.terms.title" = "Términos y condiciones";
+"settings.legal.privacy.title" = "Política de privacidad";
+"settings.section.about" = "ACERCA DE";
+"settings.about.version" = "Versión %@ (build %@)";
+"settings.rate.dialog.title" = "¿Te gusta Poker Situations?";
+"settings.rate.dialog.subtitle" = "Tu valoración nos ayuda a mejorar la app y a llegar a más jugadores";
+"settings.rate.dialog.confirm" = "Valorar en App Store";
+"settings.rate.dialog.later" = "Ahora no";
+"settings.rate.dialog.never" = "No volver a preguntar";
+
 // MARK: - Table UI
 "table.your_cards" = "TUS CARTAS";
 "table.current_pot" = "BOTE ACTUAL";

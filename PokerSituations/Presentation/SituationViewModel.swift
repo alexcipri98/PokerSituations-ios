@@ -8,6 +8,8 @@
 import FirebaseAnalytics
 import Foundation
 import Combine
+import StoreKit
+import UIKit
 
 final class SituationViewModel: ObservableObject {
 
@@ -21,6 +23,7 @@ final class SituationViewModel: ObservableObject {
     private var nextSituation: PokerSituation?
 
     private let situationProvider = SituationProvider()
+    private let preferencesStore = NotificationPreferencesStore()
     private var didPresentInitialSituation = false
     private var sessionStartTime: Date?
     private var situationsCompletedCount = 0
@@ -87,6 +90,12 @@ final class SituationViewModel: ObservableObject {
             selectedAction: action,
             isCorrect: correct
         )
+        
+        let totalCompleted = StatsManager.shared.allResults().count
+        if totalCompleted == 10 && !preferencesStore.hasRequestedReview {
+            preferencesStore.hasRequestedReview = true
+            requestAppReview()
+        }
 
         Analytics.logEvent("situation_completed", parameters: ["situationId": situation.id,
                                                                "correct": wasCorrect,
@@ -101,6 +110,16 @@ final class SituationViewModel: ObservableObject {
         // Evitar modificar estado durante view update
         DispatchQueue.main.async {
             self.showFeedback = true
+        }
+    }
+    
+    // MARK: - App Review
+    
+    private func requestAppReview() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            guard let scene = UIApplication.shared.connectedScenes
+                .first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
+            SKStoreReviewController.requestReview(in: scene)
         }
     }
     

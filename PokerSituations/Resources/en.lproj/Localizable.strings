@@ -310,6 +310,55 @@
 "glossary.value_bet" = "Value Bet";
 "glossary.value_bet.def" = "A bet made with a strong hand to extract value from worse hands that will call.";
 
+// MARK: - Player Profile
+"profile.title" = "Player Profile";
+"profile.loading" = "Loading profile…";
+"profile.error.generic" = "Could not load profile.";
+"profile.retry" = "Retry";
+"profile.empty.title" = "Complete your profile";
+"profile.empty.subtitle" = "Answer a few questions to personalize your experience.";
+"profile.empty.button" = "Get started";
+"profile.goal.title" = "Your goal";
+"profile.section.experience" = "EXPERIENCE & BANKROLL";
+"profile.row.experience" = "Experience";
+"profile.row.bankroll" = "Weekly bankroll";
+"profile.section.format" = "FORMAT & STYLE";
+"profile.row.format" = "Main format";
+"profile.row.style" = "Playing style";
+"profile.section.mental" = "MENTAL GAME";
+"profile.row.frustration" = "Main frustration";
+"profile.row.handReview" = "Hand review";
+"profile.section.training" = "TRAINING";
+"profile.row.plan" = "Active plan";
+"profile.row.ambition" = "Ambition";
+"profile.value.unknown" = "Not set";
+"profile.edit.title" = "Edit";
+"profile.edit.subtitle" = "Player Profile";
+"profile.edit.save" = "Save changes";
+
+// MARK: - Settings
+"settings.title" = "Settings";
+"settings.section.notifications" = "NOTIFICATIONS";
+"settings.notifications.daily.title" = "Daily tip";
+"settings.notifications.daily.subtitle" = "A poker tip every day";
+"settings.notifications.inactivity.title" = "Practice reminder";
+"settings.notifications.inactivity.subtitle" = "Every 3 days to keep the rhythm";
+"settings.notifications.system.title" = "Notification settings";
+"settings.notifications.system.subtitle" = "Manage system permissions";
+"settings.section.support" = "SUPPORT";
+"settings.support.rate.title" = "Rate Poker Situations";
+"settings.support.rate.subtitle" = "Your opinion helps us improve";
+"settings.section.legal" = "LEGAL";
+"settings.legal.terms.title" = "Terms and conditions";
+"settings.legal.privacy.title" = "Privacy policy";
+"settings.section.about" = "ABOUT";
+"settings.about.version" = "Version %@ (build %@)";
+"settings.rate.dialog.title" = "Do you like Poker Situations?";
+"settings.rate.dialog.subtitle" = "Your review helps us improve the app and reach more players";
+"settings.rate.dialog.confirm" = "Rate on App Store";
+"settings.rate.dialog.later" = "Not now";
+"settings.rate.dialog.never" = "Don't ask again";
+
 // MARK: - Table UI
 "table.your_cards" = "YOUR CARDS";
 "table.current_pot" = "CURRENT POT";

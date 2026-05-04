@@ -3,6 +3,7 @@ import SwiftUI
 struct MainSectionContainerView: View {
     @StateObject private var router = NavigationRouter.shared
     @State private var isShowingSideMenu = false
+    @State private var isShowingEditProfile = false
 
     var body: some View {
         sectionContent
@@ -16,13 +17,19 @@ struct MainSectionContainerView: View {
                     },
                     onTitleTapped: {
                         router.currentSection = .practice
-                    }
+                    },
+                    trailingAction: router.currentSection == .profile
+                        ? { isShowingEditProfile = true }
+                        : nil
                 )
                 .padding(.top, 8)
                 .padding(.horizontal)
                 .padding(.bottom, 8)
             }
             .background(PokerColors.screenBackground)
+        }
+        .fullScreenCover(isPresented: $isShowingEditProfile) {
+            EditPlayerProfileView()
         }
         .overlay(
             SideMenuView(isShowing: $isShowingSideMenu)
@@ -73,15 +80,9 @@ struct MainSectionContainerView: View {
         case .learning:
             LearningView()
         case .profile:
-            Text("Profile Screen")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(PokerColors.screenBackground)
-                .foregroundColor(PokerColors.textPrimary)
+            PlayerProfileView(onEditProfile: { isShowingEditProfile = true })
         case .settings:
-            Text("Settings Screen")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(PokerColors.screenBackground)
-                .foregroundColor(PokerColors.textPrimary)
+            SettingsView()
         }
     }
 }

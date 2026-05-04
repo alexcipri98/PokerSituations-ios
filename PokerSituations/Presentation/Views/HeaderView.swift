@@ -10,6 +10,7 @@ import SwiftUI
 struct HeaderView: View {
     var onMenuTapped: (() -> Void)? = nil
     var onTitleTapped: (() -> Void)? = nil
+    var trailingAction: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 10) {
@@ -32,7 +33,17 @@ struct HeaderView: View {
                 }
                 .buttonStyle(.plain)
             }
+
             Spacer()
+
+            if let trailingAction {
+                Button(action: trailingAction) {
+                    Image(systemName: "pencil")
+                        .font(.system(size: 18, weight: .medium))
+                        .foregroundColor(PokerColors.textPrimary)
+                        .frame(width: 44, height: 44)
+                }
+            }
         }
     }
 }
