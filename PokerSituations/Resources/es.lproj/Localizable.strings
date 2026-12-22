@@ -115,23 +115,6 @@
 "onboarding.q8.opt3" = "Prefiero practicar libremente";
 "onboarding.q8.opt4" = "Solo quiero probar primero";
 
-// Onboarding Paywall
-"onboarding.paywall.title" = "Desbloquea todo tu potencial";
-"onboarding.paywall.subtitle" = "Según tu perfil, podemos ayudarte a mejorar tu toma de decisiones en %@ y reducir errores en situaciones clave.";
-"onboarding.paywall.feature1" = "Situaciones ilimitadas";
-"onboarding.paywall.feature2" = "Sin anuncios";
-"onboarding.paywall.feature3" = "Estadísticas avanzadas";
-"onboarding.paywall.feature4" = "Repetición ilimitada de errores";
-"onboarding.paywall.weekly" = "Semanal";
-"onboarding.paywall.weekly_price" = "0,99€/sem";
-"onboarding.paywall.monthly" = "Mensual";
-"onboarding.paywall.monthly_price" = "2,99€/mes";
-"onboarding.paywall.annual" = "Anual";
-"onboarding.paywall.annual_price" = "19,99€/año";
-"onboarding.paywall.annual_save" = "Ahorra 66%";
-"onboarding.paywall.button" = "Comenzar ahora";
-"onboarding.paywall.free" = "Continuar con la versión gratuita";
-"onboarding.paywall.restore" = "Restaurar compras";
 
 // MARK: - Stats View
 "stats.title" = "TU RENDIMIENTO";

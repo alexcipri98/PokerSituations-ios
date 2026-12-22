@@ -10,17 +10,11 @@ import SwiftUI
 import Combine
 import FirebaseAnalytics
 
-enum PaywallPlan: String, CaseIterable {
-    case weekly, monthly, annual
-}
-
 final class OnboardingViewModel: ObservableObject {
     
     @Published var currentStep: Int = 0
     @Published var selectedOptions: [Int: String] = [:]
     @Published var isCompleted: Bool = false
-    @Published var showFinalScreen: Bool = false
-    @Published var selectedPlan: PaywallPlan = .annual
     
     let questions: [OnboardingQuestion] = [
         OnboardingQuestion(
@@ -159,9 +153,7 @@ final class OnboardingViewModel: ObservableObject {
             Analytics.logEvent("onBoardingStarted", parameters: [:])
         }
         if isLastStep {
-            withAnimation(.easeInOut(duration: 0.35)) {
-                showFinalScreen = true
-            }
+            completeOnboarding()
         } else {
             withAnimation(.easeInOut(duration: 0.35)) {
                 currentStep += 1
@@ -170,12 +162,6 @@ final class OnboardingViewModel: ObservableObject {
     }
     
     func goBack() {
-        if showFinalScreen {
-            withAnimation(.easeInOut(duration: 0.35)) {
-                showFinalScreen = false
-            }
-            return
-        }
         guard currentStep > 0 else { return }
         withAnimation(.easeInOut(duration: 0.35)) {
             currentStep -= 1

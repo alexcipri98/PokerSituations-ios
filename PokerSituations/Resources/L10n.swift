@@ -100,25 +100,6 @@ enum L10n {
     static let onboardingQ8Opt3 = NSLocalizedString("onboarding.q8.opt3", comment: "")
     static let onboardingQ8Opt4 = NSLocalizedString("onboarding.q8.opt4", comment: "")
     
-    static let paywallTitle = NSLocalizedString("onboarding.paywall.title", comment: "")
-    static func paywallSubtitle(_ format: String) -> String {
-        String(format: NSLocalizedString("onboarding.paywall.subtitle", comment: ""), format)
-    }
-    static let paywallFeature1 = NSLocalizedString("onboarding.paywall.feature1", comment: "")
-    static let paywallFeature2 = NSLocalizedString("onboarding.paywall.feature2", comment: "")
-    static let paywallFeature3 = NSLocalizedString("onboarding.paywall.feature3", comment: "")
-    static let paywallFeature4 = NSLocalizedString("onboarding.paywall.feature4", comment: "")
-    static let paywallWeekly = NSLocalizedString("onboarding.paywall.weekly", comment: "")
-    static let paywallWeeklyPrice = NSLocalizedString("onboarding.paywall.weekly_price", comment: "")
-    static let paywallMonthly = NSLocalizedString("onboarding.paywall.monthly", comment: "")
-    static let paywallMonthlyPrice = NSLocalizedString("onboarding.paywall.monthly_price", comment: "")
-    static let paywallAnnual = NSLocalizedString("onboarding.paywall.annual", comment: "")
-    static let paywallAnnualPrice = NSLocalizedString("onboarding.paywall.annual_price", comment: "")
-    static let paywallAnnualSave = NSLocalizedString("onboarding.paywall.annual_save", comment: "")
-    static let paywallButton = NSLocalizedString("onboarding.paywall.button", comment: "")
-    static let paywallFree = NSLocalizedString("onboarding.paywall.free", comment: "")
-    static let paywallRestore = NSLocalizedString("onboarding.paywall.restore", comment: "")
-    
     // MARK: - Stats
     static let statsTitle = NSLocalizedString("stats.title", comment: "")
     static let statsSubtitle = NSLocalizedString("stats.subtitle", comment: "")
